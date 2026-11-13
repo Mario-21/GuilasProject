@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.IO;
 using System;
+using TMPro;
 public class IdiomaGlobalManager : MonoBehaviour, IDataPersistenceNoCrypted
 {
     public static IdiomaGlobalManager instanciaIdioma;
@@ -22,8 +23,13 @@ public class IdiomaGlobalManager : MonoBehaviour, IDataPersistenceNoCrypted
     public string nombre_Archivo = "Lista_Objetos.txt";
     public string name_Archive = "List_Items.txt";
     //Ruta de los Tutoriales
+    [Header("Ruta Tutoriales")]
     public string rutaTutorialSpanish;
     public string routeTutorialEnglish;
+    //Ruta de las Reliquias
+    [Header("Ruta Reliquias")]
+    public string rutaReliquiaSpanish;
+    public string routeRelicEnglish;
     private void Awake()
     {
         //instanciaIdioma = this;
@@ -40,6 +46,7 @@ public class IdiomaGlobalManager : MonoBehaviour, IDataPersistenceNoCrypted
         RutasIdiomasObjetos();
         RutaIdiomaPantallaCarga();
         RutaIdiomaTutoriales();
+        RutaIdiomaReliquias();
     }
     public void LoadDataNoCrypted(NoEncryptedGameData noEncryptedGameData)
     {
@@ -63,12 +70,6 @@ public class IdiomaGlobalManager : MonoBehaviour, IDataPersistenceNoCrypted
 */
     void RutasIdiomasObjetos()
     {
-        /*
-        readFromFilePathEspañolCompleto = Application.dataPath + "/Idiomas/Español/Objetos/Lista_Objetos.txt";
-        readFromFilePathEspañol = Application.dataPath + "/Idiomas/Español/Objetos/";
-        readFromFilePathInglesComplete = Application.dataPath + "/Idiomas/Ingles/Items/List_Items.txt";
-        readFromFilePathIngles = Application.dataPath + "/Idiomas/Ingles/Items/";
-        */
         readFromFilePathEspañol = Path.Combine(Application.streamingAssetsPath, "Idiomas", "Español", "Objetos");
         readFromFilePathEspañolCompleto = Path.Combine(readFromFilePathEspañol, "Lista_Objetos.txt");
 
@@ -77,21 +78,18 @@ public class IdiomaGlobalManager : MonoBehaviour, IDataPersistenceNoCrypted
     }
     void RutaIdiomaPantallaCarga()
     {
-        /*
-        rutaPantallaCargaSpanish = Application.dataPath + "/Idiomas/Español/Pantalla_Carga/";
-        rutaLoadScreenEnglish = Application.dataPath + "/Idiomas/Ingles/LoadScreen/";
-        */
         rutaPantallaCargaSpanish = Path.Combine(Application.streamingAssetsPath, "Idiomas", "Español", "Pantalla_Carga");
         rutaLoadScreenEnglish = Path.Combine(Application.streamingAssetsPath, "Idiomas", "Ingles", "LoadScreen");
     }
     void RutaIdiomaTutoriales()
     {
-        /*
-        rutaTutorialSpanish = Application.dataPath + "/Idiomas/Español/Tutoriales/";
-        routeTutorialEnglish = Application.dataPath + "/Idiomas/Ingles/Tutorials/";
-        */
         rutaTutorialSpanish = Path.Combine(Application.streamingAssetsPath, "Idiomas", "Español", "Tutoriales");
         routeTutorialEnglish = Path.Combine(Application.streamingAssetsPath, "Idiomas", "Ingles", "Tutorials");
+    }
+    void RutaIdiomaReliquias()
+    {
+        rutaReliquiaSpanish = Path.Combine(Application.streamingAssetsPath, "Idiomas", "Español", "Reliquias");
+        routeRelicEnglish = Path.Combine(Application.streamingAssetsPath, "Idiomas", "Ingles", "Relics");
     }
 
     public void SelectorTextoIdioma(ref string idiomaGuardado, Text textItems, string spanishContent, string englishContent)
@@ -125,6 +123,19 @@ public class IdiomaGlobalManager : MonoBehaviour, IDataPersistenceNoCrypted
         }
     }
 
+    public void SelectorTextoMeshProIdioma(TextMeshProUGUI textItems, string spanishContent, string englishContent)
+    {
+        switch (idiomaActual)
+        {
+            case "Español":
+                textItems.text = spanishContent;
+                break;
+            case "English":
+                textItems.text = englishContent;
+                break;
+        }
+    }
+
     public void EstablecerTextosIdiomas(SerializableDictionary<string, SerializableDictionary<string, string>> interfaceData, string id, Text texto, ref string idiomaGuardado)
     {
         if(idiomaActual != idiomaGuardado)
@@ -139,15 +150,31 @@ public class IdiomaGlobalManager : MonoBehaviour, IDataPersistenceNoCrypted
             }
         }
     }
-    /*
-    public class AlmacenarIdiomas 
+    //-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    
+    //Esto es específico para los TextMeshProUGUI
+    public void EstablecerTextosProIdiomas(SerializableDictionary<string, SerializableDictionary<string, string>> interfaceData, string id, TextMeshProUGUI texto, ref string idiomaGuardado)
     {
-        public string idiomaActual;
-        
-        public AlmacenarIdiomas(string idiomaSeleccionado)
+        if (idiomaActual != idiomaGuardado)
         {
-            this.idiomaActual = idiomaSeleccionado;
-            Debug.Log("Hola, esto IdiomaGlobalManager y has seleccionado el idioma " + idiomaActual);
+            if (interfaceData.TryGetValue(idiomaActual, out SerializableDictionary<string, string> secondDictionary))
+            {
+                if (secondDictionary.TryGetValue(id, out string resultadoTraducido))
+                {
+                    texto.text = resultadoTraducido;
+                    idiomaGuardado = idiomaActual;
+                }
+            }
         }
-    }*/
+    }
+    public void EstablecerTextosProMenuFlechas(SerializableDictionary<string, SerializableDictionary<string, string>> interfaceData, string id, TextMeshProUGUI texto)
+    {
+        if (interfaceData.TryGetValue(idiomaActual, out SerializableDictionary<string, string> secondDictionary))
+        {
+            if (secondDictionary.TryGetValue(id, out string resultadoTraducido))
+            {
+                texto.text = resultadoTraducido;
+            }
+        }
+    }
 }

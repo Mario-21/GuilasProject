@@ -8,7 +8,6 @@ public class UI_Jefa : MonoBehaviour
 
     public EscribirPantallaCargaNiveles textPantalla;
     public Text textoUICarga;
-    public string nameArchivo;
     public float velocidadLetra;
     public bool letraInvisible;
     public float tiempoEsperaLimite = 1;

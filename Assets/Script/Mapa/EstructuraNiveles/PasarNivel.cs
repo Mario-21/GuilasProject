@@ -28,5 +28,12 @@ public class PasarNivel : MonoBehaviour
 
         Debug.Log("Cargando el nivel real número: " + nombreDirigirNivel);
     }
+    public void CambiarZonaNombreAsyncro()
+    {
+        string nombreDirigirNivel = EstructuraNiveles.nombreNivel;
+
+        cambiarZona.PasarNivelNombreAnimacionAsync(nombreDirigirNivel);
+        Time.timeScale = 1;
+    }
 
 }

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CompletarNivel : MonoBehaviour, IDataPersistence
+public class CompletarNivel : MonoBehaviour //, IDataPersistence
 {
     [Header("Datos del Nivel")]
     [SerializeField] private string idNivel;
@@ -10,31 +10,15 @@ public class CompletarNivel : MonoBehaviour, IDataPersistence
     [Header("Información del Siguiente Nivel")]
     public int siguienteNivel;
     public string nombreSiguienteEscenaNivel;
+    [Header("informacion definiciones Nivel")]
+    public string definicionNivelActual;
     public string definicionSiguienteNivel;
+    [Header("Extras")]
     [SerializeField] bool hayMisiones;
+    [Tooltip("Esto se activará solo en el nivel final")]
+    [SerializeField] bool nivelFinal;
+    [Header("Bloquear Movimiento")]
     [SerializeField] BloquearMovimientoPlayer blockPlayer;
-
-
-    public void LoadData(GameData gameData)
-    {
-        /*
-        gameData.nivelesComplete.TryGetValue(idNivel, out triggerPasarNivel);
-        if (triggerPasarNivel) Debug.Log("Este Nivel ya ha sido pasado");
-        */
-    }
-
-    public void SaveData(ref GameData gameData)
-    {
-        /*
-        if (gameData.nivelesComplete.ContainsKey(idNivel))
-        {
-            //Ahora ya se pueden ver las Keys
-            gameData.nivelesComplete.Remove(idNivel);
-        }
-        gameData.nivelesComplete.Add(idNivel, triggerPasarNivel);
-        Debug.Log("Te has pasado el nivel " + idNivel);
-        */
-    }
     private void Start()
     {
         GameDataNoDestroy.instance.gameData.nivelesComplete.TryGetValue(idNivel, out triggerPasarNivel);
@@ -50,8 +34,12 @@ public class CompletarNivel : MonoBehaviour, IDataPersistence
             //Cuando acabes un nivel, te reestablecera la posibilidad de volver a cargar tu munición ya que la DataPlayer se elimina, n
             //blockPlayer.pistol.ammoData = true;
             GameDataNoDestroy.instance.gameData.ammoActual = blockPlayer.pistol.municion;
+            //En caso de estar en el último nivel del juego que establezca que te has pasado el juego.
+            if (nivelFinal) GameDataNoDestroy.instance.gameData.juegoCompletadoNiveles = true;
             //Guardar GameData
             GuardarNivel();
+            //Guardar el nivel que acabas de pasarte
+            GameDataNoDestroy.instance.gameData.ultimoNivelSuperado = definicionNivelActual;
             //Lo reescribe en la data para que luego cuando inicies de nuevo el juego pueda reestablecer los últimos datos con los que te quedaste
             GameDataNoDestroy.instance.SaveGame();
             //Bloqueamos las acciones del Jugador
@@ -72,6 +60,7 @@ public class CompletarNivel : MonoBehaviour, IDataPersistence
             {
                 ListMissions.instanceMissions.MisionesCompletasPantallaCarga();
             }
+            
             //Llamamos al "Fundido a negro".
             AnimationHud.detectar_echar.SetTrigger("Detectar_Echar");
             //Reestablecemos los checkpoints

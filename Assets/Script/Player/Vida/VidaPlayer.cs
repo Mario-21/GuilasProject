@@ -17,6 +17,7 @@ public class VidaPlayer : MonoBehaviour
     [Header("Death Data")]
     public bool youWantDied;
     public int deathScene;
+    public string escenaNombreMuerte;
     int once;
     //BloquearMovimientoPlayer bloquear;
     [Header("Recovery ammo")]
@@ -102,7 +103,7 @@ public class VidaPlayer : MonoBehaviour
         if (youWantDied && once < 1)
         {
             Time.timeScale = 0;
-            SceneManager.LoadSceneAsync(deathScene, LoadSceneMode.Additive);
+            SceneManager.LoadSceneAsync(escenaNombreMuerte, LoadSceneMode.Additive);
             once++;
         }
     }

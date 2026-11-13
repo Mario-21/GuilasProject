@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using FMODUnity;
 
 public class GoLevel : MonoBehaviour
@@ -11,6 +12,7 @@ public class GoLevel : MonoBehaviour
     [Header("Transicion Animacion")]
     public string nameAnimVar;
     public Animator transtion;
+    public bool segundaAnim;
     [Header("SFX")]
     [SerializeField] EventReference sfx;
     private void Awake()
@@ -33,8 +35,10 @@ public class GoLevel : MonoBehaviour
         if (Input.GetButtonDown("Fire1"))
         {
             Debug.Log("Mouse Fire");
-            Calls_Transition calls = new Calls_Transition();
-            calls.Call(transtion, nameAnimVar);
+            //Calls_Transition calls = new Calls_Transition();
+            //calls.Call(transtion, nameAnimVar);
+            if(!segundaAnim)SceneManager.LoadScene(nombreEscena);
+            else{ transtion.SetTrigger("CambiarPantalla"); }
             //Desactivar colliders para que no se pueda volver a presionar el bton
             OutMenuButtons.colliderButtonsStatus = false;
             sprite.color = Color.yellow;

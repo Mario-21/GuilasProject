@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 public class PauseMenu : MonoBehaviour
 {
     public int scenaAditiva;
+    public string escenaNombreMenuPausa;
     public static int openTries;
     public static bool pause;
 
@@ -22,14 +23,14 @@ public class PauseMenu : MonoBehaviour
            {
                 Time.timeScale = 0;
                 pause = true;
-                SceneManager.LoadSceneAsync(scenaAditiva, LoadSceneMode.Additive);
+                SceneManager.LoadSceneAsync(escenaNombreMenuPausa, LoadSceneMode.Additive);
                 openTries++;
             }
            else if (openTries >= 1)
             {
                 Time.timeScale = 1;
                 pause = false;
-                SceneManager.UnloadSceneAsync(scenaAditiva);
+                SceneManager.UnloadSceneAsync(escenaNombreMenuPausa);
                 openTries = 0;
                 
             }

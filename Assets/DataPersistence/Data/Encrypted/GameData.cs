@@ -9,6 +9,11 @@ public class GameData
 
     public int ammoActual;
 
+    public string ultimoNivelSeleccionado;
+    public string ultimoNivelSuperado;
+
+    public bool juegoCompletadoNiveles;
+
     public SerializableDictionary<string, bool> reliquiasCollected;
 
     public SerializableDictionary<string, bool> nivelesComplete;
