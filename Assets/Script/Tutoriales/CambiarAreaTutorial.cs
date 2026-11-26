@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class CambiarAreaTutorial : MonoBehaviour
 {
+    public int indexMod;
     [Header("Definir Tutorial Carga")]
     public string definirTutorial;
     [Header("Datos Siguiente Escena")]
@@ -33,6 +34,8 @@ public class CambiarAreaTutorial : MonoBehaviour
         ListDataPlayer.listDataPlayer.orientacionPlayer = orientacionNext;
         zonaChangeSound.CambiarZonaSound();
         //bloqPlayer.BloquearMovPlayer();
+        //Coloca la variable en cuanto pasas el trigger para saber que cuando regreses a escena NO vuelvas a la pantalla de carga
+        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
         BloquearMovimientoPlayer.instanceBloqPlayerMov.BloquearMovPlayer();
         EstructuraNiveles.nivel = siguienteEscena;
         EstructuraNiveles.nombreNivel = nombreSiguienteEscena;
@@ -40,7 +43,7 @@ public class CambiarAreaTutorial : MonoBehaviour
         if (usarCheckpoint) CheckPointController.numeroCheckPoint = checkPoint;
 
         //Define qur pantalla de carga aparecera en la siguiente escena.
-        ControladorListasNivel.nombreSiguienteNivel = definirTutorial;
+        ManagerTextosEntreNiveles.definicionTextoEntreNiveles = definirTutorial;
         //Desactivar el controlerTutoriales en caso de que haya una queue contenida
         if (ControlerTutoriales.instanciaTutoriales.colaTutoriales.Count > 0) ControlerTutoriales.instanciaTutoriales.gameObject.SetActive(false);
     }

@@ -137,7 +137,7 @@ public class DataPersistenceManager : MonoBehaviour
         //Si no hay datos crea unos nuevos
         if (this.languageData == null)
         {
-            Debug.Log("No hay archivos relacionado con el idioma. Creando unos nuevos predeterminados");
+            //Debug.Log("No hay archivos relacionado con el idioma. Creando unos nuevos predeterminados");
             NewLanguage();
         }
         //Cargar todos los archivos necesarios 
@@ -145,13 +145,13 @@ public class DataPersistenceManager : MonoBehaviour
         {
             dataPersistenceObjNoEnc.LoadDataLanguage(languageData);
         }
-        Debug.Log("Lenguaje Cargado");
+        //Debug.Log("Lenguaje Cargado");
     }
     public void SaveLanguage()
     {
         //Guarda los datos en una carpeta usando un data handler
         //Pasar los datos a otros script
-        Debug.Log("Lenguaje Guardado");
+        //Debug.Log("Lenguaje Guardado");
         foreach (IDataLanguage dataPersistenceObjNoEnc in languageDatas)
         {
             dataPersistenceObjNoEnc.SaveDataLanguage(ref languageData);

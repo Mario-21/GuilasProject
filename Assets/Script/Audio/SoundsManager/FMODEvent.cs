@@ -144,11 +144,28 @@ public class FMODEvent : MonoBehaviour
     [Header("UI SFX")]
     [SerializeField] public EventReference retrocerder_UI;
     [SerializeField] public EventReference confirm_UI;
+    [SerializeField] public EventReference botonMenu_UI;
+    [SerializeField] public EventReference botonMenuPitch_UI;
     [SerializeField] public EventReference error_UI;
     [SerializeField] public EventReference buttonAscensor_UI;
     [SerializeField] public EventReference writeNote_UI;
     [SerializeField] public EventReference sacarPaper_UI;
     [SerializeField] public EventReference lamp_UI;
+    [SerializeField] public EventReference letrasCarga_UI;
+    [SerializeField] public EventReference flechas_UI;
+    [SerializeField] public EventReference bajarPc_UI;
+    [SerializeField] public EventReference subirPc_UI;
+    [SerializeField] public EventReference botonPc_UI;
+    [SerializeField] public EventReference estatica_UI;
+    [SerializeField] public EventReference estaticaCorta_Entrada_UI;
+    [SerializeField] public EventReference estaticaCorta_Salida_UI;
+    [SerializeField] public EventReference estaticaLarga_UI;
+    [SerializeField] public EventReference estaticaLarga_Entrada_UI;
+    [SerializeField] public EventReference estaticaLarga_Salida_UI;
+    [SerializeField] public EventReference llamadaTransmision_UI;
+    [SerializeField] public EventReference levantarseCama_UI;
+    [SerializeField] public EventReference parpadeo_UI;
+    [SerializeField] public EventReference moverse_UI;
 
     public static FMODEvent instancia;
     public void Awake()

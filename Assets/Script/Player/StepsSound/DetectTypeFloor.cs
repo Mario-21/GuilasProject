@@ -162,47 +162,38 @@ public class DetectTypeFloor : MonoBehaviour
         {
             if (collision.gameObject.CompareTag("Sand"))
             {
-                Debug.Log("Sand");
                 actualFloor = TypeFloor.Sand;
             }
             else if (collision.gameObject.CompareTag("Concrete"))
             {
-                Debug.Log("Concrete");
                 actualFloor = TypeFloor.Concrete;
             }
             else if (collision.gameObject.CompareTag("Forest"))
             {
-                Debug.Log("Forest");
                 actualFloor = TypeFloor.Forest;
             }
             else if (collision.gameObject.CompareTag("Metal"))
             {
-                Debug.Log("Metal");
                 actualFloor = TypeFloor.Metal;
             }
             else if (collision.gameObject.CompareTag("Wood"))
             {
-                Debug.Log("Wood");
                 actualFloor = TypeFloor.Wood;
             }
             else if (collision.gameObject.CompareTag("Cave"))
             {
-                Debug.Log("Cave");
                 actualFloor = TypeFloor.Cave;
             }
             else if (collision.gameObject.CompareTag("Wet"))
             {
-                Debug.Log("Wet");
                 actualFloor = TypeFloor.Wet;
             }
             else if (collision.gameObject.CompareTag("Mud"))
             {
-                Debug.Log("Mud");
                 actualFloor = TypeFloor.Mud;
             }
             else if (collision.gameObject.CompareTag("Rama"))
             {
-                Debug.Log("Rama");
                 actualFloor = TypeFloor.Rama;
             }
 
@@ -211,7 +202,6 @@ public class DetectTypeFloor : MonoBehaviour
         {
             if (collision.gameObject.CompareTag("Water"))
             {
-                Debug.Log("Water");
                 actualFloor = TypeFloor.Water;
             }
         }

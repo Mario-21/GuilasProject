@@ -134,7 +134,6 @@ public class DeathMenuController : MonoBehaviour
     }
     public void Reanudar()
     {
-        Debug.Log(Time.timeScale + " actual");
         Time.timeScale = 1;
         SceneManager.UnloadSceneAsync(out_MenuPausa);
         //Poder Restablecer el menu

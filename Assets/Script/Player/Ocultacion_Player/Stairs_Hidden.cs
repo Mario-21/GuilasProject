@@ -54,7 +54,7 @@ public class Stairs_Hidden : MonoBehaviour
     private void Start()
     {
         particleClonList = new List<GameObject>();
-        Debug.Log("Lista de body" + listaCuerpo.Count);
+        //Debug.Log("Lista de body" + listaCuerpo.Count);
         vidaPlayer = GetComponent<VidaPlayer>();
         weaponHidden = GetComponent<OcultacionByWeapon>();
         //soundManager = FindObjectOfType<SoundManager>();

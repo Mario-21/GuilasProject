@@ -103,7 +103,7 @@ public class Detectar_y_Echar : MonoBehaviour
                 timeDialogo += Time.deltaTime;
                 if (timeDialogo >= 1) 
                 {
-                    Debug.Log("Colocar dialogo"); //objInter.DetenerDialogo();
+                    //Debug.Log("Colocar dialogo"); //objInter.DetenerDialogo();
                     detectScene = SecuenceDetect.resetScene;
                 }
                 if (timeDialogo >= 2) Debug.Log("Final dialogo 2");//detectScene = SecuenceDetect.resetScene;

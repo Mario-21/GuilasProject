@@ -6,12 +6,11 @@ using UnityEngine.SceneManagement;
 public class IntermediarioMenuManager : MonoBehaviour
 {
     public NivelMenuManager menuManager;
-    public EventReference estaticaSound;
     bool menuBool;
     public void LlamarEstatica()
     {
-        menuManager.animadorMenu.SetBool("Estatica", true);
-        RuntimeManager.PlayOneShot(estaticaSound);
+        menuManager.animadorMenu.SetTrigger("EstaticaTrigger");
+        RuntimeManager.PlayOneShot(FMODEvent.instancia.estatica_UI);
     }
     public void ApagarEstatica()
     {
@@ -42,7 +41,7 @@ public class IntermediarioMenuManager : MonoBehaviour
     public void EstaticaCambiarZona() 
     {
         menuManager.animadorMenu.SetTrigger("EstaticaSalir");
-        RuntimeManager.PlayOneShot(estaticaSound);
+        //RuntimeManager.PlayOneShot(FMODEvent.instancia.estatica_UI);
     }
     public void EstablecerDatosNivel()
     {
@@ -53,5 +52,19 @@ public class IntermediarioMenuManager : MonoBehaviour
     {
         EstructuraNiveles.nombreNivel = menuManager.menuPrincipal;
         menuManager.animadorMenu.SetTrigger("SalirPantalla");
+    }
+    public void LlamarFlechaDerecha()
+    {
+        menuManager.animadorMenu.SetTrigger("EstaticaActualizar");
+        menuManager.flechas = true;
+    }
+    public void LlamarFlechaIzquierda()
+    {
+        menuManager.animadorMenu.SetTrigger("EstaticaActualizar");
+        menuManager.flechas = false;
+    }
+    public void EstablecerInfoMenuFlechas()
+    {
+        menuManager.Flechas();
     }
 }

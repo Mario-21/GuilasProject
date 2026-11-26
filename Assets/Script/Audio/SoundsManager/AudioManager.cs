@@ -25,13 +25,6 @@ public class AudioManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        /*
-        if(instancia != null)
-        {
-            Debug.LogError("Se ha encontrado más de un Audio manager");
-        }
-        instancia = this;
-        */
         eventInstances = new List<EventInstance>();
         eventEmitters = new List<StudioEventEmitter>();
     }
@@ -63,7 +56,6 @@ public class AudioManager : MonoBehaviour
         {
             //Para el audio
             eventInstance.setPaused(PauseMenu.pause);
-            Debug.Log("Audios Continue");
         }
         foreach (StudioEventEmitter eventEmitter in eventEmitters)
         {
@@ -77,7 +69,6 @@ public class AudioManager : MonoBehaviour
             //Para el audio
             eventInstance.setPaused(PauseMenu.pause);
 
-            Debug.Log("Audios Pausados");
         }
         foreach (StudioEventEmitter eventEmitter in eventEmitters)
         {

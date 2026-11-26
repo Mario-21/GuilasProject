@@ -14,11 +14,11 @@ public class DefinirSiguienteNivel : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        ControladorListasNivel.nombreSiguienteNivel = siguienteNivelNombre;
+        ManagerPantallasDeCarga.nombreSiguienteNivel = siguienteNivelNombre;
         //EstablecerSiguienteNivel(siguienteNivelNombre);
     }
     void EstablecerSiguienteNivel(string nombreNivel)
     {
-        ControladorListasNivel.nombreSiguienteNivel = siguienteNivelNombre;
+        ManagerPantallasDeCarga.nombreSiguienteNivel = siguienteNivelNombre;
     }
 }

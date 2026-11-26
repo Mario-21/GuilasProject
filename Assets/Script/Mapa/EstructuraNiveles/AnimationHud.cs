@@ -9,6 +9,7 @@ public class AnimationHud : MonoBehaviour
     public static Animator detectar_echar;
     private void Awake()
     {
-        detectar_echar = GameObject.Find("Detectar_Echar Event").GetComponent<Animator>();
+        detectar_echar = GetComponent<Animator>();
+        //detectar_echar = GameObject.Find("Detectar_Echar Event").GetComponent<Animator>();
     }
 }

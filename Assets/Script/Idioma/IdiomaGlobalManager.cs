@@ -51,16 +51,16 @@ public class IdiomaGlobalManager : MonoBehaviour, IDataPersistenceNoCrypted
     public void LoadDataNoCrypted(NoEncryptedGameData noEncryptedGameData)
     {
         this.idiomaActual = noEncryptedGameData.idioma;
-        Debug.Log("Idioma Establecido " + noEncryptedGameData.idioma);
+        //Debug.Log("Idioma Establecido " + noEncryptedGameData.idioma);
     }
     public void SavaDataNoCrypted(ref NoEncryptedGameData noEncryptedGameData)
     {
         noEncryptedGameData.idioma = this.idiomaActual;
-        Debug.Log("Idioma Guardado");
+        //Debug.Log("Idioma Guardado");
     }
     private void Update()
     {
-        Debug.Log("Hola, esto IdiomaGlobalManager y has seleccionado el idioma " + idiomaActual);
+        //Debug.Log("Hola, esto IdiomaGlobalManager y has seleccionado el idioma " + idiomaActual);
     }
 /*
     public static void EstablecerIdiomaStatic(string idiomaSeleccionado)

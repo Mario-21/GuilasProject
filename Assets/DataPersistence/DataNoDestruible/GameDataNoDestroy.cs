@@ -23,6 +23,8 @@ public class GameDataNoDestroy : MonoBehaviour
 
     private void Awake()
     {
+        //Anula todos los debug.Log para comprobar si funciona mejor
+        //Debug.unityLogger.logEnabled = false;
         if (GameDataNoDestroy.instance == null)
         {
             GameDataNoDestroy.instance = this;

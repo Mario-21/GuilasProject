@@ -3,17 +3,21 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class ControladorListasNivel : MonoBehaviour
+public class ManagerPantallasDeCarga : MonoBehaviour
 {
     //O hacer una instancia o el nombre statico
-
+    [Header("Controlador Escritura Pantalla Carga")]
+    [SerializeField] UI_Jefa jefa;
+    [Header("Animador Pantalla de Carga")]
+    public Animator animadorPantallasCarga;
+    [Header("InformacionNiveles")]
     public static string nombreSiguienteNivel;
     public string archivoNivelPantallaCarga;
     public GameObject asignacionObjetosDictionary;
     public GameObject asignacionDataPlayer;
 
-    [SerializeField] Text texto;
-    int indexListInfoNivel;
+    bool establecerObjetos;
+
     public List<InfoNivel> informacionNiveles;
     void Start()
     {
@@ -21,37 +25,49 @@ public class ControladorListasNivel : MonoBehaviour
         {
             if(informacionNiveles[i].nivelNombre == nombreSiguienteNivel)
             {
-                indexListInfoNivel = i;
+                //indexListInfoNivel = i;
                 ListaReliquias.instancia.numReliquiaNivel = informacionNiveles[i].numReliquia;
                 //EscribirPantallaCargaNiveles es un mera referencia para acordarme de los datos que tengo que obtener
                 //EscribirPantallaCargaNiveles.EscribirTextoStatic(idiomaSelecionado.ToString(), nameArchivo, textoUICarga, velocidadLetra, letraInvisible);
                 EstructuraNiveles.nivel = informacionNiveles[i].scenaNivel;
                 EstructuraNiveles.nombreNivel = informacionNiveles[i].nombreNivelEscena;
                 CheckPointController.numeroCheckPoint = informacionNiveles[i].spawnInicial;
-                StartCoroutine(SpawneoListaObjetosNivel(informacionNiveles));
+                //StartCoroutine(SpawneoListaObjetosNivel(informacionNiveles));
+                //Spawn Listas objetos y objetivos
+                Instantiate(asignacionDataPlayer);
+                Instantiate(informacionNiveles[i].listaObjetosNivel);
+                Instantiate(informacionNiveles[i].listaObjectives);
+
                 switch (IdiomaGlobalManager.instanciaIdioma.idiomaActual)
                 {
                     case "Español":
-                        archivoNivelPantallaCarga = informacionNiveles[i].archiveSpanish;
+                        archivoNivelPantallaCarga = informacionNiveles[i].archiveSpanish + ".txt";
                         break;
                     case "English":
-                        archivoNivelPantallaCarga = informacionNiveles[i].archiveEnglish;
+                        archivoNivelPantallaCarga = informacionNiveles[i].archiveEnglish + ".txt";
                         break;
                 }
                 break;
             }
         }
-        texto.text = nombreSiguienteNivel + " La escena del nivel es " + EstructuraNiveles.nivel + " y el nombre de la escena es " + EstructuraNiveles.nombreNivel;
     }
-    IEnumerator SpawneoListaObjetosNivel(List<InfoNivel> listaInfoNivel)
+    private void Update()
     {
-        Instantiate(asignacionDataPlayer);
-        Instantiate(listaInfoNivel[indexListInfoNivel].listaObjetosNivel);
-        Instantiate(listaInfoNivel[indexListInfoNivel].listaObjectives);
-        yield return new WaitForSeconds(0.2f);
-        Instantiate(asignacionObjetosDictionary);
-    }
+        if (Input.GetButtonDown("Jump") && !establecerObjetos)
+        {
+            //Spawneas el objeto que asigna los nombres de los objetos del nivel
+            Instantiate(asignacionObjetosDictionary);
 
+            //Establece que archivo va a escribir el controlador de escritura
+            jefa.nombreArchivoCarga = archivoNivelPantallaCarga;
+
+            //Cambias al siguiente estado de la animación
+            animadorPantallasCarga.SetTrigger("EntrarLlamada");
+
+            //Evitas spawnear más de la cuenta
+            establecerObjetos = true;
+        }
+    }
 }
 [System.Serializable]
 public class InfoNivel

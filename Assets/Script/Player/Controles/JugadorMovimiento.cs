@@ -166,12 +166,12 @@ public class JugadorMovimiento : MonoBehaviour
         //Para que suceda la animacion suspenderte en el aire
         if (!onGround && !onWater && !subirEscalera.escalar)
         {
-            Debug.Log("La Cancelacion no se esta dando del aire");
+            //Debug.Log("La Cancelacion no se esta dando del aire");
             animBodyP.SetBool("Aire", true);
         }
         else if (onGround || subirEscalera.escalar || onWater)
         {
-            Debug.Log("La Cancelacion del aire se cumple");
+            //Debug.Log("La Cancelacion del aire se cumple");
             animBodyP.SetBool("Aire", false);
         }
     }

@@ -83,7 +83,7 @@ public class NoWeapon : MonoBehaviour
             mochilaSprite.enabled = false;
             correaMochilaSprite.enabled = false;
 
-            Debug.Log("No tengo arma");
+            //Debug.Log("No tengo arma");
         }
     }
 }

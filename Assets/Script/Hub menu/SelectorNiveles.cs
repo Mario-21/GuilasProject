@@ -14,7 +14,7 @@ public class SelectorNiveles : MonoBehaviour
     {
         EstructuraNiveles.nivel = escenaPantallaCarga;
         EstructuraNiveles.nombreNivel = nombreEscenaPantallaCarga;
-        ControladorListasNivel.nombreSiguienteNivel = nombreNivel;
+        ManagerPantallasDeCarga.nombreSiguienteNivel = nombreNivel;
         AnimationHud.detectar_echar.SetTrigger("Detectar_Echar");
     }
 }

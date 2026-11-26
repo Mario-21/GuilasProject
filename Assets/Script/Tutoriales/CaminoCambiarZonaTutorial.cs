@@ -5,6 +5,7 @@ using UnityEngine;
 [RequireComponent(typeof(ZonaChangeSound))]
 public class CaminoCambiarZonaTutorial : MonoBehaviour
 {
+    public int indexMod;
     [Header("Definir Tutorial Carga")]
     public string definirTutorial;
     [Header("Escena y Spawn")]
@@ -51,13 +52,14 @@ public class CaminoCambiarZonaTutorial : MonoBehaviour
                 //Parar el Movimiento del Player
                 BloquearMovimientoPlayer.instanceBloqPlayerMov.BloquearMovPlayer();
                 //Cambiar Zona
+                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
                 CheckPointController.numeroCheckPoint = checkpointSpanwScene;
                 EstructuraNiveles.nivel = siguienteEscena;
                 EstructuraNiveles.nombreNivel = nombreSiguienteEscena;
                 AnimationHud.detectar_echar.SetTrigger("Detectar_Echar");
                 iconoZone.SetActive(false);
                 //Define qur pantalla de carga aparecera en la siguiente escena.
-                ControladorListasNivel.nombreSiguienteNivel = definirTutorial;
+                ManagerTextosEntreNiveles.definicionTextoEntreNiveles = definirTutorial;
                 //Desactivar el controlerTutoriales en caso de que haya una queue contenida
                 if (ControlerTutoriales.instanciaTutoriales.colaTutoriales.Count > 0) ControlerTutoriales.instanciaTutoriales.gameObject.SetActive(false);
             }

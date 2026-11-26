@@ -6,8 +6,8 @@ public class AsignacionNombreObjetoDictionary : MonoBehaviour
 {
     void Start()
     {
-        //EstablecerNombresObjetosNivel();
-        Invoke("EstablecerNombresObjetosNivel", 1f);
+        EstablecerNombresObjetosNivel();
+        //Invoke("EstablecerNombresObjetosNivel", 1f);
     }
     private void Update()
     {
@@ -17,7 +17,7 @@ public class AsignacionNombreObjetoDictionary : MonoBehaviour
         SaveScene.instancia.listaItemsNivelGuardar[indexSavedata].nombreObjetoIngles = idioma.english;
         */
     }
-    void EstablecerNombresObjetosNivel()
+    public void EstablecerNombresObjetosNivel()
     {
         if (SaveScene.instancia == null || DataPersistenceManager.instance == null || DataPersistenceManager.instance.itemDataLanguage == null)
         {
@@ -31,12 +31,12 @@ public class AsignacionNombreObjetoDictionary : MonoBehaviour
 
             if(SaveScene.instancia.listaItemsNivelGuardar[i].idObjeto == "")
             {
-                Debug.Log("Esto esta vacio y soy " + SaveScene.instancia.listaItemsNivelGuardar[i].nombreObjeto);
+                //Debug.Log("Esto esta vacio y soy " + SaveScene.instancia.listaItemsNivelGuardar[i].nombreObjeto);
             }
             else
             {
 
-                Debug.Log("Esto esta relleno y soy " + SaveScene.instancia.listaItemsNivelGuardar[i].nombreObjeto);
+                //Debug.Log("Esto esta relleno y soy " + SaveScene.instancia.listaItemsNivelGuardar[i].nombreObjeto);
 
                 // Guardamos el resultado del TryGetValue en un booleano
                 bool encontrado = DataPersistenceManager.instance.itemDataLanguage.itemsName.TryGetValue(
@@ -67,22 +67,4 @@ public class AsignacionNombreObjetoDictionary : MonoBehaviour
             }
         }
     }
-
-    /*
-    void EstablecerObjetosNivelLista()
-    {
-        for (int i = 0; i < objetosNivel.Count; i++)
-        {
-            IdiomasItems idiomasItems = new IdiomasItems();
-
-            DataPersistenceManager.instance.itemDataLanguage.itemsName.TryGetValue(objetosNivel[i].idObjeto, out idiomasItems);
-
-            SaveScene.instancia.listaItemsNivelGuardar[objetosNivel[i].idListaNivelObjetos].nombreObjetoEspañol = idiomasItems.spanish;
-            SaveScene.instancia.listaItemsNivelGuardar[objetosNivel[i].idListaNivelObjetos].nombreObjetoIngles = idiomasItems.english;
-            //DataPersistenceManager.instance.itemDataLanguage.itemsName.TryGetValue(SaveScene.instancia.listaItemsNivelGuardar[i].idObjeto, out idiomasItems);
-            //SaveScene.instancia.listaItemsNivelGuardar[i].nombreObjetoEspañol = idiomasItems.spanish;
-            //SaveScene.instancia.listaItemsNivelGuardar[i].nombreObjetoIngles = idiomasItems.english;
-        }
-    }
-    */
 }

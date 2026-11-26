@@ -2,62 +2,59 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
+using FMOD.Studio;
 public class UI_Jefa : MonoBehaviour
 {
     public static UI_Jefa instanciaJefa;
 
+    [Header("Informacion Principal Texto de Carga")]
     public EscribirPantallaCargaNiveles textPantalla;
-    public Text textoUICarga;
+    public TextMeshProUGUI textoUICargaPro;
+    public Animator textoUIContinuarPro;
+    [SerializeField] Animator animPantallaDeCarga;
     public float velocidadLetra;
     public bool letraInvisible;
+    [HideInInspector] public string nombreArchivoCarga;
     public float tiempoEsperaLimite = 1;
     public float tiempoEspera;
-
-    public ControladorListasNivel controladorListas;
-
-    private void Awake()
-    {
-        
-    }
+    EventInstance letrasSound;
     void Start()
     {
-        controladorListas = FindObjectOfType<ControladorListasNivel>();
+        letrasSound = AudioManager.instancia.CreateEventInstance(FMODEvent.instancia.letrasCarga_UI);
         //textPantalla.EscribirTexto(nameArchivo, textoUICarga, velocidadLetra, letraInvisible);
         //EscribirPantallaCarga();
         Invoke("EscribirPantallaCarga", 0.5f);
-        //Debug.Log(Application.dataPath + "/Textos/Text_PantallaCarga/" + idiomaSelecionado + "/" + nameArchivo + ".txt");
-        /*
-        if(idiomaActual == idiomaSelecionado.ToString())
-        {
-            Debug.Log(idiomaSelecionado.ToString());
-        }*/
-        //IdiomaSelecionador(idiomaSelecionado.ToString());
-        
 
     }
     private void Update()
     {
         if(textPantalla.escribirPantallaSolo.Count <= 0)
         {
+            letrasSound.stop(STOP_MODE.ALLOWFADEOUT);
             tiempoEspera += Time.deltaTime;
+            //Deberia hacer algo para que en cuanto detecto
             if(tiempoEspera >= tiempoEsperaLimite)
             {
+                textoUIContinuarPro.enabled = true;
+                //Debug.Log("Ya puedes pulsar el boton para cambiar de escena");
                 if (Input.GetButtonDown("Jump"))
                 {
-                    AnimationHud.detectar_echar.SetTrigger("Detectar_Echar");
+                    animPantallaDeCarga.SetTrigger("EstaticaCambiarNivel");
                 }
             }
         }
     }
     void EscribirPantallaCarga()
     {
+        letrasSound.start();
         switch (IdiomaGlobalManager.instanciaIdioma.idiomaActual)
         {
             case "Español":
-                EscribirPantallaCargaNiveles.EscribirTextoStatic(IdiomaGlobalManager.rutaPantallaCargaSpanish, controladorListas.archivoNivelPantallaCarga, textoUICarga, velocidadLetra, letraInvisible);
+                EscribirPantallaCargaNiveles.EscribirTextoStatic(IdiomaGlobalManager.rutaPantallaCargaSpanish, nombreArchivoCarga, textoUICargaPro, velocidadLetra, letraInvisible);
                 break;
             case "English":
-                EscribirPantallaCargaNiveles.EscribirTextoStatic(IdiomaGlobalManager.rutaLoadScreenEnglish, controladorListas.archivoNivelPantallaCarga, textoUICarga, velocidadLetra, letraInvisible);
+                EscribirPantallaCargaNiveles.EscribirTextoStatic(IdiomaGlobalManager.rutaLoadScreenEnglish, nombreArchivoCarga, textoUICargaPro, velocidadLetra, letraInvisible);
                 break;
         }
     }

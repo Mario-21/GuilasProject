@@ -8,6 +8,8 @@ public class EstructuraNiveles
 {
     public static int nivel;
     public static string nombreNivel;
+
+    private AsyncOperation asyncLoad;
     public void PasarNivelAnimacion(int indexNivel)
     {
         SceneManager.LoadScene(indexNivel);
@@ -17,18 +19,13 @@ public class EstructuraNiveles
         //Es probable que necesite un ref, me suena mucho que al hacer algo así los nombre no los pillaba bien o algo
         SceneManager.LoadScene(nombre);
     }
-    public void PasarNivelNombreAnimacionAsync(string nombre)
+    public void PasarNivelNombreAsync(string nombreEscena)
     {
-        //Es probable que necesite un ref, me suena mucho que al hacer algo así los nombre no los pillaba bien o algo
-        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(nombre);
-        //asyncLoad.allowSceneActivation = false;
-        while (asyncLoad.progress < 0.9f)
-        {
-            Debug.Log("Progreso cargar " + asyncLoad.progress);
-        }
-        if(asyncLoad.progress >= 1f)
-        {
-            Debug.Log("Progreso de cargar se ha completado " + asyncLoad.progress);
-        }
+        asyncLoad = SceneManager.LoadSceneAsync(nombreEscena);
+        asyncLoad.allowSceneActivation = false;
+    }
+    public void LlamarEscenaAsync()
+    {
+        asyncLoad.allowSceneActivation = true;
     }
 }

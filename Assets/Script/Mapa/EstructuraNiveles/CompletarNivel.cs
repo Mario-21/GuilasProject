@@ -17,8 +17,8 @@ public class CompletarNivel : MonoBehaviour //, IDataPersistence
     [SerializeField] bool hayMisiones;
     [Tooltip("Esto se activará solo en el nivel final")]
     [SerializeField] bool nivelFinal;
-    [Header("Bloquear Movimiento")]
-    [SerializeField] BloquearMovimientoPlayer blockPlayer;
+    //[Header("Bloquear Movimiento")]
+    //[SerializeField] BloquearMovimientoPlayer blockPlayer;
     private void Start()
     {
         GameDataNoDestroy.instance.gameData.nivelesComplete.TryGetValue(idNivel, out triggerPasarNivel);
@@ -29,21 +29,24 @@ public class CompletarNivel : MonoBehaviour //, IDataPersistence
     {
         if (collision.gameObject.CompareTag("Player"))
         {
+            //NOTA: TODOS ESTOS DATOS SEGURAMENTE LOS COLOCARÉ EN EL GAMEDATA Y SOLO TENGA QUE LLAMARSE DESDE AHÍ, TANTO EL RESETEO DE DATOS, COMO LOS GUARDADOS.
+
             triggerPasarNivel = true;
             /* /////////////////////////////////// */
             //Cuando acabes un nivel, te reestablecera la posibilidad de volver a cargar tu munición ya que la DataPlayer se elimina, n
             //blockPlayer.pistol.ammoData = true;
-            GameDataNoDestroy.instance.gameData.ammoActual = blockPlayer.pistol.municion;
+            GameDataNoDestroy.instance.gameData.ammoActual = BloquearMovimientoPlayer.instanceBloqPlayerMov.pistol.municion;
             //En caso de estar en el último nivel del juego que establezca que te has pasado el juego.
             if (nivelFinal) GameDataNoDestroy.instance.gameData.juegoCompletadoNiveles = true;
             //Guardar GameData
             GuardarNivel();
             //Guardar el nivel que acabas de pasarte
             GameDataNoDestroy.instance.gameData.ultimoNivelSuperado = definicionNivelActual;
+
             //Lo reescribe en la data para que luego cuando inicies de nuevo el juego pueda reestablecer los últimos datos con los que te quedaste
             GameDataNoDestroy.instance.SaveGame();
             //Bloqueamos las acciones del Jugador
-            blockPlayer.BloquearMovPlayer();
+            BloquearMovimientoPlayer.instanceBloqPlayerMov.BloquearMovPlayer();
             //Limpiamos los sonidos para cambiar de zona
             AudioManager.instancia.CleanUp();
             MusicAmbienceManager.instance.CleanAmbienceMusic();
@@ -53,16 +56,18 @@ public class CompletarNivel : MonoBehaviour //, IDataPersistence
             //Si no hay misiones en el nivel normal, pues que simplemente coloque la defición del mismo Script
             if (!hayMisiones)
             {
-                ControladorListasNivel.nombreSiguienteNivel = definicionSiguienteNivel;
+                ManagerPantallasDeCarga.nombreSiguienteNivel = definicionSiguienteNivel;
             }
             //En caso de si existir misiones, que pase directamente a la ListMissions y que allí te establezca la definición en base al número de misiones completadas
             else
             {
                 ListMissions.instanceMissions.MisionesCompletasPantallaCarga();
             }
-            
-            //Llamamos al "Fundido a negro".
-            AnimationHud.detectar_echar.SetTrigger("Detectar_Echar");
+
+            //Llamamos a la estatica final tanto al 
+            AnimationHud.detectar_echar.SetTrigger("EstaticaFinalNivel");
+            AudioManager.instancia.PlayOneShot(FMODEvent.instancia.estatica_UI);
+
             //Reestablecemos los checkpoints
             CheckPointController.numeroCheckPoint = 0;
             //Limpiamos el inventario

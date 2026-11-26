@@ -20,7 +20,7 @@ public class EscribirEscenas : MonoBehaviour
     public List<Derrumbamiento> derrumbamientos;
     public List<Detectar_y_Echar> detectares;
     public List<SelectorNiveles> selectores;
-    public List<ControladorListasNivel> controladorListasNiveles;
+    public List<ManagerPantallasDeCarga> controladorListasNiveles;
     public List<CallScene> callScenes;
     public List<LevelButton> levelButtons;
     public List<GoLevel> goLevels;
@@ -165,7 +165,7 @@ public class EscribirEscenas : MonoBehaviour
         UnityEngine.Object[] cameras2 = BuscarScripts(typeof(CameraShake));
         UnityEngine.Object[] detectores = BuscarScripts(typeof(Detectar_y_Echar));
         UnityEngine.Object[] selectoresNiveles = BuscarScripts(typeof(SelectorNiveles));
-        UnityEngine.Object[] controladores = BuscarScripts(typeof(ControladorListasNivel));
+        UnityEngine.Object[] controladores = BuscarScripts(typeof(ManagerPantallasDeCarga));
         UnityEngine.Object[] llamadasEscenas = BuscarScripts(typeof(CallScene));
         UnityEngine.Object[] levelesButton = BuscarScripts(typeof(LevelButton));
         UnityEngine.Object[] goLeveles = BuscarScripts(typeof(GoLevel));
@@ -209,7 +209,7 @@ public class EscribirEscenas : MonoBehaviour
         EntrarLista<CameraShake>(cameras2, cameras);
         EntrarLista<Detectar_y_Echar>(detectores, detectares);
         EntrarLista<SelectorNiveles>(selectoresNiveles, selectores);
-        EntrarLista<ControladorListasNivel>(controladores, controladorListasNiveles);
+        EntrarLista<ManagerPantallasDeCarga>(controladores, controladorListasNiveles);
         EntrarLista<CallScene>(llamadasEscenas, callScenes);
         EntrarLista<LevelButton>(levelesButton, levelButtons);
         EntrarLista<GoLevel>(goLeveles, goLevels);
@@ -309,7 +309,7 @@ public class EscribirEscenas : MonoBehaviour
         //ControladoresListaNivel
         if (controladorListasNiveles.Count > 0)
         {
-            foreach (ControladorListasNivel contro in controladorListasNiveles)
+            foreach (ManagerPantallasDeCarga contro in controladorListasNiveles)
             {
                 for(int i = 0; i < contro.informacionNiveles.Count; i++)
                 {

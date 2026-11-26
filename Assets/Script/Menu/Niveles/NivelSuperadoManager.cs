@@ -109,7 +109,6 @@ public class NivelSuperadoManager : MonoBehaviour
 	{
 		//Dirigete a la pantalla de carga del siguiente nivel
 		EstructuraNiveles.nombreNivel = nombreEscenaMenuCampaña;
-		AnimationHud.detectar_echar.SetTrigger("Detectar_Echar");
 	}
 
 	public void SiguienteNivel()
@@ -119,7 +118,6 @@ public class NivelSuperadoManager : MonoBehaviour
 
 		//Dirigete a la pantalla de carga del siguiente nivel
 		EstructuraNiveles.nombreNivel = nombrePantallaCarga;
-		AnimationHud.detectar_echar.SetTrigger("Detectar_Echar");
 	}
 
 	public void InfoReliquia()

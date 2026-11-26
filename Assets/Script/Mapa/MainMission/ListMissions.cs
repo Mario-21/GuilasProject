@@ -87,16 +87,16 @@ public class ListMissions : MonoBehaviour
         switch (numMissionsSuccess)
         {
             case 0:
-                ControladorListasNivel.nombreSiguienteNivel = definicionSiguienteNivel[0];
+                ManagerPantallasDeCarga.nombreSiguienteNivel = definicionSiguienteNivel[0];
                 break;
             case 1:
-                ControladorListasNivel.nombreSiguienteNivel = definicionSiguienteNivel[1];
+                ManagerPantallasDeCarga.nombreSiguienteNivel = definicionSiguienteNivel[1];
                 break;
             case 2:
-                ControladorListasNivel.nombreSiguienteNivel = definicionSiguienteNivel[2];
+                ManagerPantallasDeCarga.nombreSiguienteNivel = definicionSiguienteNivel[2];
                 break;
             case 3:
-                ControladorListasNivel.nombreSiguienteNivel = definicionSiguienteNivel[3];
+                ManagerPantallasDeCarga.nombreSiguienteNivel = definicionSiguienteNivel[3];
                 break;
 
 

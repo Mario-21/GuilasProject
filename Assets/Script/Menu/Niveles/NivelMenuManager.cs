@@ -46,8 +46,7 @@ public class NivelMenuManager : MonoBehaviour
 	[SerializeField] int indexInformacionNivelMenu;
 	public List<InformacionNivelMenu> informacionNivelMenu;
 
-	[Header("Sonidos del Menu")]
-	[SerializeField] EventReference sonidoTransiciones;
+	[HideInInspector] public bool flechas;
 
 	void Start()
 	{
@@ -170,14 +169,12 @@ public class NivelMenuManager : MonoBehaviour
 		Debug.Log("Me dirijo a " + EstructuraNiveles.nombreNivel);
 
 		//Pasa la definicion del nivel para saber que información debe trasladar en la pantalla de carga
-		ControladorListasNivel.nombreSiguienteNivel = informacionNivelMenu[indexInformacionNivelMenu].definicionNivel;
+		ManagerPantallasDeCarga.nombreSiguienteNivel = informacionNivelMenu[indexInformacionNivelMenu].definicionNivel;
 
 		//Animación de transición a la pantalla carga
 		//Dirigete a la pantalla de carga del siguiente nivel
 		//Provisional
 		//AnimationHud.detectar_echar.SetTrigger("Detectar_Echar");
-		//animadorMenu.SetTrigger("EstaticaCambiarZona");
-		//RuntimeManager.PlayOneShot(sonidoTransiciones);
 
 		//Sobreescribe el nivel al que te diriges actualmente
 		GameDataNoDestroy.instance.gameData.ultimoNivelSeleccionado = informacionNivelMenu[indexInformacionNivelMenu].definicionNivel;
@@ -186,9 +183,24 @@ public class NivelMenuManager : MonoBehaviour
 	}
 
 //--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
+/// <summary>
+/// Flecha Derecha = true, Flecha Izquierda = false;
+/// </summary>
+	public void Flechas()
+	{
+		switch (flechas)
+		{
+			case true:
+				FlechaDerecha();
+				break;
+			case false:
+				FlechaIzquierda();
+				break;
+		}
+	}
 	public void FlechaDerecha()
 	{
+		AudioManager.instancia.PlayOneShot(FMODEvent.instancia.botonMenu_UI);
 		if (indexInformacionNivelMenu < informacionNivelMenu.Count - 1)
 		{
 			indexInformacionNivelMenu++;
@@ -210,6 +222,7 @@ public class NivelMenuManager : MonoBehaviour
 	}
 	public void FlechaIzquierda()
 	{
+		AudioManager.instancia.PlayOneShot(FMODEvent.instancia.botonMenuPitch_UI);
 		if (indexInformacionNivelMenu > 0)
 		{
 			indexInformacionNivelMenu--;
