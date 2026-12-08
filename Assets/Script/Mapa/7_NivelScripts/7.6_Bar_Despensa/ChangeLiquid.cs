@@ -9,6 +9,8 @@ public class ChangeLiquid : MonoBehaviour
     [SerializeField] LiquidColor colorLiquid;
     public int typeDrink;
 
+    public ContenidoLiquido definicionDelLiquido;
+
     bool cup;
     bool player;
 
@@ -22,8 +24,13 @@ public class ChangeLiquid : MonoBehaviour
                 Debug.Log("Liquid Change");
                 colorLiquid.selectedDrink = typeDrink;
                 LiquidColor.liquid.selectedDrink = typeDrink;
+                //DefinirLiquido();
             }
         }
+    }
+    void DefinirLiquido()
+    {
+        NivelManager.instanciaNivel.informacionDelNivel.liquidoDelNivel.contenidoLiquido = definicionDelLiquido;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

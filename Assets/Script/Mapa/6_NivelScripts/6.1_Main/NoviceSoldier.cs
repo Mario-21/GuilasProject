@@ -25,6 +25,10 @@ public class NoviceSoldier : MonoBehaviour
             Destroy(gameObject);
         }
     }
+    private void Start()
+    {
+        //Colocar que si activarCronometro es falso que lo coloque en verdadero, esto se aplicará a cualquier script que tenga en cuenta la mecanica del cronometro.
+    }
     void Update()
     {
         StopTime();

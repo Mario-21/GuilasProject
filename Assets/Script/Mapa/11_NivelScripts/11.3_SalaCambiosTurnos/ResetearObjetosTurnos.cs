@@ -11,6 +11,8 @@ public class ResetearObjetosTurnos : MonoBehaviour
     [Header("Turno Informe")]
     [Tooltip("En que turno quieres que se anulen las variables")]
     public int casoTurnoRequerido;
+    [Header("Turno Quitar Objetos")]
+    public TurnosDeTrabajo turnoQuitarObjeto;
 
     void Start()
     {
@@ -33,6 +35,16 @@ public class ResetearObjetosTurnos : MonoBehaviour
                 StatusGameobjectsVariables.statusGameobject.modificacion[variablesCambiar[i].indexVariable].modificacion = false;
             }
 
+        }
+    }
+    void QuitarObjetosColocados()
+    {
+        if(NivelManager.instanciaNivel.informacionDelNivel.turnosTrabajoDelNivel.turnoActual != turnoQuitarObjeto)
+        {
+            for (int i = 0; i < variablesCambiar.Count; i++)
+            {
+                StatusGameobjectsVariables.statusGameobject.modificacion[variablesCambiar[i].indexVariable].modificacion = false;
+            }
         }
     }
 

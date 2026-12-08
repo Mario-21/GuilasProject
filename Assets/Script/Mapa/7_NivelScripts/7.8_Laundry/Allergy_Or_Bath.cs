@@ -55,6 +55,30 @@ public class Allergy_Or_Bath : MonoBehaviour
         }
         
     }
+    void BeberBebida()
+    {
+        if (activador.modificacion)
+        {
+            beberEffect.Play();
+            //Quita el liquido del vaso en la UI
+            ChangeGlass();
+            //primero revisa la bebida
+            switch (NivelManager.instanciaNivel.informacionDelNivel.liquidoDelNivel.contenidoLiquido)
+            {
+                case ContenidoLiquido.Naranja: 
+                case ContenidoLiquido.Pera:
+                    NivelManager.instanciaNivel.informacionDelNivel.liquidoDelNivel.numConsumicion++;
+                    //En caso de cumplir el limite de bebida, el enemigo ira al baño
+                    Bath();
+                    break;
+                case ContenidoLiquido.Manzana:
+                    //Alergia
+                    AllergyDrink();
+                    break;
+            }
+            activador.modificacion = false;
+        }
+    }
     void Bath()
     {
         if(LiquidColor.liquid.consumption >= 3) 

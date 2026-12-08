@@ -42,12 +42,6 @@ public class ButtonRevive : MonoBehaviour
         //Restaurar el estado de los últimos tutoriales del último punto de guardado 
         if (ControlerTutoriales.instanciaTutoriales != null) Revive.instanceRevive.RevivirTutoriales();
     }
-
-
-    public void ButtonResetTerminales()
-    {
-        //if (TotalTerminales.terminalesTotales != null) revivirScene.ResetearTerminales();
-    }
     public void ReloadScene(string name)
     {
         transicionPause.SetTrigger(name);

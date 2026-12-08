@@ -9,11 +9,13 @@ public class EnemyOnDispositivo : MonoBehaviour
     void Start()
     {
         device = GetComponent<DispositivoElectrico>();
+        //El enemigo ha pasado cerca del aparato y lo ha encendido
+
         if(StatusGameobjectsVariables.statusGameobject.modificacion[indexModEnemy].modificacion)
         {
             this.enabled = false;
         }
-        if (device.luzOn)
+        if (device.aparatoEncendido)
         {
             StatusGameobjectsVariables.statusGameobject.modificacion[indexModEnemy].modificacion = true;
         }
@@ -25,7 +27,7 @@ public class EnemyOnDispositivo : MonoBehaviour
         {
             device.gastarElectricidad = true;
             //Enemigo encendera el dispositivo manualmente
-            device.luzOn = true;
+            device.aparatoEncendido = true;
             //Calcula el gasto Electrico
             //TipoDispositivo dispositivo = new TipoDispositivo();
             //dispositivo.GastoElectrico(ref TurnosWorked.extras.valorGenerador, device.gastoElectrico, ref device.luzOn);
@@ -36,5 +38,19 @@ public class EnemyOnDispositivo : MonoBehaviour
             //Desactiva Script
             this.enabled = false;
         }
+    }
+    void ActivarDispositivoEnemigo()
+    {
+        //Enemigo encendera el dispositivo manualmente para saber que tiene que ejecutar
+        device.aparatoEncendido = true;
+
+        //Acciona el dispositivo
+        device.Dispositivo();
+
+        //Acciona su variable para que solo la ejecute una vez
+        StatusGameobjectsVariables.statusGameobject.modificacion[indexModEnemy].modificacion = true;
+
+        //Desactiva Script
+        this.enabled = false;
     }
 }

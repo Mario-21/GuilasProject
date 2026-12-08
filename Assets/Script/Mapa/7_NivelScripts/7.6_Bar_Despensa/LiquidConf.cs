@@ -11,6 +11,7 @@ public class LiquidConf : MonoBehaviour
     {
         bebidaColor = GetComponent<SpriteRenderer>();
         //liquidColor = FindObjectOfType<LiquidColor>();
+        //TipoLiquido();
     }
 
     // Update is called once per frame
@@ -21,5 +22,9 @@ public class LiquidConf : MonoBehaviour
     void DrinkType()
     {
         bebidaColor.color = liquid[LiquidColor.liquid.selectedDrink];
+    }
+    void TipoLiquido()
+    {
+        bebidaColor.color = NivelManager.instanciaNivel.informacionDelNivel.liquidoDelNivel.colorBebida;
     }
 }

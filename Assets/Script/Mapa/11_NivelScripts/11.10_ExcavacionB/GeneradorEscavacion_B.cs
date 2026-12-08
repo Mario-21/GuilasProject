@@ -12,6 +12,12 @@ public class GeneradorEscavacion_B : MonoBehaviour
     public Image barraGenerador;
 
     public static float barraGenNumber;
+
+    float valorGenerador;
+    private void Start()
+    {
+        valorGenerador = NivelManager.instanciaNivel.informacionDelNivel.turnosTrabajoDelNivel.energiaConsumida;
+    }
     void Update()
     {
         barraGenerador.fillAmount = barraGenNumber;
@@ -46,6 +52,34 @@ public class GeneradorEscavacion_B : MonoBehaviour
         else
         {
             barraGenerador.color = Color.red;
+        }
+    }
+    void ActualizarBarraGenerador()
+    {
+        if(valorGenerador != NivelManager.instanciaNivel.informacionDelNivel.turnosTrabajoDelNivel.energiaConsumida)
+        {
+            //Calcula el estado de la barra
+            barraGenerador.fillAmount = NivelManager.instanciaNivel.informacionDelNivel.turnosTrabajoDelNivel.energiaConsumida / 100;
+
+            //Cambia el color de la barra en base a la energia
+            ColorGenerador();
+
+            //Revisa si has sobrepasado el límite de energía
+            LimiteEnergía();
+
+            //Actualiza el valor del generador para que no repita la ejecucion hasta cambiar algo.
+            valorGenerador = NivelManager.instanciaNivel.informacionDelNivel.turnosTrabajoDelNivel.energiaConsumida;
+        }
+    }
+    void LimiteEnergía()
+    {
+        if (NivelManager.instanciaNivel.informacionDelNivel.turnosTrabajoDelNivel.energiaConsumida >= valorElectricoMaximo)
+        {
+            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        }
+        else
+        {
+            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = false;
         }
     }
     public static void IncrementoGenerador(float incremento)

@@ -19,10 +19,15 @@ public class LiquidConfUI : MonoBehaviour
     {
         DrinkTypeUI();
         LimiteBebida();
+        //TipoBebidaUI();
     }
     void DrinkTypeUI()
     {
         liquidoColorUI.color = liquid[LiquidColor.liquid.selectedDrink];
+    }
+    void TipoBebidaUI()
+    {
+        liquidoColorUI.color = NivelManager.instanciaNivel.informacionDelNivel.liquidoDelNivel.colorBebida;
     }
     void LimiteBebida()
     {

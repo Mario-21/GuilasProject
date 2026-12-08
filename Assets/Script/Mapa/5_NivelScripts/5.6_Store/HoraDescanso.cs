@@ -13,6 +13,18 @@ public class HoraDescanso : MonoBehaviour
         if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
         {
             demoTurnos.DescansoSinTurnos(soldadoDescanso);
+            //Probablemente haya fallo en el orden de ejecución
+            //SoldadosDescansando();
+        }
+    }
+    void SoldadosDescansando()
+    {
+        foreach(SoldierLife soldado in soldadoDescanso)
+        {
+            if(soldado.vida > 0)
+            {
+                soldado.gameObject.SetActive(false);
+            }
         }
     }
 }

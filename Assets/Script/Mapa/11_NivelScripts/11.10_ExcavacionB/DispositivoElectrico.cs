@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using FMODUnity;
+using System;
 
 [RequireComponent(typeof(PlayerHere))]
 public class DispositivoElectrico : MonoBehaviour
@@ -10,17 +11,13 @@ public class DispositivoElectrico : MonoBehaviour
     //Hacer un enum para especificar el tipo de dispositivo
     //Quiza incluso integrarle la resta en TipoDispositivo
     public int indexMod;
-    public enum AparatoElectrico
-    {
-        Taladro,
-        Ventilador,
-        Foco
-    }
     [Header("Tipo Aparato")]
     public AparatoElectrico aparato;
 
     [Header("Consumo Electrico")]
     public int gastoElectrico;
+    [Tooltip("Representa el maximo de energia que necesitas para activar el evento")]
+    public int energiaMaxima;
     public bool gastarElectricidad;
 
     [Header("Componentes Aparato")]
@@ -28,17 +25,27 @@ public class DispositivoElectrico : MonoBehaviour
     public float velocidad;
     public GameObject particles;
 
+    Animator animAparato;
+
     [Header("Boton Color")]
     [SerializeField] SpriteRenderer colorButton;
 
-    [HideInInspector] public bool luzOn;
+    [HideInInspector] public bool aparatoEncendido;
     PlayerHere player;
 
     public StudioEventEmitter emitterDispositive;
+    private void Awake()
+    {
+        //Establece si la opcion que se establecio en aparato tiene animador ono
+        AnimatorAparatoElectrico defineAnimAparato = new AnimatorAparatoElectrico();
+        animAparato = defineAnimAparato.animAparato(gameObject, aparato);
+
+        //Establece el playerHere
+        player = GetComponent<PlayerHere>();
+    }
     void Start()
     {
-        player = GetComponent<PlayerHere>();
-        luzOn = StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion;
+        aparatoEncendido = StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion;
         InitializedDispositivo();
     }
 
@@ -47,21 +54,22 @@ public class DispositivoElectrico : MonoBehaviour
     {
         if (!PauseMenu.pause) 
         {
-            ImDispositivo();
-            Debug.Log("Sispotive");
+            ImDispositivo(); //---------> No entiendo esta puta condicion
         }
         ColorButton();
         ActivarGastoElectrico();
         if (player.playerImHere)
         {
-            PressLuz();
+            BotonAparato();
+
         }
     }
-    void PressLuz()
+    void BotonAparato()
     {
         if (Input.GetButtonDown("Action")) 
         {
-            luzOn = !luzOn;
+            aparatoEncendido = !aparatoEncendido;
+            //Dispositivo(); ---------> Comprobar
             gastarElectricidad = true;
             SwitchLuz();
             SoundDispositivo();
@@ -76,7 +84,7 @@ public class DispositivoElectrico : MonoBehaviour
         if (gastarElectricidad)
         {
             TipoDispositivo dispositivo = new TipoDispositivo();
-            dispositivo.GastoElectrico(ref TurnosWorked.extras.valorGenerador, gastoElectrico, ref luzOn);
+            dispositivo.GastoElectrico(ref TurnosWorked.extras.valorGenerador, gastoElectrico, ref aparatoEncendido);
             gastarElectricidad = false;
         }
     }
@@ -88,15 +96,15 @@ public class DispositivoElectrico : MonoBehaviour
                 Taladro taladro = new Taladro();
                 Animator animTaladro = new Animator(); 
                 animTaladro = efectoAparato.GetComponent<Animator>();
-                taladro.UseTaladro(ref luzOn, animTaladro, particles);
+                taladro.UseTaladro(ref aparatoEncendido, animTaladro, particles);
                 break;
             case AparatoElectrico.Ventilador:
                 Ventilador ventilador = new Ventilador();
-                ventilador.UseVentilador(ref luzOn, efectoAparato, velocidad);
+                ventilador.UseVentilador(ref aparatoEncendido, efectoAparato, velocidad);
                 break;
             case AparatoElectrico.Foco:
                 Foco foco = new Foco();
-                foco.UseFoco(ref luzOn, efectoAparato);
+                foco.UseFoco(ref aparatoEncendido, efectoAparato);
                 break;
         }
     }
@@ -117,7 +125,7 @@ public class DispositivoElectrico : MonoBehaviour
     }
     void ApagarAudio()
     {
-        if (luzOn)
+        if (aparatoEncendido)
         {
             emitterDispositive.Play();
         }
@@ -135,8 +143,8 @@ public class DispositivoElectrico : MonoBehaviour
                 if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) emitterDispositive.Play();
                 break;
             case AparatoElectrico.Ventilador:
-                emitterDispositive = AudioManager.instancia.InitializeEventEmitter(FMODEvent.instancia.ventilador, efectoAparato);
-                if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) emitterDispositive.Play();
+                //emitterDispositive = AudioManager.instancia.InitializeEventEmitter(FMODEvent.instancia.ventilador, efectoAparato);
+                //if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) emitterDispositive.Play();
                 break;
             case AparatoElectrico.Foco:
                 break;
@@ -144,7 +152,7 @@ public class DispositivoElectrico : MonoBehaviour
     }
     void SwitchLuz()
     {
-        if (luzOn)
+        if (aparatoEncendido)
         {
             StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
         }
@@ -155,13 +163,105 @@ public class DispositivoElectrico : MonoBehaviour
     }
     void ColorButton()
     {
-        if (luzOn)
+        if (aparatoEncendido)
         {
             colorButton.color = Color.green;
         }
         else
         {
             colorButton.color = Color.red;
+        }
+    }
+    public void Dispositivo()
+    {
+        switch (aparato)
+        {
+            case AparatoElectrico.Taladro:
+                FuncionamientoAparato(TaladroEncendido, TaladroApagado);
+                break;
+            case AparatoElectrico.Ventilador:
+                break;
+            case AparatoElectrico.Foco:
+                FuncionamientoAparato(FocoEncendido, FocoApagado);
+                break;
+        }
+    }
+    void TaladroEncendido()
+    {
+        //Taladro Activar la animacion
+        animAparato.enabled = true;
+        particles.SetActive(true);
+        emitterDispositive.Play();
+    }
+    void TaladroApagado()
+    {
+        animAparato.enabled = false;
+        particles.SetActive(false);
+        emitterDispositive.Stop();
+    }
+    void FocoEncendido()
+    {
+        efectoAparato.SetActive(true);
+    }
+    void FocoApagado()
+    {
+        efectoAparato.SetActive(false);
+    }
+    public void FuncionamientoAparato(Action actionEncendido, Action actionApagado)
+    {
+        //Reproduce el sonido inicial de presionar el boton
+        AudioManager.instancia.PlayOneShot(FMODEvent.instancia.botonGeneral);
+
+        if (aparatoEncendido)
+        {
+
+            //Sumo el gasto electrico
+            NivelManager.instanciaNivel.informacionDelNivel.turnosTrabajoDelNivel.energiaConsumida += gastoElectrico;
+
+            //Activo la variable para que me la conserve al salir o entrar
+            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+
+            //Cambias el color del boton para saber que puedes interactuar con el aparato
+            colorButton.color = Color.green;
+
+            //Ejecutas su accion respectiva dependiendo del aparato escogido
+            actionEncendido();
+        }
+        else
+        {
+            //Resto el gasto electrico
+            NivelManager.instanciaNivel.informacionDelNivel.turnosTrabajoDelNivel.energiaConsumida -= gastoElectrico;
+
+            //Desactivo la variable para que me la conserve al salir o entrar
+            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = false;
+
+            //Cambias el color del boton para saber que puedes interactuar con el aparato
+            colorButton.color = Color.red;
+
+            //Apagas el aparato en base al que hayas escogido
+            actionApagado();
+        }
+    }
+}
+public enum AparatoElectrico
+{
+    Taladro,
+    Ventilador,
+    Foco
+}
+public class AnimatorAparatoElectrico
+{
+    public Animator animAparato(GameObject objeto, AparatoElectrico aparato)
+    {
+        switch (aparato)
+        {
+            case AparatoElectrico.Taladro:
+                return objeto.GetComponent<Animator>();
+            case AparatoElectrico.Ventilador:
+            case AparatoElectrico.Foco:
+            default:
+                return null;
+
         }
     }
 }

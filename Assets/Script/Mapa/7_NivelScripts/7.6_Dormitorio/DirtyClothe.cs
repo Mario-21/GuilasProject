@@ -8,8 +8,8 @@ public class DirtyClothe : MonoBehaviour
 
     PlayerHere player;
     [Header("Clothes Info")]
-    public int totalClothes;
-    public int indexAllClothes;
+    //public int totalClothes;
+    //public int indexAllClothes;
     [SerializeField] bool itemInClothe;
     CogerObjeto item;
     void Start()
@@ -18,7 +18,7 @@ public class DirtyClothe : MonoBehaviour
         player = GetComponent<PlayerHere>();
         if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
         {
-            CatchClothes();
+            gameObject.SetActive(false);
         }
     }
 
@@ -36,13 +36,14 @@ public class DirtyClothe : MonoBehaviour
                 AudioManager.instancia.PlayOneShot(FMODEvent.instancia.laundryClothes);
                 StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
                 //Recogiendo ropa
-                CatchClothes();
+                //CatchClothes();
+                gameObject.SetActive(false);
                 //Item Ropa si tienes
                 if (itemInClothe) item.Pick();
                 //ESto servía para saber cuanta ropa habias recogido, y cuando llegaras al tope la variable se activava
                 //Aplicar la misma que Liquid
-                ClotheData.clotheInfo.numCloth++;
-                if (ClotheData.clotheInfo.numCloth >= totalClothes) StatusGameobjectsVariables.statusGameobject.modificacion[indexAllClothes].modificacion = true;
+                //ClotheData.clotheInfo.numCloth++;
+                //if (ClotheData.clotheInfo.numCloth >= totalClothes) StatusGameobjectsVariables.statusGameobject.modificacion[indexAllClothes].modificacion = true;
             }
         }
     }
