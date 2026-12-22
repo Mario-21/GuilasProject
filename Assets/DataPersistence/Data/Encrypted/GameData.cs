@@ -8,6 +8,7 @@ public class GameData
 {
 
     public int ammoActual;
+    public bool bCat;
 
     public string ultimoNivelSeleccionado;
     public string ultimoNivelSuperado;

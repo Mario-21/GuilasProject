@@ -5,34 +5,9 @@ using System.IO;
 using System.Linq;
 using System;
 public class ElPerezoso : MonoBehaviour
-{ 
+{
     [SerializeField] int sizePantallaCarga;
     public string dataFileName;
-
-    void EscribirListaDataObjetosTodosIdiomasAuto()
-    {
-        //ListaDataObjetosTodosIdiomas listaDataTodosObjetos = new ListaDataObjetosTodosIdiomas();
-
-        for (int i = 0; i < DataPersistenceManager.instance.listItemLanguage.listAllItemsEnglish.Count; i++)
-        {
-            //Crea los parametros en vacio para que no te repita el mismo valor
-            ListaDataObjetosTodosIdiomas listaDataTodosObjetos = new ListaDataObjetosTodosIdiomas();
-            IdiomasItems idiomasItems = new IdiomasItems();
-
-            //Establece la Id del objeto
-            listaDataTodosObjetos.idObjeto = DataPersistenceManager.instance.listItemLanguage.listAllItemsEnglish[i].Substring(0, 36);
-            //EStablece los nombres en uss respectivos idiomas
-            idiomasItems.spanish = DataPersistenceManager.instance.listItemLanguage.listaTodosObjetosEspañol[i].Substring(37);
-            idiomasItems.english = DataPersistenceManager.instance.listItemLanguage.listAllItemsEnglish[i].Substring(37);
-
-            listaDataTodosObjetos.nombresObjetosIdiomas = idiomasItems;
-            //listaDataTodosObjetos.nombresObjetosIdiomas.english = "Ingles"; //DataPersistenceManager.instance.listItemLanguage.listAllItemsEnglish[i].Substring(37);
-
-
-            DataPersistenceManager.instance.listItemLanguage.listaDataObjetosTodosIdiomas.Add(listaDataTodosObjetos);
-
-        }
-    }
     void CrearArchivosTextoAuto(string rutaAchivo, string nombreArchivo, int numeroPantallaCarga)
     {
         string fullPath = Path.Combine(rutaAchivo, nombreArchivo);
@@ -63,7 +38,7 @@ public class ElPerezoso : MonoBehaviour
     [ContextMenu("Crea Automaticamente los archivos txt de las pantallas de carga")]
     void CrearArchivosPantallasCargaAuto()
     {
-        for(int i = 1; i < sizePantallaCarga; i++)
+        for (int i = 1; i < sizePantallaCarga; i++)
         {
             string pantallaCargaCompletaEspañol = "Pantalla_" + i + ".txt";
             string rutaSpanishPantallaCarga = Application.dataPath + "/Idiomas/Español/Pantalla_Carga/";
@@ -227,6 +202,9 @@ public class ElPerezoso : MonoBehaviour
     }
 
 }
+
+
+
 
 
 

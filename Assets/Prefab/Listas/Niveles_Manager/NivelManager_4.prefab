@@ -43,23 +43,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d93e00cdd5534247b7ff55ee296ebd6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nombreArchivoEnemigos: Soldados Nivel 4
-  nombres:
-  - 0. Soldado Activo Mougan (4.2)
-  - 1. Soldado Activo Josuke (4.3)
-  - 2. Obrero Daniel Kaluuya (4.5)
-  - 3. Obrero Aidan Scott (4.8)
-  - 4. Obrero Haku (4.8)
-  - 5. Soldado Activo Somnoliento Mougan (4.8)
-  - 6. Soldado Activo Denji_Itadori (4.8)
-  - 7. Soldado Pasivo Xokas (4.1)
-  - 8. Soldado Pasivo Daniel Kaluuya (4.1)
-  - 9. Soldado Pasivo Haku (4.1)
-  - 10. Soldado Pasivo Denji_Itadori (4.5)
-  - 11. Soldado Pasivo Reginald Franklin (4.5)
-  - 12. Soldado Pasivo Aidan Scott (4.5)
-  - 13. Obrero Jason Momoa (4.5)
-  - 14. //
+  nombreEscenaInicialNivel: 4.1_AldeaCorrupta
   informacionDelNivel:
     reliquiaNivel:
       nombreReliquia: 89644306-654f-4b69-90f9-6898806cb798
@@ -72,6 +56,7 @@ MonoBehaviour:
       bCatInicial: 0
       bCatObtenida: 0
       vidaPlayer: 100
+      orientacionPlayerInicial: 0
       orientacionPlayer: 1
     palabraClave: 
     numeroClave: 0
@@ -270,90 +255,105 @@ MonoBehaviour:
       - nombreSoldado: 0. Soldado Activo Mougan (4.2)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 1. Soldado Activo Josuke (4.3)
         idSoldado: 
         vidaSoldado: 3
+        vidaSoldadoInicial: 3
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 2. Obrero Daniel Kaluuya (4.5)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 3. Obrero Aidan Scott (4.8)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 4. Obrero Haku (4.8)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 5. Soldado Activo Somnoliento Mougan (4.8)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 6. Soldado Activo Denji_Itadori (4.8)
         idSoldado: 
         vidaSoldado: 3
+        vidaSoldadoInicial: 3
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 7. Soldado Pasivo Xokas (4.1)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 8. Soldado Pasivo Daniel Kaluuya (4.1)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 9. Soldado Pasivo Haku (4.1)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 10. Soldado Pasivo Denji_Itadori (4.5)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 11. Soldado Pasivo Reginald Franklin (4.5)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 12. Soldado Pasivo Aidan Scott (4.5)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 13. Obrero Jason Momoa (4.5)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 14. //
         idSoldado: 
         vidaSoldado: 0
+        vidaSoldadoInicial: 0
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
@@ -363,13 +363,16 @@ MonoBehaviour:
       datosMisiones: []
       definicionesSiguienteNivel: []
     tutorialesDelNivel:
+      tutorialObjeto: {fileID: 0}
       datosTutoriales:
       - nombreTutorial: Tutorial_Equipamiento
         idTutorial: dcb453a3-Clothes
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Peso
         idTutorial: ef66fc7a-Weigth
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
     objetivosDelNivel:
       idObjetivo: Ad_ObjetivoNivel4_
       indexLineaObjetivo: 0
@@ -399,6 +402,7 @@ MonoBehaviour:
       bCatInicial: 0
       bCatObtenida: 0
       vidaPlayer: 100
+      orientacionPlayerInicial: 0
       orientacionPlayer: 1
     palabraClave: 
     numeroClave: 0
@@ -597,90 +601,105 @@ MonoBehaviour:
       - nombreSoldado: 0. Soldado Activo Mougan (4.2)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 1. Soldado Activo Josuke (4.3)
         idSoldado: 
         vidaSoldado: 3
+        vidaSoldadoInicial: 3
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 2. Obrero Daniel Kaluuya (4.5)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 3. Obrero Aidan Scott (4.8)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 4. Obrero Haku (4.8)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 5. Soldado Activo Somnoliento Mougan (4.8)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 6. Soldado Activo Denji_Itadori (4.8)
         idSoldado: 
         vidaSoldado: 3
+        vidaSoldadoInicial: 3
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 7. Soldado Pasivo Xokas (4.1)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 8. Soldado Pasivo Daniel Kaluuya (4.1)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 9. Soldado Pasivo Haku (4.1)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 10. Soldado Pasivo Denji_Itadori (4.5)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 11. Soldado Pasivo Reginald Franklin (4.5)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 12. Soldado Pasivo Aidan Scott (4.5)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 13. Obrero Jason Momoa (4.5)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 14. //
         idSoldado: 
         vidaSoldado: 0
+        vidaSoldadoInicial: 0
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
@@ -690,13 +709,16 @@ MonoBehaviour:
       datosMisiones: []
       definicionesSiguienteNivel: []
     tutorialesDelNivel:
+      tutorialObjeto: {fileID: 0}
       datosTutoriales:
       - nombreTutorial: Tutorial_Equipamiento
         idTutorial: dcb453a3-Clothes
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Peso
         idTutorial: ef66fc7a-Weigth
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
     objetivosDelNivel:
       idObjetivo: Ad_ObjetivoNivel4_
       indexLineaObjetivo: 0

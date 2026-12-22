@@ -11,10 +11,10 @@ public class FileDataHandler
     private string dataFileName = "";
 
     private bool useEncryptionSave = false;
-    private bool useEncryptionLoad   = false;
+    private bool useEncryptionLoad = false;
     public static readonly string encryptionCodeWord = "racimo";
 
-    public FileDataHandler (string dataDirPath, string dataFileName, bool useEncryptionSave,bool useEncryptionLoad)
+    public FileDataHandler(string dataDirPath, string dataFileName, bool useEncryptionSave, bool useEncryptionLoad)
     {
         this.dataDirPath = dataDirPath;
         this.dataFileName = dataFileName;
@@ -47,7 +47,7 @@ public class FileDataHandler
                 //Deserealizar los datos del archivo en json para pasar a un objeto en C#
                 loadedData = JsonUtility.FromJson<GameData>(dataToStore);
             }
-            catch(Exception e)
+            catch (Exception e)
             {
                 Debug.LogError("Error al cargar los archivos desde: " + fullPath + "\n" + e);
             }
@@ -73,20 +73,22 @@ public class FileDataHandler
             }
 
             //Escribe los datos serializados en el archivo
-            using (FileStream stream =  new FileStream(fullPath, FileMode.Create))
+            using (FileStream stream = new FileStream(fullPath, FileMode.Create))
             {
-                using(StreamWriter writer = new StreamWriter(stream))
+                using (StreamWriter writer = new StreamWriter(stream))
                 {
                     writer.Write(dataToStore);
                 }
 
             }
         }
-        catch(Exception e)
+        catch (Exception e)
         {
             Debug.LogError("Error al intentar al intentar guardar el archivo" + fullPath + "\n" + e);
         }
     }
+
+    //------------------------------------------------------------------------------------------------------------------
 
     public ItemDataLanguage LoadItem()
     {
@@ -121,7 +123,7 @@ public class FileDataHandler
         }
         return loadedData;
     }
-    public void SaveItem (ItemDataLanguage itemData)
+    public void SaveItem(ItemDataLanguage itemData)
     {
         //Usar mejor Path.Combine debido se adapta mejor a diferentes sistemas operativos
         string fullPath = Path.Combine(dataDirPath, dataFileName);
@@ -233,7 +235,7 @@ public class FileDataHandlerNoEncrypt
         }
     }
 
-
+    //------------------------------------------------------------------------------------------------------------------
 
     //Guardar Idioma
     public LanguageData LoadLanguage()
@@ -294,6 +296,8 @@ public class FileDataHandlerNoEncrypt
         }
     }
 
+    //------------------------------------------------------------------------------------------------------------------
+
     //Cargar Interface Text
 
     public void LoadInterfaceText(ref InterfaceText interfaceText)
@@ -326,75 +330,36 @@ public class FileDataHandlerNoEncrypt
 
 
     }
-    public class FileDataHandlerLanguage
+
+    public void LoadData<T>(ref T data) where T : class
     {
-        private string dataDirPathLanguage = "";
-
-        private string dataFileNameLanguage = "";
-
-        public FileDataHandlerLanguage(string dataDirPathLanguage, string dataFileNameLanguage)
+        string fullPath = Path.Combine(dataDirPathNoEncrypt, dataFileNameNoEncrypt);
+        data = null;
+        //Revisa si existe un archivo que cargar
+        if (File.Exists(fullPath))
         {
-            this.dataDirPathLanguage = dataDirPathLanguage;
-            this.dataFileNameLanguage = dataFileNameLanguage;
-        }
-
-        //Guardar Idioma
-        public LanguageData LoadLanguage()
-        {
-            //Usar mejor Path.Combine debido se adapta mejor a diferentes sistemas operativos
-            string fullPath = Path.Combine(dataDirPathLanguage, dataFileNameLanguage);
-            LanguageData loadedData = null;
-            //Revisa si existe un archivo que cargar
-            if (File.Exists(fullPath))
-            {
-                try
-                {
-                    string dataToStore = "";
-                    using (FileStream stream = new FileStream(fullPath, FileMode.Open))
-                    {
-                        using (StreamReader reader = new StreamReader(stream))
-                        {
-                            dataToStore = reader.ReadToEnd();
-                        }
-
-                    }
-
-                    //Deserealizar los datos del archivo en json para pasar a un objeto en C#
-                    loadedData = JsonUtility.FromJson<LanguageData>(dataToStore);
-                }
-                catch (Exception e)
-                {
-                    Debug.LogError("Error al cargar los archivos desde: " + fullPath + "\n" + e);
-                }
-            }
-            return loadedData;
-        }
-        public void SaveLanguage(LanguageData languageSelect)
-        {
-            //Usar mejor Path.Combine debido se adapta mejor a diferentes sistemas operativos
-            string fullPath = Path.Combine(dataDirPathLanguage, dataFileNameLanguage);
             try
             {
-                //Crea un archivo en el directorio asignado si no hay uno existente
-                Directory.CreateDirectory(Path.GetDirectoryName(fullPath));
-
-                //Transforma C# gamedata objeto en Json
-                string dataToStore = JsonUtility.ToJson(languageSelect, true);
-
-                //Escribe los datos serializados en el archivo
-                using (FileStream stream = new FileStream(fullPath, FileMode.Create))
+                string dataToStore = "";
+                using (FileStream stream = new FileStream(fullPath, FileMode.Open))
                 {
-                    using (StreamWriter writer = new StreamWriter(stream))
+                    using (StreamReader reader = new StreamReader(stream))
                     {
-                        writer.Write(dataToStore);
+                        dataToStore = reader.ReadToEnd();
                     }
 
                 }
+                //Deserealizar los datos del archivo en json para pasar a un objeto en C#
+                data = JsonUtility.FromJson<T>(dataToStore);
             }
             catch (Exception e)
             {
-                Debug.LogError("Error al intentar al intentar guardar el archivo" + fullPath + "\n" + e);
+                Debug.LogError("Error al cargar los archivos desde: " + fullPath + "\n" + e);
             }
         }
+
+
+
     }
 }
+

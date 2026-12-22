@@ -58,7 +58,6 @@ public class Photo : MonoBehaviour
                 if (GameDataNoDestroy.instance.gameData.missionsComplete.ContainsKey(infoMission.idMission))
                 {
                     GameDataNoDestroy.instance.gameData.missionsComplete.Remove(infoMission.idMission);
-
                 }
                 GameDataNoDestroy.instance.gameData.missionsComplete.Add(infoMission.idMission, ListMissions.instanceMissions.missionsLevel[infoMission.indexListMissions].success);
 

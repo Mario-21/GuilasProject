@@ -57,7 +57,7 @@ public class CheckPointController : MonoBehaviour
             switch (tipoSpawnOrientacion)
             {
                 case TipoOrientacionCheckpoint.Punto_Referencia:
-                    Debug.Log("La distancia de referencia es de " + DistanciaReferencia());
+                    //Debug.Log("La distancia de referencia es de " + DistanciaReferencia());
                     DistanciaReferencia();
                     OrientacionSpawn();
                     numOrientaciones++;

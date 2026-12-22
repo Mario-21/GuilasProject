@@ -43,26 +43,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d93e00cdd5534247b7ff55ee296ebd6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nombreArchivoEnemigos: Soldados Nivel 1
-  nombres:
-  - 0. Soldado Pasivo Daniel Kaluuya (1.1)
-  - 1. Obrero Denji_Itadori (1.1)
-  - 2. Obrero Haku (1.1)
-  - 3. Soldado Activo Josuke Cin (1.0_Cin)
-  - 4. Soldado Activo Xokas (1.2)
-  - 5. Soldado Activo Mougan (1.3)
-  - 6. Soldado Pasivo Denji_Itadori (1.3)
-  - 7. Soldado Pasivo Reginald Franklin (1.3)
-  - 8. Soldado Activo Josuke (1.3)
-  - 9. Soldado Activo Aidan Scott (1.3)
-  - 10. Obrero Haku (1.3)
-  - 11. Obrero Jason Momoa (1.3)
-  - 12. Soldado Detector Reginald Franklin (1.3)
-  - 13. Soldado Pasivo Daniel Kaluuya (1.3)
-  - 14. Soldado Activo Jason Momoa Calvo Cin Normal (1.0_Cin + 1.4)
-  - 15. Soldado Activo Mougan (1.5)
-  - 16. Soldado Activo Denji_Itadori Playa (1.0_Cin)
-  - 17. Soldado Activo Jason Momoa Calvo Cin Levantado (1.0_Cin)
+  nombreEscenaInicialNivel: 1.1_TorrePetrol
   informacionDelNivel:
     reliquiaNivel:
       nombreReliquia: //
@@ -75,6 +56,7 @@ MonoBehaviour:
       bCatInicial: 0
       bCatObtenida: 0
       vidaPlayer: 100
+      orientacionPlayerInicial: 0
       orientacionPlayer: 1
     palabraClave: 
     numeroClave: 0
@@ -285,84 +267,98 @@ MonoBehaviour:
       - nombreSoldado: 0. Soldado Pasivo Daniel Kaluuya (1.1)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 1. Obrero Denji_Itadori (1.1)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 2. Obrero Haku (1.1)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 3. Soldado Activo Josuke Cin (1.0_Cin)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 4. Soldado Activo Xokas (1.2)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 5. Soldado Activo Mougan (1.3)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 6. Soldado Pasivo Denji_Itadori (1.3)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 7. Soldado Pasivo Reginald Franklin (1.3)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 8. Soldado Activo Josuke (1.3)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 9. Soldado Activo Aidan Scott (1.3)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 10. Obrero Haku (1.3)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 11. Obrero Jason Momoa (1.3)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 12. Soldado Detector Reginald Franklin (1.3)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 13. Soldado Pasivo Daniel Kaluuya (1.3)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
@@ -370,24 +366,28 @@ MonoBehaviour:
           1.4)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 15. Soldado Activo Mougan (1.5)
         idSoldado: 
         vidaSoldado: 3
+        vidaSoldadoInicial: 3
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 16. Soldado Activo Denji_Itadori Playa (1.0_Cin)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 17. Soldado Activo Jason Momoa Calvo Cin Levantado (1.0_Cin)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
@@ -397,52 +397,68 @@ MonoBehaviour:
       datosMisiones: []
       definicionesSiguienteNivel: []
     tutorialesDelNivel:
+      tutorialObjeto: {fileID: 0}
       datosTutoriales:
       - nombreTutorial: Tutorial_Movimiento
         idTutorial: b86f09a7-Move
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Escalera
         idTutorial: d6459607-Ladder
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Objetivos
         idTutorial: d9bb06ff-Objectives
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Interatuar
         idTutorial: 813dd696-Interact
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Ocultarse
         idTutorial: ffa17b95-Hidden
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Vision
         idTutorial: 418f143b-Vision
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Arma
         idTutorial: c4f5d7cd-Weapon
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Municion
         idTutorial: 88d76b9a-Ammo
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Hackear
         idTutorial: 83a689cb-Hackear
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_RecogerItem
         idTutorial: 2b277354-Items
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Inventario-UsarObjeto
         idTutorial: 650f0e9f-InventoryUseItem
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_TipoSoldados
         idTutorial: cb9ceda0-Soldiers1
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Entorno
         idTutorial: fc0b3c12-Enviroment
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_EstatusSoldados
         idTutorial: 7f32a443-Soldiers2
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Llamada
         idTutorial: 8c6413a3-Call
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
     objetivosDelNivel:
       idObjetivo: Aa_ObjetivoNivel1_
       indexLineaObjetivo: 0
@@ -472,6 +488,7 @@ MonoBehaviour:
       bCatInicial: 0
       bCatObtenida: 0
       vidaPlayer: 100
+      orientacionPlayerInicial: 0
       orientacionPlayer: 1
     palabraClave: 
     numeroClave: 0
@@ -682,84 +699,98 @@ MonoBehaviour:
       - nombreSoldado: 0. Soldado Pasivo Daniel Kaluuya (1.1)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 1. Obrero Denji_Itadori (1.1)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 2. Obrero Haku (1.1)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 3. Soldado Activo Josuke Cin (1.0_Cin)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 4. Soldado Activo Xokas (1.2)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 5. Soldado Activo Mougan (1.3)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 6. Soldado Pasivo Denji_Itadori (1.3)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 7. Soldado Pasivo Reginald Franklin (1.3)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 8. Soldado Activo Josuke (1.3)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 9. Soldado Activo Aidan Scott (1.3)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 10. Obrero Haku (1.3)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 11. Obrero Jason Momoa (1.3)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 12. Soldado Detector Reginald Franklin (1.3)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 13. Soldado Pasivo Daniel Kaluuya (1.3)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
@@ -767,24 +798,28 @@ MonoBehaviour:
           1.4)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 15. Soldado Activo Mougan (1.5)
         idSoldado: 
         vidaSoldado: 3
+        vidaSoldadoInicial: 3
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 16. Soldado Activo Denji_Itadori Playa (1.0_Cin)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 17. Soldado Activo Jason Momoa Calvo Cin Levantado (1.0_Cin)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
@@ -794,52 +829,68 @@ MonoBehaviour:
       datosMisiones: []
       definicionesSiguienteNivel: []
     tutorialesDelNivel:
+      tutorialObjeto: {fileID: 0}
       datosTutoriales:
       - nombreTutorial: Tutorial_Movimiento
         idTutorial: b86f09a7-Move
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Escalera
         idTutorial: d6459607-Ladder
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Objetivos
         idTutorial: d9bb06ff-Objectives
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Interatuar
         idTutorial: 813dd696-Interact
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Ocultarse
         idTutorial: ffa17b95-Hidden
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Vision
         idTutorial: 418f143b-Vision
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Arma
         idTutorial: c4f5d7cd-Weapon
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Municion
         idTutorial: 88d76b9a-Ammo
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Hackear
         idTutorial: 83a689cb-Hackear
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_RecogerItem
         idTutorial: 2b277354-Items
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Inventario-UsarObjeto
         idTutorial: 650f0e9f-InventoryUseItem
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_TipoSoldados
         idTutorial: cb9ceda0-Soldiers1
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Entorno
         idTutorial: fc0b3c12-Enviroment
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_EstatusSoldados
         idTutorial: 7f32a443-Soldiers2
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
       - nombreTutorial: Tutorial_Llamada
         idTutorial: 8c6413a3-Call
         completadoTutorial: 0
+        tutorialYaDesbloqueado: 0
     objetivosDelNivel:
       idObjetivo: Aa_ObjetivoNivel1_
       indexLineaObjetivo: 0

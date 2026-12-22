@@ -19,7 +19,7 @@ public class UseQuarry : MonoBehaviour
     }
     void UsarQuarry()
     {
-        Debug.Log("Ascensor posiciones " + ascensor.posiciones.Length);
+        //Debug.Log("Ascensor posiciones " + ascensor.posiciones.Length);
         if (player.playerImHere)
         {
             if (Input.GetButtonDown("Action"))

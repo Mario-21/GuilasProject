@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
 using System.IO;
+using System;
 public class DataPersistenceManager : MonoBehaviour
 {
     [Header("File Storage Config")]
@@ -17,10 +18,6 @@ public class DataPersistenceManager : MonoBehaviour
     //private List<IDataPersistence> dataPersistencesObjects;
     //private FileDataHandler dataHandler;
     public static DataPersistenceManager instance { get; private set; }
-    [Header("File Item Game")]
-    public ListAllItemsLanguage listItemLanguage;
-    [Header("File LoadScreen")]
-    public InfoTodasPantallasCargar InfoTodasPantallasCagar;
     [Header("File No Encrypt")]
     [SerializeField] private string fileNameNoEncrypt;
 
@@ -37,8 +34,8 @@ public class DataPersistenceManager : MonoBehaviour
     [SerializeField] private string fileDictionaryItem;
 
     public ItemDataLanguage itemDataLanguage;
-    private List<IDataItemName> dataPersistenceObjectsName;
-    private FileDataHandler dataHandlerItemName;
+    //private FileDataHandler dataHandlerItemName;
+    private FileDataHandlerNoEncrypt dataHandlerItemName;
     [Header("File Interface Text")]
     [SerializeField] private string fileNameInterface;
 
@@ -47,8 +44,8 @@ public class DataPersistenceManager : MonoBehaviour
 
     void Awake()
     {
-        
-        if(instance != null)
+
+        if (instance != null)
         {
             Debug.LogError("Se ha encontrado más de Data Persistence Manager en escena");
             //Destroy(gameObject);
@@ -74,18 +71,16 @@ public class DataPersistenceManager : MonoBehaviour
         this.dataHandlerLanguage = new FileDataHandlerNoEncrypt(Application.persistentDataPath, fileNameLanguage);
         this.languageDatas = FindAllDataPersistanceObjectsLanguage();
         LoadLanguage();
-        //Name Items Language
-        string pathDataHandlerItemName = Application.dataPath + "/Idiomas/Aleman/";
-        this.dataHandlerItemName = new FileDataHandler(pathDataHandlerItemName, fileDictionaryItem, useEncryptionSave, useEncryptionLoad);
-        this.dataPersistenceObjectsName = FindAllDataPersistanceItemsName();
+        //Name Items Languages
+        //this.dataHandlerItemName = new FileDataHandler(Application.persistentDataPath, fileDictionaryItem, useEncryptionSave, useEncryptionLoad);
+        this.dataHandlerItemName = new FileDataHandlerNoEncrypt(Application.persistentDataPath, fileDictionaryItem);
         LoadItemDataLanguage();
-
+        //Pequeños textos
         this.dataHandlerInterfaceText = new FileDataHandlerNoEncrypt(Application.persistentDataPath, fileNameInterface);
-        dataHandlerInterfaceText.LoadInterfaceText(ref interfaceDataText);
+        LoadInterfaceData();
 
-        
 
-        
+
 
     }
     public void NewGameNoEncrypt()
@@ -126,6 +121,8 @@ public class DataPersistenceManager : MonoBehaviour
         dataHandlerNoEncrypt.SaveNoEncrypt(this.gamedataNoEncrypt);
     }
 
+    //---------------------------------------------------------------------------------------------------------
+
     public void NewLanguage()
     {
         this.languageData = new LanguageData();
@@ -159,72 +156,123 @@ public class DataPersistenceManager : MonoBehaviour
         dataHandlerLanguage.SaveLanguage(this.languageData);
     }
 
-    public void NewItemDataLanguage()
-    {
-        this.itemDataLanguage = new ItemDataLanguage();
-        EscribirTodoDictionary();
-    }
+    //---------------------------------------------------------------------------------------------------------
     public void LoadItemDataLanguage()
     {
-        //Carga el archivo de la respectiva carpeta data handler
-        this.itemDataLanguage = dataHandlerItemName.LoadItem();
-        //Si no hay datos crea unos nuevos
+        //Si el archivo existe lo leera
+        dataHandlerItemName.LoadData(ref itemDataLanguage);
+
+        //En caso de no existir el archivo, creara y escribira uno en base a la informacion almacenada del TodaData
         if (this.itemDataLanguage == null)
         {
-            Debug.Log("no hay archivos. Creando unos nuevos predeterminados");
-            NewItemDataLanguage();
-        }
-        //Cargar todos los archivos necesarios 
-        foreach (IDataItemName dataPersistenceObjName in dataPersistenceObjectsName)
-        {
-            dataPersistenceObjName.LoadDataItemName(itemDataLanguage);
+            Debug.Log("No hay archivos del DictionaryItem. Creando unos nuevos predeterminados con la informacion base");
+            //Establece un nuevo ItemDataLanguage
+            this.itemDataLanguage = new ItemDataLanguage();
+            //Escribe el archivo
+            EscribirObjetosDataBase();
+            //Crea el .data
+            CrearData(itemDataLanguage, fileDictionaryItem);
         }
     }
 
-    public void SaveItemDataLanguage()
+    //---------------------------------------------------------------------------------------------------------
+
+    void LoadInterfaceData()
     {
+        //Si el archivo existe lo leera
+        dataHandlerInterfaceText.LoadData(ref interfaceDataText);
 
-        //Guarda los datos en una carpeta usando un data handler
-        //Pasar los datos a otros script
-
-        foreach (IDataItemName dataPersistenceObj in dataPersistenceObjectsName)
+        //En caso de no existir el archivo, creara y escribira uno en base a la informacion almacenada del TodaData
+        if (this.interfaceDataText == null)
         {
-            dataPersistenceObj.SaveDataItemName(ref itemDataLanguage);
-        }
-        dataHandlerItemName.SaveItem(this.itemDataLanguage);
-    }
-
-    void EscribirTodoDictionary()
-    {
-
-        for (int i = 0; i < listItemLanguage.listaDataObjetosTodosIdiomas.Count; i++)
-        {
-            IdiomasItems idiomasListaObjetos = new IdiomasItems();
-            idiomasListaObjetos.spanish = listItemLanguage.listaDataObjetosTodosIdiomas[i].nombresObjetosIdiomas.spanish;
-            idiomasListaObjetos.english = listItemLanguage.listaDataObjetosTodosIdiomas[i].nombresObjetosIdiomas.english;
-
-            string itemID = listItemLanguage.listaDataObjetosTodosIdiomas[i].idObjeto;
-
-            itemDataLanguage.itemsName.Add(itemID, idiomasListaObjetos);
+            Debug.Log("No hay archivos de InterfaceData. Creando unos nuevos predeterminados con la informacion base");
+            //Establece un nuevo InterfaceText
+            this.interfaceDataText = new InterfaceText();
+            //Escribe el archivo
+            EscribirInterfaceDataBase();
+            //Crea el .data
+            CrearData(interfaceDataText, fileNameInterface);
         }
     }
+
+    //---------------------------------------------------------------------------------------------------------
 
     //NOTA: ESTO ES UNA MERA PRUEBA COMO EN EL TUTORIAL SEGUIDO.
     //POSTERIOR AL TUTORIAL ESTE VOID HABRÁ QUE QUITARLO DADO QUE YO NO QUIERO QUE AQUÍ ME GUARDE LOS DATOS, SINO A LA HORA DE PASARTE UN NIVEL
     void OnApplicationQuit()
     {
-        //if(guardarGameData)SaveGame();
         SaveGameNoEncrypt();
-        SaveItemDataLanguage();
-        //SaveLanguage();
-        //Debug.Log("Biletito de Ten in to the pocket");
 
     }
-    private List<IDataPersistence> FindAllDataPersistenceObjects()
+
+    //---------------------------------------------------------------------------------------------------------
+
+    //Crear Archivo InterfaceData
+
+    void CrearData<T>(T data, string nombreData)
     {
-        IEnumerable<IDataPersistence> dataPersistencesObjects = FindObjectsOfType<MonoBehaviour>().OfType<IDataPersistence>();
-        return new List<IDataPersistence>(dataPersistencesObjects);
+        string fullPath = Path.Combine(Application.persistentDataPath, nombreData);
+        try
+        {
+            //Crea un archivo en el directorio asignado si no hay uno existente
+            Directory.CreateDirectory(Path.GetDirectoryName(fullPath));
+
+            //Transforma C# gamedata objeto en Json
+            string dataToStore = JsonUtility.ToJson(data, true);
+
+            //Escribe los datos serializados en el archivo
+            using (FileStream stream = new FileStream(fullPath, FileMode.Create))
+            {
+                using (StreamWriter writer = new StreamWriter(stream))
+                {
+                    writer.Write(dataToStore);
+                }
+
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("Error al intentar al intentar guardar el archivo" + fullPath + "\n" + e);
+        }
     }
+
+    //Escribir Archivo InterfaceData
+
+    void EscribirInterfaceDataBase()
+    {
+        //Escribir InterfaceTextos
+        foreach (KeyValuePair<string, SerializableDictionary<string, string>> interfaceDato in TodaData.instance.interfaceDataBase.interfaceText)
+        {
+            interfaceDataText.interfaceText.Add(interfaceDato.Key, interfaceDato.Value);
+        }
+
+        //Escribir Objetivos
+        foreach (KeyValuePair<string, SerializableDictionary<string, string>> objetivosDato in TodaData.instance.interfaceDataBase.objectiveText)
+        {
+            interfaceDataText.objectiveText.Add(objetivosDato.Key, objetivosDato.Value);
+        }
+
+        //Escribir Tutoriales
+        foreach (KeyValuePair<string, SerializableDictionary<string, string>> tutorialDato in TodaData.instance.interfaceDataBase.tutorialesText)
+        {
+            interfaceDataText.tutorialesText.Add(tutorialDato.Key, tutorialDato.Value);
+        }
+        Debug.Log("Se ha escrito el interfaceDataBase");
+    }
+
+    //---------------------------------------------------------------------------------------------------------
+
+    //Escribe nombres objetos niveles 
+    void EscribirObjetosDataBase()
+    {
+        foreach (KeyValuePair<string, IdiomasItems> objeto in TodaData.instance.objetosNombreBase.itemsName)
+        {
+            itemDataLanguage.itemsName.Add(objeto.Key, objeto.Value);
+        }
+        Debug.Log("Se ha escrito la data de los objetos");
+    }
+
+    //---------------------------------------------------------------------------------------------------------
     private List<IDataPersistenceNoCrypted> FindAllDataPersistenceObjectsNoCrypted()
     {
         IEnumerable<IDataPersistenceNoCrypted> dataPersistencesObjects = FindObjectsOfType<MonoBehaviour>().OfType<IDataPersistenceNoCrypted>();
@@ -234,10 +282,5 @@ public class DataPersistenceManager : MonoBehaviour
     {
         IEnumerable<IDataLanguage> dataPersistencesObjects = FindObjectsOfType<MonoBehaviour>().OfType<IDataLanguage>();
         return new List<IDataLanguage>(dataPersistencesObjects);
-    }
-    private List<IDataItemName> FindAllDataPersistanceItemsName()
-    {
-        IEnumerable<IDataItemName> dataPersistencesObjects = FindObjectsOfType<MonoBehaviour>().OfType<IDataItemName>();
-        return new List<IDataItemName>(dataPersistencesObjects);
     }
 }

@@ -43,14 +43,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d93e00cdd5534247b7ff55ee296ebd6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nombreArchivoEnemigos: Soldados Nivel 13
-  nombres:
-  - 0. Soldado Pasivo Xokas Botas (13.1)
-  - 1. Soldado Pasivo Josuke (13.5)
-  - 2. Soldado Pasivo Reginald Franklin (13.5)
-  - 3. Soldado Pasivo Jason Momoa (13.5 + 13.5_Cin)
-  - 4. Soldado Pasivo Haku (13.5_Cin)
-  - 5. //
+  nombreEscenaInicialNivel: 13.1_InicioSalidaCloacas
   informacionDelNivel:
     reliquiaNivel:
       nombreReliquia: Reliquia Mascara Rosa
@@ -63,6 +56,7 @@ MonoBehaviour:
       bCatInicial: 0
       bCatObtenida: 0
       vidaPlayer: 100
+      orientacionPlayerInicial: 0
       orientacionPlayer: 1
     palabraClave: 
     numeroClave: 0
@@ -267,36 +261,42 @@ MonoBehaviour:
       - nombreSoldado: 0. Soldado Pasivo Xokas Botas (13.1)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 1. Soldado Pasivo Josuke (13.5)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 2. Soldado Pasivo Reginald Franklin (13.5)
         idSoldado: 
         vidaSoldado: 3
+        vidaSoldadoInicial: 3
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 3. Soldado Pasivo Jason Momoa (13.5 + 13.5_Cin)
         idSoldado: 
         vidaSoldado: 3
+        vidaSoldadoInicial: 3
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 4. Soldado Pasivo Haku (13.5_Cin)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 5. //
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
@@ -306,6 +306,7 @@ MonoBehaviour:
       datosMisiones: []
       definicionesSiguienteNivel: []
     tutorialesDelNivel:
+      tutorialObjeto: {fileID: 0}
       datosTutoriales: []
     objetivosDelNivel:
       idObjetivo: Am_ObjetivoNivel13_
@@ -324,7 +325,7 @@ MonoBehaviour:
       energiaConsumida: 0
     aguasDelNivel:
       datosAguas:
-      - ubicacionAguas: 
+      - ubicacionAguas: Agua_0 - 13.1_InicioSalidaCloacas
         porcentajeAgua: 0
         porcentajeAguaInicial: 0
   informacionDelNivelCopia:
@@ -339,6 +340,7 @@ MonoBehaviour:
       bCatInicial: 0
       bCatObtenida: 0
       vidaPlayer: 100
+      orientacionPlayerInicial: 0
       orientacionPlayer: 1
     palabraClave: 
     numeroClave: 0
@@ -543,36 +545,42 @@ MonoBehaviour:
       - nombreSoldado: 0. Soldado Pasivo Xokas Botas (13.1)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 1. Soldado Pasivo Josuke (13.5)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 2. Soldado Pasivo Reginald Franklin (13.5)
         idSoldado: 
         vidaSoldado: 3
+        vidaSoldadoInicial: 3
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 3. Soldado Pasivo Jason Momoa (13.5 + 13.5_Cin)
         idSoldado: 
         vidaSoldado: 3
+        vidaSoldadoInicial: 3
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 4. Soldado Pasivo Haku (13.5_Cin)
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
       - nombreSoldado: 5. //
         idSoldado: 
         vidaSoldado: 1
+        vidaSoldadoInicial: 1
         estadoDelSoldado: 0
         escenaMuerte: 0
         ubicacionMuerte: {x: 0, y: 0}
@@ -582,6 +590,7 @@ MonoBehaviour:
       datosMisiones: []
       definicionesSiguienteNivel: []
     tutorialesDelNivel:
+      tutorialObjeto: {fileID: 0}
       datosTutoriales: []
     objetivosDelNivel:
       idObjetivo: Am_ObjetivoNivel13_
@@ -600,6 +609,6 @@ MonoBehaviour:
       energiaConsumida: 0
     aguasDelNivel:
       datosAguas:
-      - ubicacionAguas: 
+      - ubicacionAguas: Agua_0 - 13.1_InicioSalidaCloacas
         porcentajeAgua: 0
         porcentajeAguaInicial: 0

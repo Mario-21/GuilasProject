@@ -10,10 +10,6 @@ public class PauseMenu : MonoBehaviour
     public static int openTries;
     public static bool pause;
 
-    void Start()
-    {
-    }
-
     // Update is called once per frame
     void Update()
     {

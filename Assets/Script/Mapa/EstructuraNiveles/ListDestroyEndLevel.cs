@@ -26,6 +26,6 @@ public class ListDestroyEndLevel : MonoBehaviour
     void CompletarListaDestroy()
     {
         levelListDestroy = FindObjectsOfType<AnexoDestroyList>().ToList();
-        Debug.Log("Lista Completa Destructiva");
+        //Debug.Log("Lista Completa Destructiva");
     }
 }

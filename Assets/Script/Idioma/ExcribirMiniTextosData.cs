@@ -13,9 +13,18 @@ public class ExcribirMiniTextosData : MonoBehaviour
     public string nombreIdiomaEstablecer;
     public string nombreIndividual;
     public string nombreTraduccionIndividual;
+    [Header("Mini Textos")]
     public List<string> id_TextoPequeños;
     public List<string> nombre_TraduccionTextoPequeños;
     public List<string> name_TraductionSmallText;
+    [Header("Mini Objetivos")]
+    public List<string> nombresObjetivos;
+    public List<string> contenidoObjetivos;
+    public List<string> contentObjectives;
+    [Header("Mini Pantallas Carga")]
+    public List<string> nombresTutos;
+    public List<string> contenidoTutos;
+    public List<string> contentTutos;
     int tamañoTotalDictionary;
     int listAparte;
 
@@ -27,7 +36,7 @@ public class ExcribirMiniTextosData : MonoBehaviour
     public string idPrimerDictionary;
     public string idSegundoDictionary;
 
-    
+
 
     [ContextMenu("Añadir SecondDictionary V1 General Español")]
     public void AddDictionarySecondV1Español()
@@ -46,9 +55,9 @@ public class ExcribirMiniTextosData : MonoBehaviour
     public void AddDictionarySecondV1ObjetivosEspañol()
     {
         SerializableDictionary<string, string> secondaryDictionary = new SerializableDictionary<string, string>();
-        for (int i = 0; i < id_TextoPequeños.Count; i++)
+        for (int i = 0; i < nombresObjetivos.Count; i++)
         {
-            secondaryDictionary.Add(id_TextoPequeños[i], nombre_TraduccionTextoPequeños[i]);
+            secondaryDictionary.Add(nombresObjetivos[i], contenidoObjetivos[i]);
         }
         //GameDataNoDestroy.instance.gameData.textosMenores.Add(nombreIdiomaEstablecer, secondaryDictionary);
         DataPersistenceManager.instance.interfaceDataText.objectiveText.Add(nombreIdiomaEstablecer, secondaryDictionary);
@@ -59,9 +68,9 @@ public class ExcribirMiniTextosData : MonoBehaviour
     public void AddDictionarySecondV1TutoEspañol()
     {
         SerializableDictionary<string, string> secondaryDictionary = new SerializableDictionary<string, string>();
-        for (int i = 0; i < id_TextoPequeños.Count; i++)
+        for (int i = 0; i < nombresTutos.Count; i++)
         {
-            secondaryDictionary.Add(id_TextoPequeños[i], nombre_TraduccionTextoPequeños[i]);
+            secondaryDictionary.Add(nombresTutos[i], contenidoTutos[i]);
         }
         //GameDataNoDestroy.instance.gameData.textosMenores.Add(nombreIdiomaEstablecer, secondaryDictionary);
         DataPersistenceManager.instance.interfaceDataText.tutorialesText.Add(nombreIdiomaEstablecer, secondaryDictionary);
@@ -83,9 +92,9 @@ public class ExcribirMiniTextosData : MonoBehaviour
     public void AddDictionarySecondV1ObjetivosEnglish()
     {
         SerializableDictionary<string, string> secondaryDictionary = new SerializableDictionary<string, string>();
-        for (int i = 0; i < id_TextoPequeños.Count; i++)
+        for (int i = 0; i < nombresObjetivos.Count; i++)
         {
-            secondaryDictionary.Add(id_TextoPequeños[i], name_TraductionSmallText[i]);
+            secondaryDictionary.Add(nombresObjetivos[i], contentObjectives[i]);
         }
         //GameDataNoDestroy.instance.gameData.textosMenores.Add(nombreIdiomaEstablecer, secondaryDictionary);
         DataPersistenceManager.instance.interfaceDataText.objectiveText.Add(nombreIdiomaEstablecer, secondaryDictionary);
@@ -94,9 +103,9 @@ public class ExcribirMiniTextosData : MonoBehaviour
     public void AddDictionarySecondV1TutoEnglish()
     {
         SerializableDictionary<string, string> secondaryDictionary = new SerializableDictionary<string, string>();
-        for (int i = 0; i < id_TextoPequeños.Count; i++)
+        for (int i = 0; i < nombresTutos.Count; i++)
         {
-            secondaryDictionary.Add(id_TextoPequeños[i], name_TraductionSmallText[i]);
+            secondaryDictionary.Add(nombresTutos[i], contentTutos[i]);
         }
         //GameDataNoDestroy.instance.gameData.textosMenores.Add(nombreIdiomaEstablecer, secondaryDictionary);
         DataPersistenceManager.instance.interfaceDataText.tutorialesText.Add(nombreIdiomaEstablecer, secondaryDictionary);
@@ -151,9 +160,9 @@ public class ExcribirMiniTextosData : MonoBehaviour
         nombre_TraduccionTextoPequeños.Clear();
         name_TraductionSmallText.Clear();
 
-        string rutaIdTextos = Application.persistentDataPath + "/idminitextos.txt";
-        string miniTextosSpanish = Application.persistentDataPath + "/ContenidoTextoMiniEspañol.txt";
-        string miniTextosEnglish = Application.persistentDataPath + "/ContenidoTextoMiniEnglish.txt";
+        string rutaIdTextos = Path.Combine(Application.streamingAssetsPath, "Idiomas", "idminitextos.txt"); //Application.persistentDataPath + "/idminitextos.txt";
+        string miniTextosSpanish = Path.Combine(Application.streamingAssetsPath, "Idiomas", "Español", "Interfaces", "ContenidoTextosMiniEspañol.txt");
+        string miniTextosEnglish = Path.Combine(Application.streamingAssetsPath, "Idiomas", "Ingles", "Interfaces", "ContenidoTextosMiniEnglish.txt");
         id_TextoPequeños = File.ReadAllLines(rutaIdTextos).ToList();
         nombre_TraduccionTextoPequeños = File.ReadAllLines(miniTextosSpanish).ToList();
         name_TraductionSmallText = File.ReadAllLines(miniTextosEnglish).ToList();
@@ -161,44 +170,74 @@ public class ExcribirMiniTextosData : MonoBehaviour
     [ContextMenu("Escribir IDObjetivosText")]
     void EscribirIDObjetivosText()
     {
-        id_TextoPequeños.Clear();
-        nombre_TraduccionTextoPequeños.Clear();
-        name_TraductionSmallText.Clear();
+        nombresObjetivos.Clear();
+        contenidoObjetivos.Clear();
+        contentObjectives.Clear();
 
-        string rutaObjetivos = Application.dataPath + "/Idiomas/idobjetivosnivel.txt";
-        id_TextoPequeños = File.ReadAllLines(rutaObjetivos).ToList();
-        for (int i = 1; i < objetivoLimit; i++) 
+        string rutaObjetivos = Path.Combine(Application.streamingAssetsPath, "Idiomas", "idobjetivosnivel.txt");//Application.dataPath + " /Idiomas/idobjetivosnivel.txt";
+        nombresObjetivos = File.ReadAllLines(rutaObjetivos).ToList();
+        for (int i = 1; i < objetivoLimit; i++)
         {
-            string miniTextosSpanish = Application.dataPath + "/Idiomas/Español/Objetivos/Objetivos_" + i + ".txt";
-            string miniTextosEnglish = Application.dataPath + "/Idiomas/Ingles/Objectives/Objectives_" + i + ".txt";
+            string miniTextosSpanish = Path.Combine(Application.streamingAssetsPath, "Idiomas", "Español", "Objetivos", "Objetivos_" + i + ".txt"); //Application.dataPath + "/Idiomas/Español/Objetivos/Objetivos_" + i + ".txt";
+            string miniTextosEnglish = Path.Combine(Application.streamingAssetsPath, "Idiomas", "Ingles", "Objetives", "Objectives_" + i + ".txt");//Application.dataPath + "/Idiomas/Ingles/Objectives/Objectives_" + i + ".txt";
 
             List<string> listaTextosSpanish = new List<string>();
             listaTextosSpanish = File.ReadAllLines(miniTextosSpanish).ToList();
 
-            List<string> listaTextosEnglish = new List<string>();
-            listaTextosEnglish = File.ReadAllLines(miniTextosEnglish).ToList();
+            //List<string> listaTextosEnglish = new List<string>();
+            //listaTextosEnglish = File.ReadAllLines(miniTextosEnglish).ToList();
 
-            for (int w = 0; w < listaTextosEnglish.Count; w++)
+            for (int w = 0; w < listaTextosSpanish.Count; w++)
             {
-                nombre_TraduccionTextoPequeños.Add(listaTextosSpanish[w]);
-                name_TraductionSmallText.Add(listaTextosEnglish[w]);
+                contenidoObjetivos.Add(listaTextosSpanish[w]);
+                //contentObjectives.Add(listaTextosEnglish[w]);
             }
         }
     }
     [ContextMenu("Escribir IDTutosText")]
     void EscribirIDTutosText()
     {
-        id_TextoPequeños.Clear();
-        nombre_TraduccionTextoPequeños.Clear();
-        name_TraductionSmallText.Clear();
+        nombresTutos.Clear();
+        contenidoTutos.Clear();
+        contentTutos.Clear();
 
 
-        string rutaObjetivos = Application.dataPath + "/Idiomas/idtutorialestext.txt";
-        id_TextoPequeños = File.ReadAllLines(rutaObjetivos).ToList();
+        string rutaObjetivos = Path.Combine(Application.streamingAssetsPath, "Idiomas", "idtutorialestext.txt");
+        string rutaTutosEspañol = Path.Combine(Application.streamingAssetsPath, "Idiomas", "Español", "Tutoriales");
+        string rutaTutosIngles = Path.Combine(Application.streamingAssetsPath, "Idiomas", "Ingles", "Tutorials");
+        nombresTutos = File.ReadAllLines(rutaObjetivos).ToList();
 
+        //SI existe la ruta de los tutorales en español
+        if (Directory.Exists(rutaTutosEspañol))
+        {
+            //Obtenemos un array con las rutas de TODOS los.txt de esa carpeta
+            string[] archivosTxt = Directory.GetFiles(rutaTutosEspañol, "*.txt");
+
+            //Recorremos cada archivo encontrado con un foreach y lo colocas en lista
+            foreach (string rutaTuto in archivosTxt)
+            {
+                string nombreArchivo = Path.GetFileNameWithoutExtension(rutaTuto); // Ej: "manzana"
+                string contenido = File.ReadAllText(rutaTuto); // Todo el texto del archivo
+
+                contenidoTutos.Add(contenido);
+            }
+        }
+        if (Directory.Exists(rutaTutosIngles))
+        {
+            string[] archivosTxt = Directory.GetFiles(rutaTutosIngles, "*.txt");
+
+            foreach (string rutaTuto in archivosTxt)
+            {
+                string nombreArchivo = Path.GetFileNameWithoutExtension(rutaTuto); // Ej: "manzana"
+                string contenido = File.ReadAllText(rutaTuto); // Todo el texto del archivo
+
+                contentTutos.Add(contenido);
+            }
+        }
+        /*
         for (int i = 1; i < objetivoLimit; i++)
         {
-            string miniTextosSpanish = Application.dataPath + "/Idiomas/Español/Tutoriales/TutoLeerDataSpanish/Tutorial_" + i + ".txt";
+            string miniTextosSpanish = Path.Combine(Application.streamingAssetsPath, "Idiomas", "Español", "Objetivos", "Objetivos_" + i + ".txt");
             string miniTextosEnglish = Application.dataPath + "/Idiomas/Ingles/Tutorials/TutoLeerDataEnglish/Tutorial_" + i + ".txt";
 
             string listaTextosSpanish;
@@ -211,7 +250,7 @@ public class ExcribirMiniTextosData : MonoBehaviour
 
             name_TraductionSmallText.Add(listaTextosEnglish);
 
-        }
+        }*/
     }
     [ContextMenu("Añadir SecondDictionary V2")]
     public void AddDictionarySecondV2()
@@ -226,3 +265,4 @@ public class ExcribirMiniTextosData : MonoBehaviour
 
     }
 }
+
