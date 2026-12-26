@@ -5,16 +5,18 @@ using UnityEngine.SceneManagement;
 
 public class PauseMenu : MonoBehaviour
 {
-    public int scenaAditiva;
-    public string escenaNombreMenuPausa;
-    public static int openTries;
+    [SerializeField] string escenaNombreMenuPausa;
     public static bool pause;
 
     // Update is called once per frame
+
     void Update()
     {
+        Debug.Log("Estado Pausa " + pause);
         if (Input.GetButtonDown("Cancel"))
-        {   
+        {
+            PausaLogica();
+            /*
             if (openTries < 1)
            {
                 Time.timeScale = 0;
@@ -29,7 +31,26 @@ public class PauseMenu : MonoBehaviour
                 SceneManager.UnloadSceneAsync(escenaNombreMenuPausa);
                 openTries = 0;
                 
-            }
+            }*/
+        }
+    }
+    void PausaLogica() 
+    {
+
+        Scene scenaPausa = SceneManager.GetSceneByName(escenaNombreMenuPausa);
+
+        if (!scenaPausa.isLoaded)
+        {
+            Time.timeScale = 0;
+            SceneManager.LoadSceneAsync(escenaNombreMenuPausa, LoadSceneMode.Additive);
+            pause = true;
+        }
+        else
+        {
+            Time.timeScale = 1;
+            Debug.Log("Como ya esta cargada hay que descargarla");
+            SceneManager.UnloadSceneAsync(escenaNombreMenuPausa);
+            pause = false;
         }
     }
 }

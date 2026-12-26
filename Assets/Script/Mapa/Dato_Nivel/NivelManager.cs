@@ -11,8 +11,6 @@ public class NivelManager : MonoBehaviour
 
 	public string nombreEscenaInicialNivel;
 
-	int clonar;
-
 	public InformacionDelNivel informacionDelNivel;
 	[Header("Informacion punto Guardado")]
 	public InformacionDelNivel informacionPuntoGuardado;
@@ -144,6 +142,12 @@ public class NivelManager : MonoBehaviour
 		ReiniciarMisiones();
 
 		informacionDelNivel = informacionInicial.ClonarInformacion();
+		informacionPuntoGuardado = informacionInicial.ClonarInformacion();
+
+		//Establece la escena y el checkpoint Inicial
+		EstructuraNiveles.nombreNivel = informacionInicial.nombreEscena;
+		CheckPointController.numeroCheckPoint = 0;
+		
     }
 
 	void ReiniciarMisiones()
@@ -178,11 +182,8 @@ public class NivelManager : MonoBehaviour
 		//Primero estableces los datos que no requiere modificar nada en la Data
 		informacionDelNivel = informacionPuntoGuardado.ClonarInformacion();
 
-		//Reliquia punto control
-		//ReliquiaCargarPuntoControl();
-
-		//MisionesCargarPuntoControl();
-		//TutorialesCargarPuntoControl();
+		EstructuraNiveles.nombreNivel = informacionPuntoGuardado.nombreEscena;
+		CheckPointController.numeroCheckPoint = informacionPuntoGuardado.indexPuntoSpawn;
 
 	}
 
@@ -220,6 +221,16 @@ public class NivelManager : MonoBehaviour
 	public void PuntoGuardadoDelNivel()
 	{
 		informacionPuntoGuardado = informacionDelNivel.ClonarInformacion();
+	}
+
+	public void AbandonarNivel()
+    {
+		//Hay que llamar al ReiniciarMisiones() y clonar la informacion para que limpie los datos de la GameData 
+		ReiniciarMisiones();
+		informacionDelNivel = informacionInicial.ClonarInformacion();
+
+		//Obtienes el nombre de la escena en la que te encuentras actualmente para saber que tiene que descargar
+		informacionDelNivel.nombreEscena = SceneManager.GetActiveScene().name;
 	}
 
 	//----------------------------------------------------------------------------------------------------------------------------

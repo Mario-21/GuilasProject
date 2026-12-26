@@ -45,7 +45,6 @@ public class ButtonRevive : MonoBehaviour
     public void ReloadScene(string name)
     {
         transicionPause.SetTrigger(name);
-        PauseMenu.openTries = 0;
         PauseMenu.pause = false;
         
     }

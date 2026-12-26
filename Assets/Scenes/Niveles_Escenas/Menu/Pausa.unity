@@ -4607,7 +4607,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 482938430}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 904869653}
+        m_TargetAssemblyTypeName: ControlerBotonesPausa, Assembly-CSharp
+        m_MethodName: QuitarMenuPreguntaSalida
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &482938430
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4615,7 +4627,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 482938427}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -6452,7 +6464,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 657427836}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 904869653}
+        m_TargetAssemblyTypeName: ControlerBotonesPausa, Assembly-CSharp
+        m_MethodName: ConfirmarSalidaJuego
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &657427836
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6460,7 +6484,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 657427833}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -6700,10 +6724,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 904869651}
-        m_TargetAssemblyTypeName: DeathMenuController, Assembly-CSharp
+      - m_Target: {fileID: 904869653}
+        m_TargetAssemblyTypeName: ControlerBotonesPausa, Assembly-CSharp
         m_MethodName: ReiniciarNivel
-        m_Mode: 5
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -7676,7 +7700,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: -200, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &741726626
 MonoBehaviour:
@@ -7711,7 +7735,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\xBFEst\xE1s seguro qu\xE9 quieres salir?"
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 18ef13ecc9cfbf74e9151175bc4bc971, type: 2}
   m_sharedMaterial: {fileID: -1673425797452216182, guid: 18ef13ecc9cfbf74e9151175bc4bc971,
@@ -8207,7 +8231,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 777602919}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
@@ -8849,7 +8873,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33c41e0be21920d4f98517fe423f4845, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  idTextoPro: 023_Reiniciar
+  idTextoPro: 038_AbandonarMision
 --- !u!114 &832651157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9755,6 +9779,7 @@ GameObject:
   - component: {fileID: 904869651}
   - component: {fileID: 904869650}
   - component: {fileID: 904869649}
+  - component: {fileID: 904869653}
   m_Layer: 5
   m_Name: UI_Pausar
   m_TagString: Untagged
@@ -9857,9 +9882,9 @@ Animator:
   m_GameObject: {fileID: 904869643}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 940101561c70d374cbea37813d5b261f, type: 2}
+  m_Controller: {fileID: 9100000, guid: 964c7cd0d4b95cb459939de19ea6794d, type: 2}
   m_CullingMode: 0
-  m_UpdateMode: 0
+  m_UpdateMode: 2
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
@@ -9921,6 +9946,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   transicionPause: {fileID: 904869648}
+--- !u!114 &904869653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904869643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67f8f1e1e0162fc419f2c00a7b4c9638, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animatorPausa: {fileID: 904869648}
+  pausaPrincipal: {fileID: 1633186977}
+  preguntaSalida: {fileID: 468382821}
+  textoPregunta: {fileID: 741726626}
+  idPreguntaAbandonar: 036_AbandonarMisionPregunta
+  idPreguntaSalida: 037_SalirMisionPregunta
 --- !u!1 &907418813
 GameObject:
   m_ObjectHideFlags: 0
@@ -10039,7 +10082,31 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 918990802}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 904869653}
+        m_TargetAssemblyTypeName: ControlerBotonesPausa, Assembly-CSharp
+        m_MethodName: OpcionSalidaMision
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 904869653}
+        m_TargetAssemblyTypeName: ControlerBotonesPausa, Assembly-CSharp
+        m_MethodName: AparecerMenuPreguntaSalida
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &918990802
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14201,8 +14268,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 904869651}
-        m_TargetAssemblyTypeName: DeathMenuController, Assembly-CSharp
+      - m_Target: {fileID: 904869653}
+        m_TargetAssemblyTypeName: ControlerBotonesPausa, Assembly-CSharp
         m_MethodName: Reanudar
         m_Mode: 1
         m_Arguments:
@@ -18310,6 +18377,7 @@ GameObject:
   - component: {fileID: 1538511870}
   - component: {fileID: 1538511872}
   - component: {fileID: 1538511871}
+  - component: {fileID: 1538511873}
   m_Layer: 5
   m_Name: Text Si (TMP)
   m_TagString: Untagged
@@ -18434,6 +18502,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1538511869}
   m_CullTransparentMesh: 1
+--- !u!114 &1538511873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1538511869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33c41e0be21920d4f98517fe423f4845, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  idTextoPro: 012_Positivo
 --- !u!1 &1540477906
 GameObject:
   m_ObjectHideFlags: 0
@@ -20346,16 +20427,28 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 904869651}
-        m_TargetAssemblyTypeName: DeathMenuController, Assembly-CSharp
-        m_MethodName: ExitMainMenu
-        m_Mode: 5
+      - m_Target: {fileID: 904869653}
+        m_TargetAssemblyTypeName: ControlerBotonesPausa, Assembly-CSharp
+        m_MethodName: OpcionSalidaJuego
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: LlamarCambiarEscena
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 904869653}
+        m_TargetAssemblyTypeName: ControlerBotonesPausa, Assembly-CSharp
+        m_MethodName: AparecerMenuPreguntaSalida
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1688132162
@@ -20822,9 +20915,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 904869652}
-        m_TargetAssemblyTypeName: ButtonRevive, Assembly-CSharp
-        m_MethodName: ButtonReviveScene
+      - m_Target: {fileID: 904869653}
+        m_TargetAssemblyTypeName: ControlerBotonesPausa, Assembly-CSharp
+        m_MethodName: CargarUltimoPuntoControl
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -20832,18 +20925,6 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 904869652}
-        m_TargetAssemblyTypeName: ButtonRevive, Assembly-CSharp
-        m_MethodName: ReloadScene
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: LlamarCambiarEscena
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1741849939
@@ -21375,6 +21456,7 @@ GameObject:
   - component: {fileID: 1785702755}
   - component: {fileID: 1785702757}
   - component: {fileID: 1785702756}
+  - component: {fileID: 1785702758}
   m_Layer: 5
   m_Name: Text No (TMP)
   m_TagString: Untagged
@@ -21499,6 +21581,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1785702754}
   m_CullTransparentMesh: 1
+--- !u!114 &1785702758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1785702754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33c41e0be21920d4f98517fe423f4845, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  idTextoPro: 013_Negativo
 --- !u!1 &1790482093
 GameObject:
   m_ObjectHideFlags: 0

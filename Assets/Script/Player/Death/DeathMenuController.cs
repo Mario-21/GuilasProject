@@ -58,7 +58,6 @@ public class DeathMenuController : MonoBehaviour
         }
         Destroy(ListDestroyEndLevel.levelList.gameObject);
         //Poder Restablecer el menu
-        PauseMenu.openTries = 0;
     }
     public void ReiniciarNivel(string nameReset)
     {
@@ -127,7 +126,6 @@ public class DeathMenuController : MonoBehaviour
 
 
         //Poder Restablecer el menu
-        PauseMenu.openTries = 0;
         //Mirar estado Reliquia para resetear
         //La condición del número la realizo para los posibles niveles donde no haya ninguna reliquia 
         if(ListaReliquias.instancia.numReliquiaNivel >= 0) GameDataNoDestroy.instance.CambiarGuardadoReliquia(ListaReliquias.instancia.numReliquiaNivel, ListDataPlayer.listDataPlayer.reliquiaObtenida);
@@ -137,7 +135,6 @@ public class DeathMenuController : MonoBehaviour
         Time.timeScale = 1;
         SceneManager.UnloadSceneAsync(out_MenuPausa);
         //Poder Restablecer el menu
-        PauseMenu.openTries = 0;
         PauseMenu.pause = false;
     }
 }
