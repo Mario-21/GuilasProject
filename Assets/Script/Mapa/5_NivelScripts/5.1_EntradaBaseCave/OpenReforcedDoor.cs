@@ -9,7 +9,7 @@ public class OpenReforcedDoor : MonoBehaviour
     [Header("Door Private")]
     [SerializeField] Camino_CambiarZona doorClose;
     [Header("Keys Requirement")]
-    [HideInInspector] public int keys;
+    public int keys;
     public int totalKeys;
     [Header("Sonido Desbloquear")]
     [SerializeField] SpriteRenderer puertaEstado;
@@ -19,10 +19,11 @@ public class OpenReforcedDoor : MonoBehaviour
 
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) 
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) 
         {
             puertaEstado.color = Color.green;
             doorClose.enabled = true;
+            Debug.Log("Puerta abierta " + this.gameObject.name);
         }
     }
 
@@ -37,14 +38,14 @@ public class OpenReforcedDoor : MonoBehaviour
 
         if(keys == totalKeys)
         {
-            if(unlockCheck < 1 && !StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
-            {
-                AudioManager.instancia.PlayOneShot(unlockDoor);
-                unlockCheck++;
-            }
+            //Cambia el color de la puerta para dar feedback
             puertaEstado.color = Color.green;
+            //Activa el script que te permitira cambiar de zona
             doorClose.enabled = true;
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            //Establece la variable
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
+            //Desactiva este script para que ya no haya ningun problema
+            this.enabled = false;
         }
 
     }

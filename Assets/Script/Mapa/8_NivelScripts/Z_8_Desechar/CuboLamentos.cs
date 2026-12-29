@@ -28,7 +28,7 @@ public class CuboLamentos : MonoBehaviour
     void Start()
     {
         player = GetComponent<PlayerHere>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             reliquia.SetActive(true);
             this.enabled = false;
@@ -64,7 +64,7 @@ public class CuboLamentos : MonoBehaviour
             //Interfaz del cubo se va fuera
             OffCubo();
             //Activa el modificador
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             //Desactivas el cubo y el icono
             this.enabled = false;
             onIcon = false;

@@ -99,7 +99,7 @@ public class RecoveryRoomCinematic : MonoBehaviour
                 break;
             case CinematicOrder.End_4:
                 timeBetweenScene += Time.deltaTime;
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                if(!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                 if (timeBetweenScene >= timeScene4)
                 {
                     CheckPointController.numeroCheckPoint = checkpoint;

@@ -18,7 +18,7 @@ public class Caida_Objeto : MonoBehaviour
     public void ObjetoInGround()
     {
         //Cuando un objeto cae deja el objeto roto en el suelo
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexModificador].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModificador].variableActivada)
         {
             objetoInGround.SetActive(true);
             if(objetoCaido != null)

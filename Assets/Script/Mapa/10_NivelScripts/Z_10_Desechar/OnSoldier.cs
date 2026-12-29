@@ -10,7 +10,7 @@ public class OnSoldier : MonoBehaviour
 
     private void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             soldadoCode.gameObject.SetActive(true);
             soldadoTrigger.SetActive(true);

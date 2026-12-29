@@ -7,6 +7,6 @@ public class TriggerMod : MonoBehaviour
     public int indexMod;
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Player")) StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        if (collision.gameObject.CompareTag("Player")) NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
     }
 }

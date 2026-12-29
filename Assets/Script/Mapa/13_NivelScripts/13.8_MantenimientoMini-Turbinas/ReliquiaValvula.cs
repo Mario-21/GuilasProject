@@ -15,9 +15,6 @@ public class ReliquiaValvula : MonoBehaviour
     {
         player = GetComponent<PlayerHere>();
     }
-    void Start()
-    {
-    }
 
     // Update is called once per frame
     void Update()
@@ -36,15 +33,12 @@ public class ReliquiaValvula : MonoBehaviour
     {
         if(ClotheData.clotheInfo.numCloth >= limitUses)
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
+            this.enabled = false;
         }
         if(valvula.timeValvula >= valvula.timeLimitValvula)
         {
             canIncrease = false;
         }
-    }
-    private void OnDestroy()
-    {
-        //ExtraVariable.extras.actionOne = uses;
     }
 }

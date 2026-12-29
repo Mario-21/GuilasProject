@@ -29,7 +29,7 @@ public class Events : MonoBehaviour
                 player.BloquearMovPlayer();
 
                 AnimationHud.detectar_echar.SetBool("Transicion", true);
-                //StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                //NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                 phasesOnScene = PhasesOfScene.action;
                 break;
             case PhasesOfScene.action:

@@ -8,7 +8,7 @@ public class ElevatorQuarry : MonoBehaviour
     [SerializeField] AscensorMinero quarryElevator;
     void Start()
     {
-        if(SaveScene.instancia.listaItemsNivelGuardar[indexMod].objetoObtenido)
+        if(NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[indexMod].objetoObtenido)
         {
             quarryElevator.enabled = true;
             this.enabled = false;

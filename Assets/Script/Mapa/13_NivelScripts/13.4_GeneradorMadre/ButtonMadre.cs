@@ -26,7 +26,7 @@ public class ButtonMadre : MonoBehaviour
     }
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             OnMotherButton();
             this.enabled = false;
@@ -41,11 +41,11 @@ public class ButtonMadre : MonoBehaviour
             if (Input.GetButtonDown("Action"))
             {
                 AudioManager.instancia.PlayOneShot(button_On);
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                 OnMotherButton();
             }
         }
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             AudioManager.instancia.PlayOneShot(compuertasOpen);
             //Parar el Movimiento del Player

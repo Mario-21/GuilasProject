@@ -13,7 +13,7 @@ public class SoldierEnfermeria : MonoBehaviour
     void Start()
     {
         //Si todavia no ha revivido, entonces aun tengo la oportunidad de revivir
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             WakeUpDoctorSwitchSoldier();
         }
@@ -21,12 +21,12 @@ public class SoldierEnfermeria : MonoBehaviour
     void WakeUpDoctorSwitchSoldier()
     {
         //Si se electrocuta el soldado y has muerto previamente puedes revivir
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexModOther].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModOther].variableActivada)
         {
             //Seguidamene activara la segunda variable en la que revivir solo se ejecutara una vezç
             SoldierActiveInScene.instancia.soldiersStatus[indexDoctorMain].statusVida = 1;
             SoldierActiveInScene.instancia.soldiersStatus[indexDoctorMain].berserkerStatus = false;
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         }
     }
 }

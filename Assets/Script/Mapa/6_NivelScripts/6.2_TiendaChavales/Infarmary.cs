@@ -9,7 +9,7 @@ public class Infarmary : MonoBehaviour
     [SerializeField] List<GameObject> soldierOnInfarmary;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             for(int i = 0; i < soldierOnInfarmary.Count; i++)
             {

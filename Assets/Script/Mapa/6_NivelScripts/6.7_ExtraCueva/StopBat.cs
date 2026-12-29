@@ -10,7 +10,7 @@ public class StopBat : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Antorcha")) 
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             bats.SetActive(false);
         }
     }

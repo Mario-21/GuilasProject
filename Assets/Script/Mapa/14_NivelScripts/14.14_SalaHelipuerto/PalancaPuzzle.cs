@@ -20,7 +20,7 @@ public class PalancaPuzzle : MonoBehaviour
     }
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             this.enabled = false;
         }
@@ -29,7 +29,7 @@ public class PalancaPuzzle : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             adminPalancaPuzle.codigoString += numCodigo.ToString();
             ClotheData.clotheInfo.numCloth  = int.Parse(adminPalancaPuzle.codigoString);

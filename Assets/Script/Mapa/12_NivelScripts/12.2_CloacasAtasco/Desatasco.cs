@@ -22,7 +22,7 @@ public class Desatasco : MonoBehaviour
     {
         activador = GetComponent<ActivarModificador>();
 
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             Desatascar();
         }
@@ -45,7 +45,7 @@ public class Desatasco : MonoBehaviour
         //Adios Atasco
         this.gameObject.SetActive(false);
         //Variable Activada
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         activador.enabled = false;
     }
     void TimeDesatacar()

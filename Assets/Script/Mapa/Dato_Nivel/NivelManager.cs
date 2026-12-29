@@ -479,7 +479,6 @@ public class NivelManager : MonoBehaviour
 
 			informacionDelNivel.variablesDelNivel.Add(variableFantasma);
 		}
-
 		//--------------------------------------------------------------------------------------------------------------
 		//Objetos del nivel Antiguo
 		SaveScene objetosDelNivelSiObjetosNivel = FindObjectOfType<SaveScene>();

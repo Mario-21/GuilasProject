@@ -42,9 +42,9 @@ public class Contador_Tiempo_Visual : MonoBehaviour
     {
         //Mientras no se haya detenido que ejecute las animaciones de la pantalla
         //Esto se hace, ya que, si se da el caso de que has terminado la cinemática con el tiempoMinus, las animaciones no se desactivan.
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[noviceContador.indexStop].modificacion)
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[noviceContador.indexStop].variableActivada)
         {
-            if (!StatusGameobjectsVariables.statusGameobject.modificacion[noviceContador.indexExceedTime].modificacion)
+            if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[noviceContador.indexExceedTime].variableActivada)
             {
                 float minutoPeligro;
                 minutoPeligro = noviceContador.limitTimeDeathNovice - 60;
@@ -57,13 +57,13 @@ public class Contador_Tiempo_Visual : MonoBehaviour
         }
         else
         {
-            if (StatusGameobjectsVariables.statusGameobject.modificacion[noviceContador.indexMinusTime].modificacion)
+            if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[noviceContador.indexMinusTime].variableActivada)
             {
                 barraContador.color = Color.green;
                 calaveraAnim.SetActive(false);
                 oxygenScreen.SetActive(false);
             }
-            else if (StatusGameobjectsVariables.statusGameobject.modificacion[noviceContador.indexExceedTime].modificacion)
+            else if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[noviceContador.indexExceedTime].variableActivada)
             {
                 calaveraAnim.SetActive(false);
                 calaveraNormal.SetActive(true);

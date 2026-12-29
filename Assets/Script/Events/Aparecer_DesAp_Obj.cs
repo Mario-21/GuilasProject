@@ -21,7 +21,7 @@ public class Aparecer_DesAp_Obj : MonoBehaviour
     [SerializeField] List<GameObject> objetosAparecer;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) 
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) 
         {
             switch (cambiosEnEscena)
             {

@@ -18,13 +18,15 @@ public class PoisonSlow : MonoBehaviour
     ActivarModificador activador;
 
     Show_Delete_Items show;
+
+    int contadorPoison;
     private void Awake()
     {
         activador = GetComponent<ActivarModificador>();
     }
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             drink.color = poison;
             activador.enabled = false;
@@ -38,8 +40,8 @@ public class PoisonSlow : MonoBehaviour
     {
         if (activador.modificacion)
         {
-            //Si uso el veneno en la bebida esta  cambiará de color, además de activar la variable
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            //Si uso el veneno en la bebida esta  cambiará de color, además de activar la variable. Hay que limitarlo para que revivir funcione
+            if (contadorPoison < 1) { NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true; contadorPoison++; }
             drink.color = poison;
             //Si el soldado esta vivo, puede dar pie a la cinemática.
             if(soldadoVida.vida > 0)
@@ -54,7 +56,7 @@ public class PoisonSlow : MonoBehaviour
         {
             show.DeleteItems(itemsShow);
             show.ShowItems(itemsDelete);
-            if(StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) this.enabled = false;
+            if(NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) this.enabled = false;
         }
     }
 }

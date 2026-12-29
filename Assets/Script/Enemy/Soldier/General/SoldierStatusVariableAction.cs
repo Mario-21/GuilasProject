@@ -38,9 +38,9 @@ public class SoldierStatusVariableAction : MonoBehaviour
     void Start()
     {
         totalSoldados = vidaSoldados.Count;
-        success = StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion;
-        fail = StatusGameobjectsVariables.statusGameobject.modificacion[indexModFallida].modificacion;
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion || StatusGameobjectsVariables.statusGameobject.modificacion[indexModFallida].modificacion)
+        success = NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada;
+        fail = NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModFallida].variableActivada;
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada || NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModFallida].variableActivada)
         {
             //Si variable esta activa, quiere decir que las condiciones ya se cumplieron una vez, ya lo que pase después te da igual
             this.enabled = false;
@@ -102,7 +102,7 @@ public class SoldierStatusVariableAction : MonoBehaviour
                         Debug.Log("El soldado " + vidaSoldados[w].name + " ha fallecido, se ha cumplido una parte de la condicion");
                         vidaSoldados.Remove(vidaSoldados[w]);
                         //Como ya no se puede cumplir la condición desactiva el script
-                        StatusGameobjectsVariables.statusGameobject.modificacion[indexModFallida].modificacion = true;
+                        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModFallida].variableActivada = true;
                         this.enabled = false;
                         //return;
                     }
@@ -110,7 +110,7 @@ public class SoldierStatusVariableAction : MonoBehaviour
                 if (vidaSoldados.Count == totalSoldados)
                 {
                     Debug.Log("Han muerto TODOS, por tanto, la condicion se cumple");
-                    StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                    NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                     //Como ya se ha cumplido la condicion ya no necesitas que se ejecute más
                     this.enabled = false;
                 }
@@ -124,7 +124,7 @@ public class SoldierStatusVariableAction : MonoBehaviour
                         Debug.Log("El soldado " + vidaSoldados[w].name + " ha fallecido, se NO CUMPLE la condicion, fuera");
                         vidaSoldados.Remove(vidaSoldados[w]);
                         //Como ya no se puede cumplir la condición desactiva el script
-                        StatusGameobjectsVariables.statusGameobject.modificacion[indexModFallida].modificacion = true;
+                        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModFallida].variableActivada = true;
                         this.enabled = false;
                         //return;
 
@@ -133,7 +133,7 @@ public class SoldierStatusVariableAction : MonoBehaviour
                 if (vidaSoldados.Count == totalSoldados)
                 {
                     Debug.Log("Han sobrevivido TODOS, por tanto, la condicion se cumple");
-                    StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                    NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                     //Como ya se ha cumplido la condicion ya no necesitas que se ejecute más
                     this.enabled = false;
                 }
@@ -153,7 +153,7 @@ public class SoldierStatusVariableAction : MonoBehaviour
                 if (totalSoldados > 0)
                 {
                     Debug.Log("Ha sobrevivido al menos 1, por tanto, la condicion se cumple");
-                    StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                    NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                     //Como ya se ha cumplido la condicion ya no necesitas que se ejecute más
                     this.enabled = false;
                 }
@@ -161,7 +161,7 @@ public class SoldierStatusVariableAction : MonoBehaviour
                 {
                     Debug.Log("Lo siento, pero ya no se puede cumplir la condicion, no ha sobrevivido nadie");
                     //Como ya no se puede cumplir la condición desactiva el script
-                    StatusGameobjectsVariables.statusGameobject.modificacion[indexModFallida].modificacion = true;
+                    NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModFallida].variableActivada = true;
                     this.enabled = false;
                 }
                 break;

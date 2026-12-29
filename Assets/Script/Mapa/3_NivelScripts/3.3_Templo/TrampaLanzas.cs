@@ -45,7 +45,7 @@ public class TrampaLanzas : MonoBehaviour
             Debug.Log("La distancia con respecto al punto de origen es " + DistanciaAOrigen());
         }
         //magnitudMeOrigen = DistanciaPosOrigen().magnitude;
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexModTrampaOn].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModTrampaOn].variableActivada)
         {
             IdentificarEstarPosOrigen();
             switch (fasesTrampaLanzas)

@@ -51,7 +51,7 @@ public class Caer_Cabeza : MonoBehaviour
                     triggerDamagePlayer.SetActive(true);
                     rb.bodyType = RigidbodyType2D.Dynamic;
                     rb.gravityScale = 1;
-                    StatusGameobjectsVariables.statusGameobject.modificacion[indexModificar].modificacion = true;
+                    NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModificar].variableActivada = true;
                     if (sonidoGolpeBala < 1)
                     {
                         AudioManager.instancia.PlayOneShot(shoot_Caer);
@@ -63,7 +63,7 @@ public class Caer_Cabeza : MonoBehaviour
             case TypePlatform.polipasto:
                 //Polipasto requiere de una cuerda para que sea activado, cuando la bala entra en contacto con la cuerda la variable se enciendo
                 //Encenderse significa que el objeto debe estar cayendo lo que hace que se active el trigger de daño para el jugador
-                if (StatusGameobjectsVariables.statusGameobject.modificacion[indexModificar].modificacion)
+                if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModificar].variableActivada)
                 {
                     Debug.Log("Activado El TriggerDamagePlayer");
                     triggerDamagePlayer.SetActive(true);
@@ -80,35 +80,6 @@ public class Caer_Cabeza : MonoBehaviour
             Destroy(collision.gameObject);
             //AudioManager.instancia.PlayOneShot(shoot_Caer);
         }
-        /*
-
-            switch (typePlatform)
-        {
-            //Si es la rama puedes simplemente disparar a la misma para que esta caiga
-            case TypePlatform.rama:
-                if (collision.gameObject.CompareTag("BalaPlayer"))
-                {
-                    triggerDamagePlayer.SetActive(true);
-                    rb.bodyType = RigidbodyType2D.Dynamic;
-                    rb.gravityScale = 1;
-                    Destroy(collision.gameObject);
-                    StatusGameobjectsVariables.statusGameobject.modificacion[indexModificar].modificacion = true;
-                    AudioManager.instancia.PlayOneShot(shoot_Caer);
-                }
-                break;
-            //El polipasto es dependiente de una cuerda por tanto solo puede caer al romper la misma
-            case TypePlatform.polipasto:
-                //Polipasto requiere de una cuerda para que sea activado, cuando la bala entra en contacto con la cuerda la variable se enciendo
-                //Encenderse significa que el objeto debe estar cayendo lo que hace que se active el trigger de daño para el jugador
-                if (StatusGameobjectsVariables.statusGameobject.modificacion[indexModificar].modificacion)
-                {
-                    Debug.Log("Activado El TriggerDamagePlayer");
-                    triggerDamagePlayer.SetActive(true);
-                }
-                break;
-                
-        }
-        */
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -129,7 +100,7 @@ public class Caer_Cabeza : MonoBehaviour
         {
             AudioManager.instancia.PlayOneShot(impacto);
             //Cuando choca contra el suelo tambien deberia modificarse
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexModificar].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModificar].variableActivada = true;
             caidaObjeto.ObjetoInGround();
         }
         if (collision.gameObject.CompareTag("B8"))

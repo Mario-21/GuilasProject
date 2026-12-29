@@ -13,7 +13,7 @@ public class PickOnlyKey : MonoBehaviour
     [SerializeField] CogerObjeto keyNormal; 
     void Start()
     {
-        if (soldierDiary.vida <= 0 || StatusGameobjectsVariables.statusGameobject.modificacion[indexDiarySleep].modificacion)
+        if (soldierDiary.vida <= 0 || NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexDiarySleep].variableActivada)
         {
             withLaundry.enabled = false;
             keyNormal.enabled = true;
@@ -28,12 +28,12 @@ public class PickOnlyKey : MonoBehaviour
     }
     void PickKeyNoLaundry()
     {
-        if(soldierDiary.vida <= 0 || StatusGameobjectsVariables.statusGameobject.modificacion[indexDiarySleep].modificacion || soldierStatusDiary.berserker)
+        if(soldierDiary.vida <= 0 || NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexDiarySleep].variableActivada || soldierStatusDiary.berserker)
         {
             withLaundry.enabled = false;
             keyNormal.enabled = true;
         }
-        else if(soldierDiary.vida > 1 && !StatusGameobjectsVariables.statusGameobject.modificacion[indexDiarySleep].modificacion && !soldierStatusDiary.berserker)
+        else if(soldierDiary.vida > 1 && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexDiarySleep].variableActivada && !soldierStatusDiary.berserker)
         {
             withLaundry.enabled = true;
             keyNormal.enabled = false;

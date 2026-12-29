@@ -18,14 +18,22 @@ public class Lavadora : MonoBehaviour
     [SerializeField] Color colorLuzVerde;
     [SerializeField] Color colorLuzRojo;
 
-    int audio;
+    int audioRepro;
     void Start()
     {
         activador = GetComponent<ActivarModificador>();
-        //Activar el modificador si tienes el cesto de ropa completo
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexAllClothes].modificacion)
+        //Activar el modificador si tienes el cesto de ropa completo y no lo has puesto todavia en la lavadora
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexAllClothes].variableActivada && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             activador.enabled = true;
+        }
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
+        {
+            basket.SetActive(false);
+            botonRojo.color = colorLuzRojo;
+            botonVerde.color = colorLuzVerde;
+            activador.emissorAction.Play();
+            this.enabled = false;
         }
         //Si la lavadora se ha activado
     }
@@ -35,16 +43,16 @@ public class Lavadora : MonoBehaviour
     }
     void LavadoraOn()
     {
-        if (activador.modificacion || StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (activador.modificacion || NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             basket.SetActive(false);
             botonRojo.color = colorLuzRojo;
             botonVerde.color = colorLuzVerde;
-            if (audio < 1)
+            if (audioRepro < 1)
             {
                 activador.emissorAction.Play();
-                audio++;
+                audioRepro++;
                 this.enabled = false;
             }
             activador.enabled = false;

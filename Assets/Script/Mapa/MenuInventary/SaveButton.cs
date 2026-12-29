@@ -23,11 +23,11 @@ public class SaveButton : MonoBehaviour
     public void CallButtonAppear()
     {
 
-        if (SaveScene.instancia.listaItemsNivelGuardar[indexButton].objetoObtenido) 
+        if (NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[indexButton].objetoObtenido) 
         {
             this.gameObject.SetActive(true);
             
-            this.gameObject.GetComponent<RectTransform>().localPosition =  InventoryManager.instanciaInventory.inventoryPosition[SaveScene.instancia.listaItemsNivelGuardar[indexButton].ubiPosButton];
+            this.gameObject.GetComponent<RectTransform>().localPosition =  InventoryManager.instanciaInventory.inventoryPosition[NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[indexButton].indexPosInventario];
         } 
         else this.gameObject.SetActive(false);
     }
@@ -35,7 +35,7 @@ public class SaveButton : MonoBehaviour
     {
         //Coge los usos que estan permitidos usar en la lista y los iguala
         //If you call one time desactive the button always
-        usos = SaveScene.instancia.listaItemsNivelGuardar[indexButton].vecesUsadoObjeto;
+        usos = NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[indexButton].vecesUsadoObjeto;
         if (usos >= usosLimitados)
         {
             UsosGastados();

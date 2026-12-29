@@ -18,7 +18,7 @@ public class TextNoTakeItem : MonoBehaviour
         //Cuando presiones el boton de accion con las condiciones requeridas incumplidas, aparecera un Cambio de Area, esta te echara de la zona a la vez que reproduce un audio del soldado y levanta la mano
         //acusandote.
         player = GetComponent<PlayerHere>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexSleep].modificacion) this.enabled = false;
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexSleep].variableActivada) this.enabled = false;
     }
     void Update()
     {

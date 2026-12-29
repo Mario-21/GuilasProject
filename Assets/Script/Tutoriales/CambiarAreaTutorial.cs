@@ -35,7 +35,7 @@ public class CambiarAreaTutorial : MonoBehaviour
         zonaChangeSound.CambiarZonaSound();
         //bloqPlayer.BloquearMovPlayer();
         //Coloca la variable en cuanto pasas el trigger para saber que cuando regreses a escena NO vuelvas a la pantalla de carga
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         BloquearMovimientoPlayer.instanceBloqPlayerMov.BloquearMovPlayer();
         EstructuraNiveles.nivel = siguienteEscena;
         EstructuraNiveles.nombreNivel = nombreSiguienteEscena;

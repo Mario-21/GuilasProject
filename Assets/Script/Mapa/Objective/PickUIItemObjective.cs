@@ -11,7 +11,7 @@ public class PickUIItemObjective : MonoBehaviour
     public int taskWho;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             ObjectivesLevels.instanceObjectivesLevel.TaskObjectiveComplete(taskWho);
             this.enabled = false;
@@ -20,7 +20,7 @@ public class PickUIItemObjective : MonoBehaviour
     void Update()
     {
         PickItemsUIObjective();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) 
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) 
         {
             ObjectivesLevels.instanceObjectivesLevel.TaskObjectiveComplete(taskWho);
             this.enabled = false;
@@ -31,7 +31,7 @@ public class PickUIItemObjective : MonoBehaviour
         //Copiar el TaskWhoIAm();
         if (ListaItemsUI.listaItemsUI.listaAllItemUI[indexItemUI].itemUICatch)
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         }
     }
 }

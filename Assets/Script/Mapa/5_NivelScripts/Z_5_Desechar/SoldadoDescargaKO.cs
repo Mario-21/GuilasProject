@@ -10,7 +10,7 @@ public class SoldadoDescargaKO : MonoBehaviour
     void Start()
     {
         //If soldierDescarga died in drill Scene the rocks not appear 
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexModSoldadoDescarga].modificacion) soldadoDescarga.SetActive(false);
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModSoldadoDescarga].variableActivada) soldadoDescarga.SetActive(false);
         else 
         {
             soldadoDescarga.SetActive(true);

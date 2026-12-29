@@ -8,7 +8,7 @@ public class StopTime : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Player")) StatusGameobjectsVariables.statusGameobject.modificacion[indexModStopTime].modificacion = true;
+        if (collision.gameObject.CompareTag("Player")) NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModStopTime].variableActivada = true;
     }
 
 }

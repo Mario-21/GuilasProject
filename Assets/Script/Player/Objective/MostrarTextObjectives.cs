@@ -127,7 +127,7 @@ public class MostrarTextObjectives : MonoBehaviour
         /*
         if(indexLine == fileLineSpanish.Count - 1)
         {
-            if (StatusGameobjectsVariables.statusGameobject.modificacion[indexLastNote].modificacion)
+            if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexLastNote].variableActivada)
             {
                 checkComplete.SetActive(true);
             }

@@ -28,7 +28,7 @@ public class CogerObjeto : MonoBehaviour
     }
     private void Start()
     {
-        if(SaveScene.instancia.listaItemsNivelGuardar[objetoARecoger].objetoObtenido) objectCatch.SetActive(false);
+        if(NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[objetoARecoger].objetoObtenido) objectCatch.SetActive(false);
         transformRectItemr = objetcButtonInventory.GetComponent<RectTransform>();
         Debug.Log(objetcButtonInventory.GetComponent<RectTransform>().localPosition);
     }
@@ -38,7 +38,7 @@ public class CogerObjeto : MonoBehaviour
     }
     void PickUpObject()
     {
-        if (Input.GetButtonDown("Take") && !SaveScene.instancia.listaItemsNivelGuardar[objetoARecoger].objetoObtenido)
+        if (Input.GetButtonDown("Take") && !NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[objetoARecoger].objetoObtenido)
         {
             Pick();
         }
@@ -51,10 +51,10 @@ public class CogerObjeto : MonoBehaviour
         feedbackItem.SpawnIcon();
         //Take The object
         //listaItemNivel.listaItemsNivel[objetoARecoger].objetoObtenido = true;
-        SaveScene.instancia.listaItemsNivelGuardar[objetoARecoger].objetoObtenido = true;
+        NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[objetoARecoger].objetoObtenido = true;
         //Set the button position and active
         objetcButtonInventory.GetComponent<RectTransform>().localPosition = InventoryManager.instanciaInventory.inventoryPosition[InventoryManager.instanciaInventory.indexInventoryPosition];
-        SaveScene.instancia.listaItemsNivelGuardar[objetoARecoger].ubiPosButton = InventoryManager.instanciaInventory.indexInventoryPosition;
+        NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[objetoARecoger].indexPosInventario = InventoryManager.instanciaInventory.indexInventoryPosition;
         objetcButtonInventory.SetActive(true);
         //Increaso to the next position for the following object
         InventoryManager.instanciaInventory.indexInventoryPosition++;

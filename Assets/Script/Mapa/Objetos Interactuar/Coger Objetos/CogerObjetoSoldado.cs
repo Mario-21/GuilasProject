@@ -55,16 +55,16 @@ public class CogerObjetoSoldado : MonoBehaviour
     }
     void CatchObjectNormal()
     {
-        if (Input.GetButtonDown("Take") && !SaveScene.instancia.listaItemsNivelGuardar[objetoARecoger].objetoObtenido)
+        if (Input.GetButtonDown("Take") && !NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[objetoARecoger].objetoObtenido)
         {
             AudioManager.instancia.PlayOneShot(itemSound);
 
             iconItem.SpawnIcon();
 
-            SaveScene.instancia.listaItemsNivelGuardar[objetoARecoger].objetoObtenido = true;
+            NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[objetoARecoger].objetoObtenido = true;
 
             buttonObjectInventory.GetComponent<RectTransform>().localPosition = InventoryManager.instanciaInventory.inventoryPosition[InventoryManager.instanciaInventory.indexInventoryPosition];
-            SaveScene.instancia.listaItemsNivelGuardar[objetoARecoger].ubiPosButton = InventoryManager.instanciaInventory.indexInventoryPosition;
+            NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[objetoARecoger].indexPosInventario = InventoryManager.instanciaInventory.indexInventoryPosition;
             buttonObjectInventory.SetActive(true);
             InventoryManager.instanciaInventory.indexInventoryPosition++;
             Debug.Log("Has cogido la llave");
@@ -99,7 +99,7 @@ public class CogerObjetoSoldado : MonoBehaviour
         switch (typeItem)
         {
             case TypeItem.NormalItem:
-                if (SaveScene.instancia.listaItemsNivelGuardar[objetoARecoger].objetoObtenido)
+                if (NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[objetoARecoger].objetoObtenido)
                 {
                     objectToPickUp.SetActive(false);
                     this.enabled = false;

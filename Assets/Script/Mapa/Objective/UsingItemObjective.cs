@@ -18,7 +18,7 @@ public class UsingItemObjective : MonoBehaviour
     }
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             //TaskWhoIAm() solo funcionara cuando el numero se ha igual, por tanto, en cuanto sea superior no lo desactivara
             //para eso existe esta condicion
@@ -33,9 +33,9 @@ public class UsingItemObjective : MonoBehaviour
     {
         if (activador.modificacion)
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         }
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             //Esto se hace por si dos Task coinciden en la misma escena, de esta manera no inhabilitara el script hasta que llegue su Task
             //TaskWhoIAmItem();

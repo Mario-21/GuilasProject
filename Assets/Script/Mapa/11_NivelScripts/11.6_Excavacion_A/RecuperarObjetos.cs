@@ -54,7 +54,7 @@ public class RecuperarObjetos : MonoBehaviour
         feedbackItem.SpawnIcon();
         //Take The object
         //listaItemNivel.listaItemsNivel[objetoARecoger].objetoObtenido = true;
-        SaveScene.instancia.listaItemsNivelGuardar[objetoARecoger].vecesUsadoObjeto = 0;
+        NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[objetoARecoger].vecesUsadoObjeto = 0;
         //Habilitar boton
         imageButton.color = new Color(1f, 1f, 1f, 1f);
         button.enabled = true;

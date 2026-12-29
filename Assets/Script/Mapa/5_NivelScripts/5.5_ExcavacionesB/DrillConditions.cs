@@ -21,7 +21,7 @@ public class DrillConditions : MonoBehaviour
 
     private void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             AccionTrasFinalizarCondiciones();
         }
@@ -35,7 +35,7 @@ public class DrillConditions : MonoBehaviour
         for (int i = 0; i < conditionsDrill.Count; i++)
         {
             Debug.Log("Docenas de Listas");
-            if (StatusGameobjectsVariables.statusGameobject.modificacion[conditionsDrill[i]].modificacion)
+            if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[conditionsDrill[i]].variableActivada)
             {
                 actualConditionsOn++;
                 conditionsDrill.Remove(conditionsDrill[i]);
@@ -48,7 +48,7 @@ public class DrillConditions : MonoBehaviour
     }
     void AccionTrasFinalizarCondiciones()
     {
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         switch (accionARealizar)
         {
             case Acción.Aparecer:

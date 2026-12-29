@@ -14,7 +14,7 @@ public class ScientificRoomOpen : MonoBehaviour
 
     private void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) 
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) 
         {
             if (feedback) botonFeedback.color = colorFeedback;
             this.enabled = false;
@@ -22,7 +22,7 @@ public class ScientificRoomOpen : MonoBehaviour
     }
     public void OpenScientificRoom()
     {
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         Debug.Log("Presionaste la puerta science");
         if (feedback) botonFeedback.color = colorFeedback;
     }

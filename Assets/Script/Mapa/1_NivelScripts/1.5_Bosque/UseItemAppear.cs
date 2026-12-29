@@ -9,13 +9,15 @@ public class UseItemAppear : MonoBehaviour
 
     [SerializeField] Aparecer_DesAp_Obj appe_des;
     [SerializeField] List<GameObject> appear;
+
+    int contadorVariable;
     private void Awake()
     {
         activador = GetComponent<ActivarModificador>();
     }
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) 
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) 
         {
             appe_des.AparecerObjetos(appear);
             this.enabled = false;
@@ -28,7 +30,7 @@ public class UseItemAppear : MonoBehaviour
         if (activador.modificacion) 
         {
             appe_des.AparecerObjetos(appear);
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            if (contadorVariable < 1) { NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true; contadorVariable++; }
         }
     }
 

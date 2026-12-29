@@ -24,7 +24,7 @@ public class PushSoldier : MonoBehaviour
     {
         colliderTrigger = GetComponent<BoxCollider2D>();
         player = GetComponent<PlayerHere>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             this.enabled = false;
             this.gameObject.SetActive(false);
@@ -52,7 +52,7 @@ public class PushSoldier : MonoBehaviour
                     bloqPlayer.BloquearMovPlayer();
                     cuerpoPlayer.layer = 0;
                     //Le has empujado
-                    StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                    NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                     push = true;
                     //Desactivar collider para no spamear el boton y poder ejecutar esta accion todo el rato
                     colliderTrigger.enabled = false;

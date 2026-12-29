@@ -9,7 +9,7 @@ public class DeleteItemNow : MonoBehaviour
     public List<GameObject> itemsNow;
     void Update()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             foreach (GameObject items in itemsNow)
             {

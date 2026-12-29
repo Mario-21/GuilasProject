@@ -9,7 +9,7 @@ public class VenenoCin : MonoBehaviour
     void Start()
     {
         activador = GetComponent<ActivarModificador>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) 
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) 
         {
             activador.enabled = false;
             this.enabled = false;

@@ -10,7 +10,7 @@ public class CambioCamaraIndex : MonoBehaviour
     public Transform newObjectiveCamera;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             mainCamera.Follow = newObjectiveCamera;
         }

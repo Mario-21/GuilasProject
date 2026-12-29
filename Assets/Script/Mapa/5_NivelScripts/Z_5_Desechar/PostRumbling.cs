@@ -10,6 +10,6 @@ public class PostRumbling : MonoBehaviour
     [SerializeField] Camino_CambiarZona restRoom;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexModRumbling].modificacion) restRoom.siguienteEscena = sceneChange;
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModRumbling].variableActivada) restRoom.siguienteEscena = sceneChange;
     }
 }

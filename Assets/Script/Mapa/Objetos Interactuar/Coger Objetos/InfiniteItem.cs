@@ -30,9 +30,9 @@ public class InfiniteItem : MonoBehaviour
         if (Input.GetButtonDown("Take"))
         {
             AudioManager.instancia.PlayOneShot(takeSFX);
-            SaveScene.instancia.listaItemsNivelGuardar[indexButton].vecesUsadoObjeto = 0;
+            NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[indexButton].vecesUsadoObjeto = 0;
             itemButton.HabilitarUsos();
-            if(SaveScene.instancia.listaItemsNivelGuardar[indexButton].vecesUsadoObjeto >= 1)
+            if(NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[indexButton].vecesUsadoObjeto >= 1)
             {
                 iconItemSpawn.SpawnIcon();
             }

@@ -20,6 +20,8 @@ public class ItemsOnShip : MonoBehaviour
     public float timeRepositionLimit;
     float timeReposition;
 
+    int contadorBarco;
+
     ActivarModificador activador;
 
     private void Awake()
@@ -28,7 +30,7 @@ public class ItemsOnShip : MonoBehaviour
     }
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) 
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) 
         {
             activador.enabled = false;
             this.enabled = false;
@@ -57,11 +59,13 @@ public class ItemsOnShip : MonoBehaviour
             barca.enabled = false;
             //Estableces la velocidad en cero para que no se te vaya la barca
             rb2DBarca.velocity = new Vector2(0,rb2DBarca.velocity.y);
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            //Esto lo haces para evitar que el jugador pause el juego en mitad de la carga del barco y presione algun boton de recargar el nivel. Así evitas que esta variable quede permanentemente activa al cargar el nivel
+            if (contadorBarco < 1) { NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true; contadorBarco++; }
             activador.enabled = false;
         }
         else
         {
+            contadorBarco = 0;
             //Desactivas y activas los objetos usados dentro de la barca 
             itemDis.SetActive(false);
             itemAppear.SetActive(true);

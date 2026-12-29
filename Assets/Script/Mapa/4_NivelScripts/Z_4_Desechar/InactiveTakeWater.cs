@@ -15,7 +15,7 @@ public class InactiveTakeWater : MonoBehaviour
     public void InactiveWater()
     {
         //If you drain water from pit, you can take water from him
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexModToInactive].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModToInactive].variableActivada)
         {
             sustitutoPozo.enabled = false;
         }

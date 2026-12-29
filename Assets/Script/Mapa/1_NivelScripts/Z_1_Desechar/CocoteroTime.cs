@@ -17,7 +17,7 @@ public class CocoteroTime : MonoBehaviour
     [SerializeField] float intervalo;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             rb2dCoco.GetComponent<GameObject>().SetActive(false);
             cocoGround.SetActive(true);
@@ -33,7 +33,7 @@ public class CocoteroTime : MonoBehaviour
         {
             rb2dCoco.bodyType = RigidbodyType2D.Dynamic;
             cocoGround.SetActive(true);
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             this.enabled = false;
         }
         else

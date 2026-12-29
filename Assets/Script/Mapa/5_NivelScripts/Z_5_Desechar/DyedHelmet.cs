@@ -18,7 +18,7 @@ public class DyedHelmet : MonoBehaviour
     }
     void ChangeHelmet()
     {
-        if (SaveScene.instancia.listaItemsNivelGuardar[indexItemMod].objetoObtenido)
+        if (NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[indexItemMod].objetoObtenido)
         {
             modHelmet.enabled = true;
             this.enabled = false;

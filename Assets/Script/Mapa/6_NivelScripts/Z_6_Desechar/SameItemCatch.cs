@@ -16,7 +16,7 @@ public class SameItemCatch: MonoBehaviour
     void Start()
     {
         player = GetComponent<PlayerHere>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) this.gameObject.SetActive(false);
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) this.gameObject.SetActive(false);
     }
 
     // Update is called once per frame
@@ -30,7 +30,7 @@ public class SameItemCatch: MonoBehaviour
         {
             if (Input.GetKeyDown(KeyCode.T))
             {
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                 RestoreButton();
                 this.gameObject.SetActive(false);
             }

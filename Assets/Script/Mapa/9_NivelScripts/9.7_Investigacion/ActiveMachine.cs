@@ -15,7 +15,7 @@ public class ActiveMachine : MonoBehaviour
     void Start()
     {
         activador = GetComponent<ActivarModificador>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             OnMachine();
             this.enabled = false;
@@ -27,7 +27,7 @@ public class ActiveMachine : MonoBehaviour
     {
         if (activador.modificacion) 
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             OnMachine();
             this.enabled = false;
         }

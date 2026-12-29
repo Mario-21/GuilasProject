@@ -10,7 +10,7 @@ public class CondicionesRecuperarObjetos : MonoBehaviour
     public GameObject objetoReaparecer;
     void Start()
     {
-        if(SaveScene.instancia.listaItemsNivelGuardar[indexObjeto].vecesUsadoObjeto > 0 && !StatusGameobjectsVariables.statusGameobject.modificacion[variableObjeto].modificacion)
+        if(NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[indexObjeto].vecesUsadoObjeto > 0 && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[variableObjeto].variableActivada)
         {
             objetoReaparecer.SetActive(true);
         }

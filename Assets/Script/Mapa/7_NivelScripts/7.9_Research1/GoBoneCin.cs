@@ -16,7 +16,7 @@ public class GoBoneCin : MonoBehaviour
     void Start()
     {
         activador = GetComponent<ActivarModificador>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             activador.enabled = false;
             this.enabled = false;
@@ -37,7 +37,7 @@ public class GoBoneCin : MonoBehaviour
             EstructuraNiveles.nivel = cinematicLevel;
             EstructuraNiveles.nombreNivel = nombreSiguienteEscenaCin;
             AnimationHud.detectar_echar.SetTrigger("Detectar_Echar");
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            if(!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         }
     }
     void OffModificador()

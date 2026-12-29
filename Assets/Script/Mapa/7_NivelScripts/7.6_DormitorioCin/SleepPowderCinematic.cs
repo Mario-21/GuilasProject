@@ -24,7 +24,7 @@ public class SleepPowderCinematic : MonoBehaviour
 
     private void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) this.enabled = false;
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) this.enabled = false;
     }
     void Update()
     {
@@ -46,7 +46,8 @@ public class SleepPowderCinematic : MonoBehaviour
         else
         {
             sleepScene = SceneSleepPowder.Second;
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            //Para el Revivir
+            if(!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         }
     }
     void SleepPowder()

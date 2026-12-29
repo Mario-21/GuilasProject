@@ -31,7 +31,7 @@ public class SustitucionObjeto : MonoBehaviour
         {
             if (Input.GetButtonDown("Fire1")) SustituirObjeto();
         }
-        //baseButtonMod.GetComponent<RectTransform>().localPosition = InventoryManager.instanciaInventory.inventoryPosition[SaveScene.instancia.listaItemsNivelGuardar[baseButtonMod.indexButton].ubiPosButton];
+        //baseButtonMod.GetComponent<RectTransform>().localPosition = InventoryManager.instanciaInventory.inventoryPosition[NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[baseButtonMod.indexButton].ubiPosButton];
     }
     void SustituirObjeto()
     {
@@ -41,13 +41,13 @@ public class SustitucionObjeto : MonoBehaviour
         baseButton.gameObject.SetActive(false);
         baseButtonMod.gameObject.SetActive(true);
         //Coger el objeto de la lista
-        SaveScene.instancia.listaItemsNivelGuardar[indexObjetoMod].objetoObtenido = true;
-        SaveScene.instancia.listaItemsNivelGuardar[indexObjetoOriginal].objetoObtenido = false;
+        NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[indexObjetoMod].objetoObtenido = true;
+        NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[indexObjetoOriginal].objetoObtenido = false;
 
         //Coloca el boton en la misma posicion que el original ya almacenado previamente
         baseButtonMod.GetComponent<RectTransform>().localPosition = baseButton.GetComponent<RectTransform>().localPosition;
         //Asignas la posicion del objeto original al modificado
-        SaveScene.instancia.listaItemsNivelGuardar[indexObjetoMod].ubiPosButton = SaveScene.instancia.listaItemsNivelGuardar[indexObjetoOriginal].ubiPosButton;
+        NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[indexObjetoMod].indexPosInventario = NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[indexObjetoOriginal].indexPosInventario;
 
     }
 

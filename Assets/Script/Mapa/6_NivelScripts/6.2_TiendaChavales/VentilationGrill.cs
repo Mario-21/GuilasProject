@@ -12,7 +12,7 @@ public class VentilationGrill : MonoBehaviour
     {
         activar = GetComponent<ActivarModificador>();
 
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) 
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) 
         {
             RemoveVentilationGrille();
         }
@@ -26,8 +26,9 @@ public class VentilationGrill : MonoBehaviour
     void RemoveVentilationGrille()
     {
         ventilation.SetActive(false);
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         //Se desactiva para que no puedas a volver a realizar la acción y no te quite uses a los objetos si tienen más de un uso
+        //Y para habilitar el revivir
         this.enabled = false;
         activar.enabled = false;
     }

@@ -19,7 +19,7 @@ public class UnlockDoorScience : MonoBehaviour
         switch (unlockWith)
         {
             case TypeUnlock.ItemVariable:
-                if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) doorScience.enabled = true;
+                if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) doorScience.enabled = true;
                 break;
             case TypeUnlock.UI:
                 if(ListaItemsUI.listaItemsUI.listaAllItemUI[indexMod].itemUICatch) doorScience.enabled = true;

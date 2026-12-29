@@ -40,7 +40,7 @@ public class Valvula : MonoBehaviour
         //Calcular cuanta agua tiene puede llenar una valvula
         PorcentajeAguaCalculoInicial();
         //Saber si la valvula se ha quedado activa o inactiva 
-        valvulaOn = StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion;
+        valvulaOn = NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada;
         //Feedback visual que muestra si ya se ha usado la valvula 
         EstadoValvula();
     }
@@ -52,7 +52,7 @@ public class Valvula : MonoBehaviour
     void ActiveValvula()
     {
         //El problema esta aqui, cuando le das al boton no te puede cambiar la variable dado que esta estableciendo constantemene el de la valvulaOn
-        //StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = valvulaOn;
+        //NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = valvulaOn;
         if (player.playerImHere && !valvulaOn)
         {
             if (iconSee)
@@ -102,13 +102,13 @@ public class Valvula : MonoBehaviour
             //Resetea el timing
             timeValvula = 0;
             //Calcula cuanto sube el agua si el drenaje esta cerrado
-            if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexDrenar].modificacion) 
+            if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexDrenar].variableActivada) 
             {
                 //Desactiva el icono
                 iconSee = false;
                 iconoZone.SetActive(false);
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
-                //StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
+                //NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                 //Si el porcentaje es superior a 100 no quieres que te calcule nada, debido a que a habido un bug
                 //en el que si te mueves a la vez que le das a la valvula, por alguna razón, el agua se desborda,
                 //haciendo que te golpeé
@@ -117,7 +117,7 @@ public class Valvula : MonoBehaviour
             //Puedes volver a moverte
             bloqPlayer.HabilitarMovPlayer();
 
-            //StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            //NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
 
         }
         else

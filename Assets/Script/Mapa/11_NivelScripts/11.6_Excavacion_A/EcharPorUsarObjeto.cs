@@ -57,7 +57,7 @@ public class EcharPorUsarObjeto : MonoBehaviour
             //Esto se hace para que puedas tener a varios enemigos en funcionamiento cuando vayas a realizar la acción
             triggerObjeto.SetActive(false);
         }
-        else if (soldadoVida.vida <= 0 || StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        else if (soldadoVida.vida <= 0 || NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             //Habilitar el poder usar el objeto
             triggerObjeto.SetActive(true);
@@ -74,7 +74,7 @@ public class EcharPorUsarObjeto : MonoBehaviour
             //Esto se hace para que puedas tener a varios enemigos en funcionamiento cuando vayas a realizar la acción
             triggerObjeto.SetActive(false);
         }
-        else if (SoldierActiveInScene.instancia.soldiersStatus[indexSoldado].statusVida <= 0 || StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        else if (SoldierActiveInScene.instancia.soldiersStatus[indexSoldado].statusVida <= 0 || NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             //Habilitar el poder usar el objeto
             triggerObjeto.SetActive(true);

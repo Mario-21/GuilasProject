@@ -13,6 +13,8 @@ public class RegretScene : MonoBehaviour
 
     [Header("Sound Effect Action")]
     [SerializeField] EventReference soundAction;
+
+    int contadorVariable;
     void Update()
     {
         GetBack();
@@ -26,7 +28,7 @@ public class RegretScene : MonoBehaviour
             EstructuraNiveles.nivel = nextScene;
             EstructuraNiveles.nombreNivel = nombreSiguienteEscena;
             AnimationHud.detectar_echar.SetTrigger("Detectar_Echar");
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            if (contadorVariable < 1) { NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true; contadorVariable++; }
         }
     }
     private void OnTriggerEnter2D(Collider2D collision)

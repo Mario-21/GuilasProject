@@ -17,13 +17,13 @@ public class Ghost : MonoBehaviour
     int onceScary;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) this.enabled = false;
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) this.enabled = false;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) Fantasma();
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) Fantasma();
         else 
         {
             this.enabled = false;
@@ -43,7 +43,7 @@ public class Ghost : MonoBehaviour
             {
                 ghostOn = false;
                 ghost.SetActive(false);
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             }
         }
     }

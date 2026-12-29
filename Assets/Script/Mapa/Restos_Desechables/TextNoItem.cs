@@ -82,7 +82,7 @@ public class TextNoItem : MonoBehaviour
     void NoMostrarTextUseItem()
     {
         //Si el soldado ha muerto o la variable  se ha activado, Ya no muestres el texto y desactiva su activador
-        if(soldierVida.vida < 1 || StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if(soldierVida.vida < 1 || NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             //El habilitar poder usar el item
             activador.enabled = true;

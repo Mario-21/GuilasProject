@@ -41,7 +41,7 @@ public class SoldierMineroDeath : MonoBehaviour
                 quarries[i].ascensor = ascensorMineroArriba.GetComponent<AscensorMinero>();
             }
             //Don't have the key, the key Appear
-            if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexItem].modificacion)
+            if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexItem].variableActivada)
             {
                 itemSoldier.SetActive(true);
             }

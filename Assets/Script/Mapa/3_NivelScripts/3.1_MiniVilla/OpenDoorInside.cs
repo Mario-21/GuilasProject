@@ -15,7 +15,7 @@ public class OpenDoorInside : MonoBehaviour
     private void Start()
     {
         openCollider = GetComponent<BoxCollider2D>();
-        if(StatusGameobjectsVariables.statusGameobject.modificacion[indexModificador].modificacion) AbrirPuertaInside();
+        if(NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModificador].variableActivada) AbrirPuertaInside();
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -32,6 +32,6 @@ public class OpenDoorInside : MonoBehaviour
         //Coge el collider de la puerta cerrada
         door.GetComponent<BoxCollider2D>().enabled = false;
         openCollider.enabled = false;
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexModificador].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModificador].variableActivada = true;
     }
 }

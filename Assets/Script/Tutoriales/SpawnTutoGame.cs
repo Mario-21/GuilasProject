@@ -57,7 +57,7 @@ public class SpawnTutoGame : MonoBehaviour
 
             //Desactivar Collider para que no lo vuelva hacer
             colliderTuto.enabled = false;
-            //StatusGameobjectsVariables.statusGameobject.modificacion[indexTuto].modificacion = true;
+            //NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexTuto].variableActivada = true;
             //Destroy(TutoControlerInGame.tutoActual);
         }
     }

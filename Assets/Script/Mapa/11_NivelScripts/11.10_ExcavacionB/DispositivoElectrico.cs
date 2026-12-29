@@ -45,7 +45,7 @@ public class DispositivoElectrico : MonoBehaviour
     }
     void Start()
     {
-        aparatoEncendido = StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion;
+        aparatoEncendido = NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada;
         InitializedDispositivo();
     }
 
@@ -140,11 +140,11 @@ public class DispositivoElectrico : MonoBehaviour
         {
             case AparatoElectrico.Taladro:
                 emitterDispositive = AudioManager.instancia.InitializeEventEmitter(FMODEvent.instancia.drill, efectoAparato);
-                if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) emitterDispositive.Play();
+                if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) emitterDispositive.Play();
                 break;
             case AparatoElectrico.Ventilador:
                 //emitterDispositive = AudioManager.instancia.InitializeEventEmitter(FMODEvent.instancia.ventilador, efectoAparato);
-                //if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) emitterDispositive.Play();
+                //if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) emitterDispositive.Play();
                 break;
             case AparatoElectrico.Foco:
                 break;
@@ -154,11 +154,11 @@ public class DispositivoElectrico : MonoBehaviour
     {
         if (aparatoEncendido)
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         }
         else 
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = false;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = false;
         }
     }
     void ColorButton()
@@ -219,7 +219,7 @@ public class DispositivoElectrico : MonoBehaviour
             NivelManager.instanciaNivel.informacionDelNivel.turnosTrabajoDelNivel.energiaConsumida += gastoElectrico;
 
             //Activo la variable para que me la conserve al salir o entrar
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
 
             //Cambias el color del boton para saber que puedes interactuar con el aparato
             colorButton.color = Color.green;
@@ -233,7 +233,7 @@ public class DispositivoElectrico : MonoBehaviour
             NivelManager.instanciaNivel.informacionDelNivel.turnosTrabajoDelNivel.energiaConsumida -= gastoElectrico;
 
             //Desactivo la variable para que me la conserve al salir o entrar
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = false;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = false;
 
             //Cambias el color del boton para saber que puedes interactuar con el aparato
             colorButton.color = Color.red;

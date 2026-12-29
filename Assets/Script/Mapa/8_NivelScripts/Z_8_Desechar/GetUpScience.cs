@@ -9,7 +9,7 @@ public class GetUpScience : MonoBehaviour
     public List<int> indexSoldados;
     void Start()
     {
-        if(StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if(NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             this.enabled = false;
         }
@@ -28,7 +28,7 @@ public class GetUpScience : MonoBehaviour
             Debug.Log( i + " " + "Soldao");
             SoldierActiveInScene.instancia.soldiersStatus[indexSoldados[i]].statusVida = 1;
             SoldierActiveInScene.instancia.soldiersStatus[indexSoldados[i]].berserkerStatus = false;
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         }
     }
 }

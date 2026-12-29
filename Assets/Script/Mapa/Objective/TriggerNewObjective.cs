@@ -10,7 +10,7 @@ public class TriggerNewObjective : MonoBehaviour
     public int taskWho;
     private void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             ObjectivesLevels.instanceObjectivesLevel.TaskObjectiveComplete(taskWho);//TaskWhoIAmTrigger();
             this.enabled = false;
@@ -18,7 +18,7 @@ public class TriggerNewObjective : MonoBehaviour
     }
     private void Update()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             ObjectivesLevels.instanceObjectivesLevel.TaskObjectiveComplete(taskWho);//TaskWhoIAmTrigger();
             this.enabled = false;
@@ -30,10 +30,10 @@ public class TriggerNewObjective : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             //Colocar la variable para que no me vaya incrementando constantemente el index
-            if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+            if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
             {
                 //Salta la animacion de la nueva nota.
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             }
         }
     }

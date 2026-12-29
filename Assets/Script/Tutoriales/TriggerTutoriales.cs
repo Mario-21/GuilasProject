@@ -19,7 +19,7 @@ public class TriggerTutoriales : MonoBehaviour
     }
     private void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             boxTrigger.enabled = false;
         }
@@ -33,7 +33,7 @@ public class TriggerTutoriales : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             //Coloca la variable para que no vuelva aparecer al volver a entrar en escena
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             //Desactiva el Collider para no poder volver a salir
             boxTrigger.enabled = false;
             //No puedes pasar la pausa

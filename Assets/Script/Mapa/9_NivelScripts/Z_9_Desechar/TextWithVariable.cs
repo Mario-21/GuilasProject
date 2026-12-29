@@ -20,7 +20,7 @@ public class TextWithVariable : MonoBehaviour
     void Start()
     {
         player = GetComponent<PlayerHere>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) 
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) 
         {
             iconeLeer.enabled = false;
             this.enabled = false;
@@ -33,7 +33,7 @@ public class TextWithVariable : MonoBehaviour
     }
     void ShowText()
     {
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             if (player.playerImHere && Input.GetButtonDown("Action"))
             {

@@ -15,7 +15,7 @@ public class SalidaRapida : MonoBehaviour
     public ModeExit mode;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) this.enabled = false;
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) this.enabled = false;
     }
     void Update()
     {
@@ -31,14 +31,14 @@ public class SalidaRapida : MonoBehaviour
     }
     void TakeNote()
     {
-        if (ListaItemsUI.listaItemsUI.listaAllItemUI[indexNote].itemUICatch && !StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (ListaItemsUI.listaItemsUI.listaAllItemUI[indexNote].itemUICatch && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             viajeRapido.SetActive(true);
         }
     }
     void TakeItem()
     {
-        if (SaveScene.instancia.listaItemsNivelGuardar[indexNote].objetoObtenido && !StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[indexNote].objetoObtenido && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             viajeRapido.SetActive(true);
         }

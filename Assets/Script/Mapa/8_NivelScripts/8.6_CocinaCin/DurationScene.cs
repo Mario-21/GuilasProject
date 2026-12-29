@@ -24,7 +24,7 @@ public class DurationScene : MonoBehaviour
             EstructuraNiveles.nivel = scene;
             EstructuraNiveles.nombreNivel = nombreSiguienteEscena;
             AnimationHud.detectar_echar.SetTrigger("Detectar_Echar");
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            if(!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         }
     }
 }

@@ -38,7 +38,7 @@ public class TrampaDardos : MonoBehaviour
     }
     void FixedUpdate()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexModTrampasOn].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModTrampasOn].variableActivada)
         {
             if (tiempoSpawnDardo >= tiempoSpawnDardoLimite)
             {

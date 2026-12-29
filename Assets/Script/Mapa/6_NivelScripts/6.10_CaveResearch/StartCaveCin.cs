@@ -14,8 +14,8 @@ public class StartCaveCin : MonoBehaviour
     void Start()
     {
         //Se desactivara si la cinemática ya se ha realizado o si el no se puede dar las condiciones para que la cinemática se active
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion ||
-            !StatusGameobjectsVariables.statusGameobject.modificacion[indexActiveCin].modificacion) this.enabled = false;
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada ||
+            !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexActiveCin].variableActivada) this.enabled = false;
     }
     void Update()
     {

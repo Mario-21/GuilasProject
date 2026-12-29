@@ -13,7 +13,7 @@ public class Bath : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             glassThink.sprite = toiletThink;
         }

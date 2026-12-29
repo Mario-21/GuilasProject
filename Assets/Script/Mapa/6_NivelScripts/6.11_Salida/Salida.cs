@@ -8,7 +8,7 @@ public class Salida : MonoBehaviour
     [SerializeField] BoxCollider2D puertaCollider;
     private void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             puertaCollider.enabled = false;
             this.enabled = false;
@@ -16,7 +16,7 @@ public class Salida : MonoBehaviour
     }
     private void Update()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             puertaCollider.enabled = false;
         }

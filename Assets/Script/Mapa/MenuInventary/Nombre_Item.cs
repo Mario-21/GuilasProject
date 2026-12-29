@@ -13,10 +13,10 @@ public class Nombre_Item : MonoBehaviour
     public GameObject contornoItems;
     public void Escribir_Nombre()
     {
-        Debug.Log("Supuesto Nombre del Objeto UI " + SaveScene.instancia.listaItemsNivelGuardar[idObjetoListaNivel].nombreObjetoEspañol);
+        Debug.Log("Supuesto Nombre del Objeto UI " + NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[idObjetoListaNivel].nombreSpanish);
         IdiomaGlobalManager.instanciaIdioma.SelectorTextoIdiomaConstante(nombre_Item_Text, 
-            SaveScene.instancia.listaItemsNivelGuardar[idObjetoListaNivel].nombreObjetoEspañol, 
-            SaveScene.instancia.listaItemsNivelGuardar[idObjetoListaNivel].nombreObjetoIngles);
+            NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[idObjetoListaNivel].nombreSpanish, 
+            NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[idObjetoListaNivel].nombreEnglish);
         MostrarContornoObjeto();
     }
     public void MostrarContornoObjeto()

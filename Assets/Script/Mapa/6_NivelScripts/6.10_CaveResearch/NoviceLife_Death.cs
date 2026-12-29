@@ -22,17 +22,12 @@ public class NoviceLife_Death : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[exceedTime].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[exceedTime].variableActivada)
         {
             headNovice.sprite = cabezaNoOxygen;
             brazoNovice.sprite = brazoNoOxygen;
             noviceCuerpo.enabled = false;
             noviceCabeza.enabled = false;
         }
-        /*else if (StatusGameobjectsVariables.statusGameobject.modificacion[minusTime].modificacion)
-        {
-            headNovice.color = Color.white;
-         
-        }*/
     }
 }

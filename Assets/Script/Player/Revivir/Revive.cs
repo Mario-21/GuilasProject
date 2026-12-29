@@ -6,7 +6,6 @@ using System.Linq;
 public class Revive : MonoBehaviour
 {
     public static Revive instanceRevive;
-
     [Header("Variables Nivel")]
     public List<bool> variablesStartLevel;
     [Header("Items Nivel")]
@@ -68,7 +67,7 @@ public class Revive : MonoBehaviour
         //Variables Level
         for(int e = 0; e < variablesStartLevel.Count; e++)
         {
-            if (StatusGameobjectsVariables.statusGameobject.modificacion[e].modificacion)
+            if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[e].variableActivada)
             {
                 variablesStartLevel[e] = true;
             }
@@ -76,11 +75,11 @@ public class Revive : MonoBehaviour
         //Items Level
         for (int w = 0; w < itemsStartLevel.Count; w++)
         {
-            if (SaveScene.instancia.listaItemsNivelGuardar[w].objetoObtenido)
+            if (NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[w].objetoObtenido)
             {
                 itemsStartLevel[w].objetoObtenido = true;
-                itemsStartLevel[w].vecesUsadoObjeto = SaveScene.instancia.listaItemsNivelGuardar[w].vecesUsadoObjeto;
-                itemsStartLevel[w].ubiPosButton = SaveScene.instancia.listaItemsNivelGuardar[w].ubiPosButton;
+                itemsStartLevel[w].vecesUsadoObjeto = NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[w].vecesUsadoObjeto;
+                itemsStartLevel[w].ubiPosButton = NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[w].indexPosInventario;
             }
         }
         //Reliquias Level
@@ -251,9 +250,9 @@ public class Revive : MonoBehaviour
         for (int w = 0; w < variablesStartLevel.Count; w++)
         {
             //Si son diferentes, quiere decir que lo acabas de modificar ahora pero has muerto en el proceso, por tanto debe resetearse
-            if(StatusGameobjectsVariables.statusGameobject.modificacion[w].modificacion != variablesStartLevel[w])
+            if(NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[w].variableActivada != variablesStartLevel[w])
             {
-                StatusGameobjectsVariables.statusGameobject.modificacion[w].modificacion = variablesStartLevel[w];
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[w].variableActivada = variablesStartLevel[w];
             }
         }
     }
@@ -262,13 +261,13 @@ public class Revive : MonoBehaviour
         for (int w = 0; w < itemsStartLevel.Count; w++)
         {
             //Si son diferentes, quiere decir que lo acabas de modificar ahora pero has muerto en el proceso, por tanto debe resetearse
-            if (SaveScene.instancia.listaItemsNivelGuardar[w].objetoObtenido != itemsStartLevel[w].objetoObtenido)
+            if (NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[w].objetoObtenido != itemsStartLevel[w].objetoObtenido)
             {
-                SaveScene.instancia.listaItemsNivelGuardar[w].objetoObtenido = itemsStartLevel[w].objetoObtenido;
+                NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[w].objetoObtenido = itemsStartLevel[w].objetoObtenido;
             }
-            if(SaveScene.instancia.listaItemsNivelGuardar[w].vecesUsadoObjeto != itemsStartLevel[w].vecesUsadoObjeto)
+            if(NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[w].vecesUsadoObjeto != itemsStartLevel[w].vecesUsadoObjeto)
             {
-                SaveScene.instancia.listaItemsNivelGuardar[w].vecesUsadoObjeto = itemsStartLevel[w].vecesUsadoObjeto;
+                NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[w].vecesUsadoObjeto = itemsStartLevel[w].vecesUsadoObjeto;
             }
         }
     }

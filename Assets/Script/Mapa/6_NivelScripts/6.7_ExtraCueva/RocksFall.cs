@@ -40,7 +40,7 @@ public class RocksFall : MonoBehaviour
     void Start()
     {
         rumblingInstance = AudioManager.instancia.CreateEventInstance(FMODEvent.instancia.rumbling);
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) this.enabled = false;
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) this.enabled = false;
         
     }
 
@@ -53,7 +53,9 @@ public class RocksFall : MonoBehaviour
     {
         if(timeRocksFall < timeRocksFallEnds)
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            //Esto es para Revivir
+            if(!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
+            
             if (onceRumblingSFX < 1)
             {
                 rumblingInstance.start();

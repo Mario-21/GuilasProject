@@ -19,7 +19,7 @@ public class RuleCameraCin : MonoBehaviour
     // Update is called once per frame
     void MainCharacter()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexBoss].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexBoss].variableActivada)
         {
             mainCamera.Follow = asistente;
         }

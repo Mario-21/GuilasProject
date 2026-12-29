@@ -19,17 +19,17 @@ public class ValvulaConGenerador : MonoBehaviour
     void CondicionesValvulaGenerador()
     {
         //Si la palanca de mantenimiento no esta activa
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexMantenimiento].modificacion)
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMantenimiento].variableActivada)
         {
             //Si activas el generador madre establece las cascadas como inicialmente se encuentran encendidas, pero sin poder manipularlas
-            if (StatusGameobjectsVariables.statusGameobject.modificacion[indexGenMadre].modificacion)
+            if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexGenMadre].variableActivada)
             {
                 foreach (GameObject cascada in listaCascadasValvula)
                 {
                     cascada.SetActive(true);
                 }
                 //Adicionalmente si el drenaje se encuentra abierto, es de suponer que la zona se habrá vaciado.
-                if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexDrenaje].modificacion)
+                if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexDrenaje].variableActivada)
                 {
                     ListWaters.listWaters.infoAguas[aguaPrincipal.indexWater].porcentajeAgua = 100;
                     aguaPrincipal.porcentajeAgua = 100;

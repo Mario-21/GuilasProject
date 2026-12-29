@@ -13,7 +13,7 @@ public class PozoEnter : MonoBehaviour
     void Start()
     {
         activador = GetComponent<ActivarModificador>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) 
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) 
         {
             PozoCuerda();
             activador.enabled = false;
@@ -32,7 +32,7 @@ public class PozoEnter : MonoBehaviour
         {
             PozoCuerda();
             //Mod
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            if(!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             activador.enabled = false;
         }
     }

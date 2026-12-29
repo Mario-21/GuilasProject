@@ -27,7 +27,7 @@ public class PalancaMantenimiento : MonoBehaviour
     {
         palancaMaintenance = GetComponent<SpriteRenderer>();
         player = GetComponent<PlayerHere>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             PalancaActive();
         }
@@ -50,7 +50,7 @@ public class PalancaMantenimiento : MonoBehaviour
         //Cambiar los colores de los botones para encenderlo
         verdeButton.color = verdeOn;
         rojoButton.color = rojoOff;
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         this.enabled = false;
 
     }

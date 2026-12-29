@@ -22,7 +22,7 @@ public class DownLadder : MonoBehaviour
     void Start()
     {
         player = GetComponent<PlayerHere>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             //Bajas las escaleras 
             escalerasClose.SetActive(false);
@@ -60,7 +60,7 @@ public class DownLadder : MonoBehaviour
         //Desactivas el collider para no volver activar las escaleras
         escalerasCloseColl.enabled = false;
         //Variable
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         //Bajar sound
         if(soundLadder < 1)
         {

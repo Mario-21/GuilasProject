@@ -30,7 +30,7 @@ public class AspersorOn : MonoBehaviour
 
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) this.enabled = false;
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) this.enabled = false;
     }
     void Update()
     {
@@ -61,7 +61,7 @@ public class AspersorOn : MonoBehaviour
             {
                 Debug.Log("Aspersor end");
                 end.UseCinematic();
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             }
 
             this.enabled = false;

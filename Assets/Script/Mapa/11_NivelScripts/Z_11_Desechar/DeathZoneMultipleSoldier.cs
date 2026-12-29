@@ -14,7 +14,7 @@ public class DeathZoneMultipleSoldier : MonoBehaviour
     {
         soldadosMorirVariableTotal = soldados.Count;
         AnalizarVidaSoldados();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             this.enabled = false;
         }
@@ -28,7 +28,7 @@ public class DeathZoneMultipleSoldier : MonoBehaviour
         }
         else if(soldadosMuertos >= soldadosMorirVariableTotal)
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             this.enabled = false;
         }
     }

@@ -12,10 +12,12 @@ public class ControlerBotonesPausa : MonoBehaviour
     [SerializeField] GameObject pausaPrincipal;
     [SerializeField] GameObject preguntaSalida;
     [Header("Texto Pregunta")]
-    [SerializeField] MiniTextosProMenu textoPregunta;
-    [Header("Id Textos")]
+    [SerializeField] TextMeshProUGUI textMeshProUGUI;
+    [Header("Id Textos Preguntas")]
     [SerializeField] string idPreguntaAbandonar;
     [SerializeField] string idPreguntaSalida;
+    [SerializeField] string idPreguntaReiniciar;
+    [SerializeField] string idPreguntaPuntoControl;
 
     OpcionesSalida opcionesSalida;
 
@@ -26,7 +28,7 @@ public class ControlerBotonesPausa : MonoBehaviour
         //Poder Restablecer el menu
         PauseMenu.pause = false;
     }
-    public void ReiniciarNivel()
+    void ReiniciarNivel()
     {
         //Fundido Negro
         animatorPausa.SetTrigger("Reiniciar");
@@ -34,7 +36,12 @@ public class ControlerBotonesPausa : MonoBehaviour
         //Reinicia los datos del nivel
         NivelManager.instanciaNivel.ReiniciarDatosNivel();
     }
-    public void CargarUltimoPuntoControl()
+    public void Guardar()
+    {
+        NivelManager.instanciaNivel.PuntoGuardadoDelNivel();
+        Debug.Log("Se ha guardado manualmente");
+    }
+    void CargarUltimoPuntoControl()
     {
         //Fundido Negro
         animatorPausa.SetTrigger("CargarPuntoControl");
@@ -46,6 +53,12 @@ public class ControlerBotonesPausa : MonoBehaviour
     {
         switch (opcionesSalida)
         {
+            case OpcionesSalida.PuntoControl:
+                CargarUltimoPuntoControl();
+                break;
+            case OpcionesSalida.Reiniciar:
+                ReiniciarNivel();
+                break;
             case OpcionesSalida.Abandonar:
                 ConfirmarAbandonarMision();
                 break;
@@ -56,21 +69,55 @@ public class ControlerBotonesPausa : MonoBehaviour
     }
 
     //-----------------------------------------------------------------
+
+    //Opcion Abandonar Mision
     public void OpcionSalidaMision()
     {
         //Establece que opcion quieres que se ejecute al presionar Si en las opciones de Abandonar o Salir
         opcionesSalida = OpcionesSalida.Abandonar;
 
-        //Estableces el texto de Abandonar 
-        textoPregunta.idTextoPro = idPreguntaAbandonar;
     }
+    public void EstablecerPreguntaAbandonar()
+    {
+        //Estableces el texto de Abandonar 
+        IdiomaGlobalManager.instanciaIdioma.EstablecerTextosProMenuFlechas(DataPersistenceManager.instance.interfaceDataText.interfaceText,idPreguntaAbandonar, textMeshProUGUI);
+    }
+
+    //Opcion Salida Juego
     public void OpcionSalidaJuego()
     {
         //Establece que opcion quieres que se ejecute al presionar Si en las opciones de Abandonar o Salir
         opcionesSalida = OpcionesSalida.Salir;
-
+    }
+    public void EstablecerPreguntaSalida()
+    {
         //Estableces el texto de Salir
-        textoPregunta.idTextoPro = idPreguntaSalida;
+        IdiomaGlobalManager.instanciaIdioma.EstablecerTextosProMenuFlechas(DataPersistenceManager.instance.interfaceDataText.interfaceText, idPreguntaSalida, textMeshProUGUI);
+    }
+
+    //Opcion Reinicio
+    public void OpcionSalidaReinicio()
+    {
+        //Establece que opcion quieres que se ejecute al presionar "Si".
+        opcionesSalida = OpcionesSalida.Reiniciar;
+    }
+    public void EstablecerPreguntaReiniciar()
+    {
+        //Estableces el texto de Reinicio
+        IdiomaGlobalManager.instanciaIdioma.EstablecerTextosProMenuFlechas(DataPersistenceManager.instance.interfaceDataText.interfaceText, idPreguntaReiniciar, textMeshProUGUI);
+    }
+
+    //Opcion Punto Control
+    public void OpcionSalidaPuntoControl()
+    {
+        //Establece que opcion quieres que se ejecute al presionar "Si".
+        opcionesSalida = OpcionesSalida.PuntoControl;
+    }
+
+    public void EstablecerPreguntaPuntoControl()
+    {
+        //Estableces el texto de Punto Control
+        IdiomaGlobalManager.instanciaIdioma.EstablecerTextosProMenuFlechas(DataPersistenceManager.instance.interfaceDataText.interfaceText, idPreguntaPuntoControl, textMeshProUGUI);
     }
     //-----------------------------------------------------------------
     public void QuitarMenuPreguntaSalida()
@@ -100,7 +147,7 @@ public class ControlerBotonesPausa : MonoBehaviour
         Reanudar();
     }
     //-----------------------------------------------------------------
-    public void ConfirmarAbandonarMision()
+    void ConfirmarAbandonarMision()
     {
         //Limpia los audios para que no se mantenga la reproduccion en la pantalla de niveles
         AudioManager.instancia.CleanUp();
@@ -116,7 +163,7 @@ public class ControlerBotonesPausa : MonoBehaviour
         EstructuraNiveles.nombreNivel = "MenuNiveles";
         CheckPointController.numeroCheckPoint = 0;
     }
-    public void SalirJuego()
+        void SalirJuego()
     {
         Application.Quit();
 
@@ -127,6 +174,8 @@ public class ControlerBotonesPausa : MonoBehaviour
     }
     public enum OpcionesSalida
     {
+        Reiniciar,
+        PuntoControl,
         Abandonar,
         Salir,
         Default

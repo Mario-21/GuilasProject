@@ -100,7 +100,7 @@ public class PelucaTrigger : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            if (StatusGameobjectsVariables.statusGameobject.modificacion[indexPeluca].modificacion)
+            if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexPeluca].variableActivada)
             {
                 stopPlayer = true;
             }

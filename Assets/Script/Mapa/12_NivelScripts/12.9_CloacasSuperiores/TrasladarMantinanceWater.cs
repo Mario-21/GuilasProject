@@ -13,22 +13,16 @@ public class TrasladarMantinanceWater : MonoBehaviour
     //public List<SpawnPlatform> platformsWater;
     void Start()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
         //Si la zona del mantenimiento no se ha encendido la palanca y además en la zona de arriba la valvula de drenaje se ha quedado abierta
         //Se tiene que invertir por la condicion del Drenaje
-        if(!StatusGameobjectsVariables.statusGameobject.modificacion[indexMantenimiento].modificacion && StatusGameobjectsVariables.statusGameobject.modificacion[indexDrenajeArriba].modificacion)
+        if(!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMantenimiento].variableActivada && NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexDrenajeArriba].variableActivada)
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = false;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = false;
             gotas.SetActive(true);
         }
         else
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             gotas.SetActive(false);
         }
 

@@ -19,7 +19,7 @@ public class RejillaReparar : MonoBehaviour
 
     void Update()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             foreach(Valvula valve in valvulasReactivar)
             {

@@ -17,7 +17,7 @@ public class TriggerPintura : MonoBehaviour
 
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[index].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[index].variableActivada)
         {
             triggerColliderRopa.enabled = false;
             this.enabled = false;
@@ -32,7 +32,7 @@ public class TriggerPintura : MonoBehaviour
     void EntrarSalirPintura()
     {
         //En cuanto el jugador entre al trigger de la ropa debe desactivarse, todo esto con la condición de que el jugador NO haya cambiado de ropa previamente
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[index].modificacion)
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[index].variableActivada)
         {
             //Si entra en el rango, el jugador desactiva el trigger para que no haya ningun error
             if (entrarPlayer)

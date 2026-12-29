@@ -37,7 +37,7 @@ public class NoviceSoldier : MonoBehaviour
 
     void StopTime()
     {
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexStop].modificacion)
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexStop].variableActivada)
         {
             timeNoviceDeath += Time.deltaTime;
         }
@@ -45,16 +45,16 @@ public class NoviceSoldier : MonoBehaviour
     void OptionsTime()
     {
 
-        if (timeNoviceDeath > limitTimeDeathNovice)
+        if (timeNoviceDeath >= limitTimeDeathNovice)
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexExceedTime].modificacion = true;
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMinusTime].modificacion = false;
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexStop].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexExceedTime].variableActivada = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMinusTime].variableActivada = false;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexStop].variableActivada = true;
         }
         else
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMinusTime].modificacion = true;
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexExceedTime].modificacion = false;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMinusTime].variableActivada = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexExceedTime].variableActivada = false;
         }
     }
     public void ResetearTimeSoldier()

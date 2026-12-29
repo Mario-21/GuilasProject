@@ -19,7 +19,7 @@ public class MissionsNewObjective : MonoBehaviour
     public int taskWho;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             ObjectivesLevels.instanceObjectivesLevel.TaskObjectiveComplete(taskWho);
             if (ObjectivesLevels.instanceObjectivesLevel.indexLine > taskWho) this.enabled = false;
@@ -30,7 +30,7 @@ public class MissionsNewObjective : MonoBehaviour
     {
         if (ListMissions.instanceMissions.numMissionsSuccess >= numMisionesCompletarTotal)
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             ObjectivesLevels.instanceObjectivesLevel.TaskObjectiveComplete(taskWho);
             if(ObjectivesLevels.instanceObjectivesLevel.indexLine > taskWho ) this.enabled = false;
         }

@@ -8,7 +8,7 @@ public class ActiveDuct : MonoBehaviour
     [SerializeField] Duct duct;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexScrewDriver].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexScrewDriver].variableActivada)
         {
             duct.enabled = true;
             this.enabled = false;
@@ -18,7 +18,7 @@ public class ActiveDuct : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexScrewDriver].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexScrewDriver].variableActivada)
         {
             duct.enabled = true;
         }

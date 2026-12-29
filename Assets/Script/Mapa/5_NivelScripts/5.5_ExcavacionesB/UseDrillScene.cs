@@ -30,14 +30,14 @@ public class UseDrillScene : MonoBehaviour
     {
         emissorDrill = AudioManager.instancia.InitializeEventEmitter(drillSound, drillItem);
 
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) DeleteGroundFake();
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) DeleteGroundFake();
     }
 
     // Update is called once per frame
     void Update()
     {
         DigWithDrill();
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) ActiveDrill();
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) ActiveDrill();
         ExecuteDigWithDrill();
     }
     void ActiveDrill()
@@ -85,7 +85,7 @@ public class UseDrillScene : MonoBehaviour
     {
         fakeGround.SetActive(false);
         encenderScene = false;
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         //this.enabled = false;
     }
 }

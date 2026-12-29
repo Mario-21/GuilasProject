@@ -37,10 +37,10 @@ public class BotonDrenaje : MonoBehaviour
     bool repeatButton;
     void Start()
     {
-        //drenar = StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion;
+        //drenar = NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada;
         player = GetComponent<PlayerHere>();
         //Si dejas abierto 
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             Debug.Log("el Drenaje " + indexMod + " en esta zona esta abierto");
             waterInfo.transform.position = waterInfo.alturaMin.position;
@@ -68,7 +68,7 @@ public class BotonDrenaje : MonoBehaviour
                 else if(waterInfo.porcentajeAgua <= 0)
                 {
                     timeLoadAgua = true;
-                    StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = !StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion;
+                    NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada;
                     RejillasSound();
                     /*if (limitRejillaSound < 1)
                     {
@@ -83,7 +83,7 @@ public class BotonDrenaje : MonoBehaviour
         if (timeDrenar) 
         {
             DrenajeTransition();
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             if(limitRejillaSound < 1)
             {
                 AudioManager.instancia.PlayOneShot(FMODEvent.instancia.rejillaOpen);
@@ -98,7 +98,7 @@ public class BotonDrenaje : MonoBehaviour
     void Drenaje()
     {
         //Rejilla Abierta
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             statusRejillas = true;
             //Por esto ya no llega a funcionar el trasladar agua, el boton de drenaje absorbe constantemente el agua, si activas una de las valvulas ya no se efectua por el timing de 1.5
@@ -130,7 +130,7 @@ public class BotonDrenaje : MonoBehaviour
         {
             valvulas[e].valvulaOn = false;
             //Cuando vayas a abrir la rejilla de drenaje, también debes resetear sus variables, para evitar que al entrar de nuevo a la zona inhabilite el uso de las valvulas
-            StatusGameobjectsVariables.statusGameobject.modificacion[valvulas[e].indexMod].modificacion = false;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[valvulas[e].indexMod].variableActivada = false;
         }
     }
     void DrenajeTransition()
@@ -162,7 +162,7 @@ public class BotonDrenaje : MonoBehaviour
             timeDrenaje += Time.deltaTime;
             AnimationHud.detectar_echar.SetBool("Transicion", true);
             bloqPlayer.BloquearMovPlayer();
-            if(soundDrenaje < 1 && StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+            if(soundDrenaje < 1 && NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
             {
                 AudioManager.instancia.PlayOneShot(FMODEvent.instancia.drenar);
                 soundDrenaje++;
@@ -172,7 +172,7 @@ public class BotonDrenaje : MonoBehaviour
     void LlenarWaterAgain()
     {
         //Si no has activado la palanca de mantenimiento y has cerrado el drenaje
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexMantinance].modificacion && !StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMantinance].variableActivada && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             if (soundDrenaje_NoMaintenance < 1)
             {
@@ -193,7 +193,7 @@ public class BotonDrenaje : MonoBehaviour
     
     void StatusButtonColor()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             spriteBotonDrenaje.color = Color.green;
         }
@@ -205,7 +205,7 @@ public class BotonDrenaje : MonoBehaviour
     void RejillasSound()
     {
         //Abrir
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             AudioManager.instancia.PlayOneShot(FMODEvent.instancia.rejillaOpen);
         }

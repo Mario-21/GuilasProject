@@ -20,7 +20,7 @@ public class ThinkDrink : MonoBehaviour
     void Start()
     {
         canSeeThink = true;
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexAllergy].modificacion || StatusGameobjectsVariables.statusGameobject.modificacion[indexBath].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexAllergy].variableActivada || NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexBath].variableActivada)
         {
             this.enabled = false;
             thinkGlobo.SetBool("ThinkSee", false);

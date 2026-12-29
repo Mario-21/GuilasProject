@@ -15,7 +15,7 @@ public class KeepActionSound : MonoBehaviour
     void Start()
     {
         //Solo se requiere con los objetos emissores, en caso de necesitarlo el PlayOneShot solo sería si el objeto en cuestion tiene dos sonidos diferentes al action estar en verdadero o falso
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
            pressActionConditions.action = true;
         }

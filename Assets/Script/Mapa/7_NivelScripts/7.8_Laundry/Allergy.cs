@@ -21,7 +21,7 @@ public class Allergy : MonoBehaviour
 
     private void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             cabezaNormal.SetActive(false);
             cabezaAlergia.SetActive(true);
@@ -30,7 +30,7 @@ public class Allergy : MonoBehaviour
     }
     void Update()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             if (allergyTime >= allergyTimeOnLimit)
             {

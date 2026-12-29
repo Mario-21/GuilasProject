@@ -39,7 +39,7 @@ public class CheckPointController : MonoBehaviour
                 OrientacionSpawn();
                 break;
             case TipoOrientacionCheckpoint.Index:
-                if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexOrientacion].modificacion)
+                if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexOrientacion].variableActivada)
                 {
                     player.transform.localScale = new Vector3(orientacionInicial, 1, 1);
                 }
@@ -63,10 +63,10 @@ public class CheckPointController : MonoBehaviour
                     numOrientaciones++;
                     break;
                 case TipoOrientacionCheckpoint.Index:
-                    if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexOrientacion].modificacion)
+                    if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexOrientacion].variableActivada)
                     {
                         player.transform.localScale = new Vector3(orientacionInicial, 1, 1);
-                        StatusGameobjectsVariables.statusGameobject.modificacion[indexOrientacion].modificacion = true;
+                        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexOrientacion].variableActivada = true;
                     }
                     else
                     {

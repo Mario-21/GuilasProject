@@ -22,7 +22,7 @@ public class FallCinematic : MonoBehaviour
             EstructuraNiveles.nivel = sceneCin;
             EstructuraNiveles.nombreNivel = nombreSiguienteEscenaCin;
             playerMov.BloquearMovPlayer();
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         }
     }
 

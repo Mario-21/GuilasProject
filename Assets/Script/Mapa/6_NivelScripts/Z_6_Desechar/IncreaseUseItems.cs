@@ -10,7 +10,7 @@ public class IncreaseUseItems : MonoBehaviour
     public int numIncrease;
     void Update()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             itemIncrease.usosLimitados = numIncrease;
         }

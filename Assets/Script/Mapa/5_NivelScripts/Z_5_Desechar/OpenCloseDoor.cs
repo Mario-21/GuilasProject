@@ -15,7 +15,7 @@ public class OpenCloseDoor : MonoBehaviour
     }
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) OpenWithKey();
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) OpenWithKey();
     }
 
     //NOTA ActivarModificador sirve para activar la accion una vez en escena
@@ -27,10 +27,11 @@ public class OpenCloseDoor : MonoBehaviour
     void OpenWithKey()
     {
         doorClose.sprite = doorOpen;
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         activador.enabled = false;
         doorClose.GetComponent<BoxCollider2D>().enabled = false;
         this.gameObject.SetActive(false);
+        this.enabled = false;
         //Desactivar Collider y este objeto
     }
 }

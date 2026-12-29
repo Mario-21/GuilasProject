@@ -18,7 +18,7 @@ public class PutSomething : MonoBehaviour
     }
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) PutItem();
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) PutItem();
     }
 
     // Update is called once per frame
@@ -35,7 +35,8 @@ public class PutSomething : MonoBehaviour
         desAp_Obj.AparecerObjetos(wantAppear);
         desAp_Obj.DesaparacerObjetos(wantDisappear);
 
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         activador.enabled = false;
+        this.enabled = false;
     }
 }

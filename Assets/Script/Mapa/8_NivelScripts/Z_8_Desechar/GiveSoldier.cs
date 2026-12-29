@@ -18,7 +18,7 @@ public class GiveSoldier : MonoBehaviour
     void Start()
     {
         activador = GetComponent<ActivarModificador>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             GiveMeatBall();
         }
@@ -39,7 +39,7 @@ public class GiveSoldier : MonoBehaviour
     void GiveMeatBall()
     {
         detectar_Echar.enabled = false;
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         //Desactivas el Objeto para no poder realizar la accion dos veces, en caso de que el objeto tenga más de un uso
         this.gameObject.SetActive(false);
         //Señalas de alguna manera que ya puedes pasar a la sala

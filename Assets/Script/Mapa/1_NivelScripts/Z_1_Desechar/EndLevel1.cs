@@ -21,7 +21,7 @@ public class EndLevel1 : MonoBehaviour
     }
     void RuleLevel()
     {
-        if(terminales.terminalesActivados >= numeroTotalesTerminal && StatusGameobjectsVariables.statusGameobject.modificacion[indexVehiculo].modificacion)
+        if(terminales.terminalesActivados >= numeroTotalesTerminal && NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexVehiculo].variableActivada)
         {
             completarNivel.SetActive(true);
         }

@@ -26,7 +26,7 @@ public class AdminCamaraMultipleCin : MonoBehaviour
         //Esto solo determina que cinemática debe ejecutarse
 
         //Dependiendo de A o B vemos que cinemática se ejecuta.
-        if(StatusGameobjectsVariables.statusGameobject.modificacion[indexInicialA].modificacion && !StatusGameobjectsVariables.statusGameobject.modificacion[indexModCinA].modificacion)
+        if(NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexInicialA].variableActivada && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModCinA].variableActivada)
         {
             //PreviousState para evitar que la camara se quede pillada
             vCamMain.PreviousStateIsValid = false;
@@ -37,7 +37,7 @@ public class AdminCamaraMultipleCin : MonoBehaviour
             //Hace visible el script que hace que la escena funcione
             objetoCinA.SetActive(true);
         }
-        else if (StatusGameobjectsVariables.statusGameobject.modificacion[indexInicialB].modificacion && !StatusGameobjectsVariables.statusGameobject.modificacion[indexModCinB].modificacion)
+        else if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexInicialB].variableActivada && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModCinB].variableActivada)
         {
             //PreviousState para evitar que la camara se quede pillada
             vCamMain.PreviousStateIsValid = false;

@@ -16,7 +16,7 @@ public class GetUpSoldier : MonoBehaviour
     }
     private void Update()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) GetUpExit();
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) GetUpExit();
     }
     private void OnDestroy()
     {
@@ -28,12 +28,12 @@ public class GetUpSoldier : MonoBehaviour
         /*
         if (soldierGetUpLife.vida < 1 && soldierWhoGetUp.vida > 0 && EncenderTaladro.encender) 
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             Debug.Log("Las condiciones SE cumplen");
         } 
         else 
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = false;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = false;
             Debug.Log("Las condiciones no se cumplen");
         }*/
     }
@@ -45,7 +45,7 @@ public class GetUpSoldier : MonoBehaviour
         //The soldier status change from sleep always to sleep moderately. So the player will have opportunity to collect terminal, if he has forgotten
         soldierGetUpSom.tiempoLimiteDespierto = 4;
 
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = false;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = false;
 
     }
 }

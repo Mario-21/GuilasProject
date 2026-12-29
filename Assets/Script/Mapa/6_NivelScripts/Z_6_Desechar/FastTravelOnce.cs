@@ -8,7 +8,7 @@ public class FastTravelOnce : MonoBehaviour
     public int indexNote;
     private void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) this.enabled = false;
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) this.enabled = false;
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -16,7 +16,7 @@ public class FastTravelOnce : MonoBehaviour
         {
             if (ListaItemsUI.listaItemsUI.listaAllItemUI[indexNote].itemUICatch)
             {
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             }
         }
     }

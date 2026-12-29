@@ -19,7 +19,7 @@ public class AbrirCofre : MonoBehaviour
     }
     void Start()
     {
-        if(StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) 
+        if(NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) 
         {
             spriteActual.sprite = chestOpen;
             itemTake.SetActive(true);
@@ -39,8 +39,9 @@ public class AbrirCofre : MonoBehaviour
                 itemTake.SetActive(true);
                 once++;
             }
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             activar.enabled = false;
+            this.enabled = false;
         }
     }
 }

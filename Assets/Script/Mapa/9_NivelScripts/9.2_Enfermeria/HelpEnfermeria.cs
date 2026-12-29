@@ -12,20 +12,20 @@ public class HelpEnfermeria : MonoBehaviour
     public int indexSoldado2;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             ap_des_HelpPoison.SetActive(true);
             this.enabled = false;
             Debug.Log("Katana Fuera");
         }
 
-        if(StatusGameobjectsVariables.statusGameobject.modificacion[indexModVenenoGlass].modificacion && !StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if(NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModVenenoGlass].variableActivada && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             if(SoldierActiveInScene.instancia.soldiersStatus[indexSoldado1].statusVida > 0 && SoldierActiveInScene.instancia.soldiersStatus[indexSoldado2].statusVida > 0)
             {
                 SoldierActiveInScene.instancia.soldiersStatus[indexSoldado1].berserkerStatus = false;
                 SoldierActiveInScene.instancia.soldiersStatus[indexSoldado2].berserkerStatus = false;
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                 ap_des_HelpPoison.SetActive(true);
                 Debug.Log("Katana 0");
             }

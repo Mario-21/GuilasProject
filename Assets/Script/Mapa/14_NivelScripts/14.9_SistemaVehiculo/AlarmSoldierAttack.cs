@@ -8,7 +8,7 @@ public class AlarmSoldierAttack : MonoBehaviour
     public List<SoldadoNormal> soldadosScene;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             for(int e = 0; e < soldadosScene.Count; e++)
             {

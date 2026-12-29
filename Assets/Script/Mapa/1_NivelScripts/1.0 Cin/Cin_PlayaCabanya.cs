@@ -73,12 +73,13 @@ public class Cin_PlayaCabanya : MonoBehaviour
     bool estadoSoldadoPlaya;
     //Soldado Levantado al caer una vez
     [SerializeField] GameObject soldadoLevantado;
+    int contadorVariable;
     void Start()
     {
         //comienza con la animacion de llamada
         vCamMain.m_Lens.OrthographicSize = sizeCamera;
         telefonoCabina.SetBool("Cabina_Call", true);
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) this.enabled = false;
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) this.enabled = false;
     }
     void Update()
     {
@@ -188,10 +189,10 @@ public class Cin_PlayaCabanya : MonoBehaviour
                         //Finaliza la escena 
                         if (tiempo >= tiempoPlaya + 2)
                         {
+                            //Establece la variable
+                            if (contadorVariable < 1) { NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true; contadorVariable++; }
                             //Te vas de escena
                             cambiarAreaFinal.SetActive(true);
-                            //Establece la variable
-                            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
                         }
                     }
                     //Si esta muerto, pasa a la escena extra
@@ -250,10 +251,10 @@ public class Cin_PlayaCabanya : MonoBehaviour
                     //Finaliza la escena 
                     if (tiempo >= tiempoPlayaExtra + 2)
                     {
+                        //Establece la variable
+                        if (contadorVariable < 1) { NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true; contadorVariable++; }
                         //Te vas de escena
                         cambiarAreaFinal.SetActive(true);
-                        //Establece la variable
-                        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
                     }
                 }
                 break;

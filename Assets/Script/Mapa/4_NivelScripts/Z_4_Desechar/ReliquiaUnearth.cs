@@ -11,7 +11,7 @@ public class ReliquiaUnearth : MonoBehaviour
     void Start()
     {
         //If you made Unearth and no put the reliquia, the reliquia appear
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexModUnearth].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModUnearth].variableActivada)
         {
             if (!ListaReliquias.instancia.listaReliquiasTotal[numReliquia].reliquiaObtenida) reliquia.SetActive(true);
             else reliquia.SetActive(false);

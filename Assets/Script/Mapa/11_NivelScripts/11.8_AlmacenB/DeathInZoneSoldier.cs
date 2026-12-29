@@ -11,10 +11,9 @@ public class DeathInZoneSoldier : MonoBehaviour
 
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion || soldadoVida.vida <= 0)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada || soldadoVida.vida <= 0)
         {
             this.enabled = false;
-            Debug.Log("Gon Muere Start");
         }
     }
 
@@ -23,8 +22,8 @@ public class DeathInZoneSoldier : MonoBehaviour
     {
         if(soldadoVida.vida <= 0)
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
-            Debug.Log("Gon Muere Update");
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
+            this.enabled = false;
         }
     }
 }

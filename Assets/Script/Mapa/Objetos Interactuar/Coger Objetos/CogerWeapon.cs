@@ -25,7 +25,7 @@ public class CogerWeapon : MonoBehaviour
     {
         if (Input.GetButtonDown("Take"))
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             AudioManager.instancia.PlayOneShot(FMODEvent.instancia.b8Recoger);
             SpecialWeapons.specialW.b8 = true;
             bCatCintura.enabled = true;

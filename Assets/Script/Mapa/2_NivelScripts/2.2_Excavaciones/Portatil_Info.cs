@@ -55,7 +55,7 @@ public class Portatil_Info : MonoBehaviour
         //LoadPorcentaje(); 
         //downloadBar.fillAmount = 0;
         completarPortatil = FindObjectOfType<CompletarPortatiles>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             iconItem.enabled = false;
             //Comprobar esto una vez
@@ -150,7 +150,7 @@ public class Portatil_Info : MonoBehaviour
                 iconItem.enabled = false;
                 contorno.SetActive(false);
 
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
 
                 //Cambiar la pantalla de Rojo a Verde una vez completado
                 pantallaPortatil.sprite = pantallaPortatilCompleta;

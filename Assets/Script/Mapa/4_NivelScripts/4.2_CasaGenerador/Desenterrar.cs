@@ -28,12 +28,12 @@ public class Desenterrar : MonoBehaviour
     {
         
         //Tras hacer la accion una vez se guarda para no tener que comerte la "Cinematica"
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) RemoveEarth();
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) RemoveEarth();
         
     }
     private void Update()
     {
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) ActiveUnearth();
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) ActiveUnearth();
         ExecuteUnearth();
         OutEvent();
         //Una vez lo activas por primera vez hace toda la "Cinematica"
@@ -70,17 +70,17 @@ public class Desenterrar : MonoBehaviour
     {
         ap_Des_Obj.DesaparacerObjetos(itemEarth);
         
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         activador.enabled = false;
     }
     void Unearth()
     {
         ap_Des_Obj.AparecerObjetos(itemDownEarth);
-        //StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        //NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
     }
     void OutEvent()
     {
-        if(!beginEvent && StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if(!beginEvent && NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             evento.actionOnCinematic -= RemoveEarth;
             evento.actionOnCinematic -= Unearth;

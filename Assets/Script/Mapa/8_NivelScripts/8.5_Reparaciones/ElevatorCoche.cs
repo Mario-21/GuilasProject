@@ -22,7 +22,7 @@ public class ElevatorCoche : MonoBehaviour
     {
         icono = GetComponent<IconItem>();
         player = GetComponent<PlayerHere>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             icono.enabled = false;
             this.enabled = false;
@@ -46,7 +46,7 @@ public class ElevatorCoche : MonoBehaviour
 
             }
         }
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             AnimationHud.detectar_echar.SetTrigger("Detectar_Echar");
             EstructuraNiveles.nivel = cinematic;
@@ -55,11 +55,11 @@ public class ElevatorCoche : MonoBehaviour
     }
     void CorteEscena()
     {
-        if(car.RangeCar && !StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if(car.RangeCar && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             cutItemCin.SetActive(true);
             AudioManager.instancia.PlayOneShot(sfxImpactCar);
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         }
     }
 }

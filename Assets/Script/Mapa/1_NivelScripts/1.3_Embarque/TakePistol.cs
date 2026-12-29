@@ -44,7 +44,7 @@ public class TakePistol : MonoBehaviour
             //Spawnea el icono para indicar que has cogido el arma
             pistolItem.SpawnIcon();
             //La variable se activa
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             //Desactiva el collider
             boxCollider2D.enabled = false;
         }

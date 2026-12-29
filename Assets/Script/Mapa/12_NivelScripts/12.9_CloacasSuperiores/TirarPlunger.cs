@@ -11,9 +11,11 @@ public class TirarPlunger : MonoBehaviour
     void Update()
     {
         //Si has activado el drenaje, el objeto que se ha quedado en la tubería cae
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexDrenaje].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexDrenaje].variableActivada)
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
+            //Desactiva por el revivir
+            this.enabled = false;
         }
     }
 }

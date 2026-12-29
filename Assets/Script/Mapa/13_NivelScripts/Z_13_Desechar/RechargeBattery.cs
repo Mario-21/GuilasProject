@@ -21,7 +21,7 @@ public class RechargeBattery : MonoBehaviour
 
     private void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             Recharge();
         }
@@ -31,7 +31,7 @@ public class RechargeBattery : MonoBehaviour
         if (activador.modificacion)
         {
             Recharge();
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         }
     }
     void Recharge()

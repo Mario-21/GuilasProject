@@ -23,16 +23,16 @@ public class WetSwich : MonoBehaviour
         emitterElec = AudioManager.instancia.InitializeEventEmitter(electricity, this.gameObject);
         activar = GetComponent<ActivarModificador>();
         ceiiling = GetComponent<VentiladorBombilla>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) 
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) 
         {
             SwitchWet();
         }
     }
     void Update()
     {
-        if (activar.modificacion) SwitchWet();
+        if (activar.modificacion && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) SwitchWet();
         //The switch is wet
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             if (soundEffect < 1)
             {
@@ -50,7 +50,7 @@ public class WetSwich : MonoBehaviour
         //ceiiling.cabezaVentilador.sprite = ceiiling.ventiladorOff;
         //ceiiling.luzFake.SetActive(false);
         water.SetActive(true);
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         ceiiling.onCeilingFan = false;
         ceiiling.enabled = false;
         activar.enabled = false;

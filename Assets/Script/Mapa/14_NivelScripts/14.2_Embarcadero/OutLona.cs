@@ -28,7 +28,7 @@ public class OutLona : MonoBehaviour
     }
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             this.enabled = false;
             ItemsAction();
@@ -44,7 +44,7 @@ public class OutLona : MonoBehaviour
             {
                 AudioManager.instancia.PlayOneShot(sfxLona);
                 ItemsAction();
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                 this.enabled = false;
             }
         }

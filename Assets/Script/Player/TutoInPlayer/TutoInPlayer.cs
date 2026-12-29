@@ -9,7 +9,7 @@ public class TutoInPlayer : MonoBehaviour
     public GameObject tutorial;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             this.enabled = false;
         }
@@ -18,10 +18,10 @@ public class TutoInPlayer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion && mask.putMask)
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada && mask.putMask)
         {
             Instantiate(tutorial);
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             this.enabled = false;
         }
     }

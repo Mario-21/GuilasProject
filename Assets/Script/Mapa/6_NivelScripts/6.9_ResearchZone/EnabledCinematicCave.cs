@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class EnabledCinematicCave : MonoBehaviour
 {
-    public bool verCave;
     [Header("Conditions CinematicCave")]
     public int indexActiveCinCave;
     [SerializeField] SoldadoNormal scientific_1;
@@ -15,7 +14,7 @@ public class EnabledCinematicCave : MonoBehaviour
     public int indexFinishCave;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexFinishCave].modificacion) this.enabled = false;
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexFinishCave].variableActivada) this.enabled = false;
     }
 
     // Update is called once per frame
@@ -26,14 +25,12 @@ public class EnabledCinematicCave : MonoBehaviour
             scientific_1Life.vida <= 0 && scientific_2Life.vida > 0 && !scientific_2.berserker ||
             scientific_1Life.vida > 0 && !scientific_1.berserker && scientific_2Life.vida <= 0) 
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexActiveCinCave].modificacion = true;
-            verCave = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexActiveCinCave].variableActivada = true;
         }
         else if(scientific_1Life.vida <= 0 && scientific_2Life.vida <= 0 ||
             scientific_1.berserker || scientific_2.berserker)
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexActiveCinCave].modificacion = false;
-            verCave = false;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexActiveCinCave].variableActivada = false;
         }
     }
 }

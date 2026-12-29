@@ -17,12 +17,13 @@ public class DesacticarTrampas : MonoBehaviour
 
     private void Update()
     {
-        if (SaveScene.instancia.listaItemsNivelGuardar[objetoAObtener].objetoObtenido)
+        if (NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[objetoAObtener].objetoObtenido)
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexModTrampasOn].modificacion = false;
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexModTrampasOff].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModTrampasOn].variableActivada = false;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModTrampasOff].variableActivada = true;
 
             baldosaStart.SetActive(false);
+            this.enabled = false;
             //baldosaFinish.SetActive(true);
             
         }

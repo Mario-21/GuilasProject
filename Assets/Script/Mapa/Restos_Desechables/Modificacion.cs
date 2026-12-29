@@ -7,7 +7,7 @@ public class Modificacion : MonoBehaviour
 
     public static void SaveEstado(int index, bool modificacion)
     {
-        StatusGameobjectsVariables.statusGameobject.modificacion[index].modificacion = modificacion;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[index].variableActivada = modificacion;
     }
     
 }

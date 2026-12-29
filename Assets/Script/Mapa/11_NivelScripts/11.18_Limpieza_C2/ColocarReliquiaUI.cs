@@ -21,7 +21,7 @@ public class ColocarReliquiaUI : MonoBehaviour
     }
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             this.gameObject.SetActive(false);
             item.SetActive(true);
@@ -39,7 +39,7 @@ public class ColocarReliquiaUI : MonoBehaviour
             {
                 AudioManager.instancia.PlayOneShot(sfx);
                 item.SetActive(true);
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                 this.gameObject.SetActive(false);
                 //Quitar el UI de la lista, ya que lo acabas de usar 
                 ListaItemsUI.listaItemsUI.listaAllItemUI[indexUI].itemUICatch = false;

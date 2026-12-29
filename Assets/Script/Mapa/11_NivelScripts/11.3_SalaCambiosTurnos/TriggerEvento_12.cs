@@ -40,7 +40,7 @@ public class TriggerEvento_12 : MonoBehaviour
     }
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             this.enabled = false; 
         }
@@ -67,7 +67,7 @@ public class TriggerEvento_12 : MonoBehaviour
     }
     void SelectEvento()
     {
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         //Selecciona de manera manual que evento quieres
         switch (myEvent)
         {

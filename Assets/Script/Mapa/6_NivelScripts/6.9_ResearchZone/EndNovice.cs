@@ -9,8 +9,8 @@ public class EndNovice : MonoBehaviour
 
     void Start()
     {
-        if(StatusGameobjectsVariables.statusGameobject.modificacion[indexTimeMinus].modificacion &&
-           StatusGameobjectsVariables.statusGameobject.modificacion[indexFinishCinematic].modificacion)
+        if(NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexTimeMinus].variableActivada &&
+           NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexFinishCinematic].variableActivada)
         {
             ap_des.enabled = true;
         }

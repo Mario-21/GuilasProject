@@ -44,7 +44,7 @@ public class PoisonDrink : MonoBehaviour
     int drinkAudio;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             this.enabled = false;
         }
@@ -60,7 +60,7 @@ public class PoisonDrink : MonoBehaviour
         switch (poisonScene)
         {
             case SecuenciaPoison.DrinkPoison:
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                 //Bebe el veneno
                 DrinkPoison();
                 timeScene += Time.deltaTime;
@@ -104,7 +104,7 @@ public class PoisonDrink : MonoBehaviour
     void SoldierHelp()
     {
         //Si no se ha activado el aspersor, pueden venir ayudarle. Además de tener que estar los 2 vivos.
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexAspersor].modificacion)
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexAspersor].variableActivada)
         {
             //Si ambos viven, ellos le ayudan
             if(SoldierActiveInScene.instancia.soldiersStatus[indexSoldado1].statusVida > 0 &&

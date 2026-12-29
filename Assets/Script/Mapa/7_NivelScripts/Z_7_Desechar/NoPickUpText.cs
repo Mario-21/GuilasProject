@@ -22,7 +22,7 @@ public class NoPickUpText : MonoBehaviour
     {
         player = GetComponent<PlayerHere>();
 
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexBath].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexBath].variableActivada)
         {
             this.enabled = false;
             text.alpha = 0f;
@@ -48,7 +48,7 @@ public class NoPickUpText : MonoBehaviour
     void ConditionsText()
     {
         if (soldadoLaundry.vida > 0
-            && !StatusGameobjectsVariables.statusGameobject.modificacion[indexAllergy].modificacion)
+            && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexAllergy].variableActivada)
         {
             TextSee();
         }

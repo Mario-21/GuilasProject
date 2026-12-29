@@ -37,9 +37,11 @@ public class CaveScene : MonoBehaviour
     float timeDurationDialogo;
     public float timeDurationDialogoLimit;
 
+    int contadorVariable;
+
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexModFinish].modificacion) this.enabled = false;
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModFinish].variableActivada) this.enabled = false;
     }
     void Update()
     {
@@ -72,13 +74,13 @@ public class CaveScene : MonoBehaviour
                 break;
             case SceneCaves.Third:
                 AnimationHud.detectar_echar.SetTrigger("Detectar_Echar");
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexModFinish].modificacion = true;
+                if (contadorVariable < 1) { NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModFinish].variableActivada = true; contadorVariable++; }
                 break;
         }
     }
     void DialogoCueva()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexExceedTime].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexExceedTime].variableActivada)
         {
             if (dialogo < 1)
             {
@@ -89,7 +91,7 @@ public class CaveScene : MonoBehaviour
                 EstructuraNiveles.nombreNivel = nombreEscenaMuerte;
             }
         }
-        else if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMinusTime].modificacion)
+        else if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMinusTime].variableActivada)
         {
             if (dialogo < 1)
             {

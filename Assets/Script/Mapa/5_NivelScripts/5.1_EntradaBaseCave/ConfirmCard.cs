@@ -10,7 +10,7 @@ public class ConfirmCard : MonoBehaviour
     [SerializeField] SpriteRenderer confirmButton;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) KeyUse();
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) KeyUse();
     }
 
     // Update is called once per frame
@@ -22,13 +22,14 @@ public class ConfirmCard : MonoBehaviour
     {
         if (confirm.modificacion)
         {
+            //AudioManager.instancia.PlayOneShot(FMODEvent.instancia.confirmTerminal);
             KeyUse();
         }
     }
     void KeyUse()
     {
         //Variable
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         //Feedback 
         confirmButton.color = Color.green;
         //Incrementar el numero de keys

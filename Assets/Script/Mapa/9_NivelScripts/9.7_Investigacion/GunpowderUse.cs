@@ -27,12 +27,12 @@ public class GunpowderUse : MonoBehaviour
     void Start()
     {
         activador = GetComponent<ActivarModificador>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) 
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) 
         {
             item.SetActive(true);
             this.enabled = false;
         }
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexGunpowder].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexGunpowder].variableActivada)
         {
             suciedad.SetActive(true);
         }
@@ -43,10 +43,10 @@ public class GunpowderUse : MonoBehaviour
     void Update()
     {
         //Saber si la mesa esta sucia
-        if (activador.modificacion || StatusGameobjectsVariables.statusGameobject.modificacion[indexGunpowder].modificacion) 
+        if (activador.modificacion || NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexGunpowder].variableActivada) 
         {
             FingerPrints();
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexGunpowder].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexGunpowder].variableActivada = true;
             suciedad.SetActive(true);
         }
     }
@@ -59,7 +59,7 @@ public class GunpowderUse : MonoBehaviour
             {
                 AudioManager.instancia.PlayOneShot(sfxHuella);
                 item.SetActive(true);
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                 //inhabilitar texto o mirar si ya lo hace en su variable
                 this.enabled = false;
             }
@@ -72,7 +72,7 @@ public class GunpowderUse : MonoBehaviour
         {
             //Si has colocado la polvora podrá detectar al enemigo
             //Mejor no hacer con el activador porque si sales de la escena ya no puedes volver a activar dado que ya has gastado el item
-            if (StatusGameobjectsVariables.statusGameobject.modificacion[indexGunpowder].modificacion)
+            if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexGunpowder].variableActivada)
             {
                 huellas = true;
             }

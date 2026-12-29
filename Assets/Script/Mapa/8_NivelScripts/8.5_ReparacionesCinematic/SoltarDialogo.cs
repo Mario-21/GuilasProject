@@ -23,7 +23,7 @@ public class SoltarDialogo : MonoBehaviour
     public float timeEscenaLimite;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion && indexOpcional) this.enabled = false;
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada && indexOpcional) this.enabled = false;
     }
     void Update()
     {
@@ -51,7 +51,8 @@ public class SoltarDialogo : MonoBehaviour
     }
     void VolverEscena()
     {
-        if(indexOpcional)StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        //Para el revivir
+        if(indexOpcional && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         CheckPointController.numeroCheckPoint = checkpoint;
         EstructuraNiveles.nivel = returnScene;
         EstructuraNiveles.nombreNivel = nombreSiguienteEscenaVolver;

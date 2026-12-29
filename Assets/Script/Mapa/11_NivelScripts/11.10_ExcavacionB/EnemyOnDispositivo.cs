@@ -11,19 +11,19 @@ public class EnemyOnDispositivo : MonoBehaviour
         device = GetComponent<DispositivoElectrico>();
         //El enemigo ha pasado cerca del aparato y lo ha encendido
 
-        if(StatusGameobjectsVariables.statusGameobject.modificacion[indexModEnemy].modificacion)
+        if(NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModEnemy].variableActivada)
         {
             this.enabled = false;
         }
         if (device.aparatoEncendido)
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexModEnemy].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModEnemy].variableActivada = true;
         }
     }
     // Update is called once per frame
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Enemy") && !StatusGameobjectsVariables.statusGameobject.modificacion[indexModEnemy].modificacion)
+        if (collision.gameObject.CompareTag("Enemy") && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModEnemy].variableActivada)
         {
             device.gastarElectricidad = true;
             //Enemigo encendera el dispositivo manualmente
@@ -32,9 +32,9 @@ public class EnemyOnDispositivo : MonoBehaviour
             //TipoDispositivo dispositivo = new TipoDispositivo();
             //dispositivo.GastoElectrico(ref TurnosWorked.extras.valorGenerador, device.gastoElectrico, ref device.luzOn);
             //Variable para desactivar este trigger ya que solo quieres hacerlo una única vez
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexModEnemy].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModEnemy].variableActivada = true;
             //Deja encendido el dispositivo en concreto
-            StatusGameobjectsVariables.statusGameobject.modificacion[device.indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[device.indexMod].variableActivada = true;
             //Desactiva Script
             this.enabled = false;
         }
@@ -48,7 +48,7 @@ public class EnemyOnDispositivo : MonoBehaviour
         device.Dispositivo();
 
         //Acciona su variable para que solo la ejecute una vez
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexModEnemy].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModEnemy].variableActivada = true;
 
         //Desactiva Script
         this.enabled = false;

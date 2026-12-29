@@ -19,7 +19,7 @@ public class OutVariable : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             Out_Variable();
         }
@@ -28,9 +28,10 @@ public class OutVariable : MonoBehaviour
     {
         if (player.playerImHere)
         {
-            if (Input.GetKeyDown(KeyCode.Z))
+            if (Input.GetKeyDown("Action"))
             {
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = false;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = false;
+                this.enabled = false;
             }
         }
     }

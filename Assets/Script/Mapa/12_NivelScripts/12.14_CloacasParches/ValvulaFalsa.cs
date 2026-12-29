@@ -31,14 +31,14 @@ public class ValvulaFalsa : MonoBehaviour
     }
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             this.enabled = false;
         }
     }
     void Update()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             this.enabled = false;
         }
@@ -47,7 +47,7 @@ public class ValvulaFalsa : MonoBehaviour
     void ActiveValvula()
     {
         //El problema esta aqui, cuando le das al boton no te puede cambiar la variable dado que esta estableciendo constantemene el de la valvulaOn
-        //StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = valvulaOn;
+        //NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = valvulaOn;
         if (player.playerImHere)
         {
             if (iconSee)

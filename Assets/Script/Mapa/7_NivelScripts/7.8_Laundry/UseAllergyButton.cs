@@ -9,7 +9,7 @@ public class UseAllergyButton : MonoBehaviour
     public SaveButton jarraVacia;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexModAllergy].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModAllergy].variableActivada)
         {
             LimitUse();
         }

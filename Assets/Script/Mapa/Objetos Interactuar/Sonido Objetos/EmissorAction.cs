@@ -12,7 +12,7 @@ public class EmissorAction : MonoBehaviour
     void Start()
     {
         emissorAction = AudioManager.instancia.InitializeEventEmitter(sonidoAction, this.gameObject);
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexAction].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexAction].variableActivada)
         {
             emissorAction.Play();
         }

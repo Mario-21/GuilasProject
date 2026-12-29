@@ -21,7 +21,7 @@ public class RomperCuerda : MonoBehaviour
     }
     private void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             cuerda.sprite = cuerdaRota;
             boxCollider2D.enabled = false;
@@ -33,7 +33,7 @@ public class RomperCuerda : MonoBehaviour
         {
             cuerda.sprite = cuerdaRota;
             rbChild.bodyType = RigidbodyType2D.Dynamic;
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             boxCollider2D.enabled = false;
             AudioManager.instancia.PlayOneShot(soundCuerdaRota);
         }

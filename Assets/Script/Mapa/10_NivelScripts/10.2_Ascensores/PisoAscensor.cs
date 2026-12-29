@@ -32,7 +32,7 @@ public class PisoAscensor : MonoBehaviour
 
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             AscensorCorrect();
         }
@@ -135,7 +135,7 @@ public class PisoAscensor : MonoBehaviour
         {
             AudioManager.instancia.PlayOneShot(FMODEvent.instancia.confirm_UI);
             AscensorCorrect();
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             onPass.color = Color.green;
             passwordOn = false;
         }

@@ -51,7 +51,7 @@ public class EstadoGenerador : MonoBehaviour
 
         sonidoAction = GetComponent<PressActionSounds>();
 
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexModificador].modificacion) 
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModificador].variableActivada) 
         {
             stateGenerator = StateGenerator.normal;
             on = true;
@@ -73,7 +73,7 @@ public class EstadoGenerador : MonoBehaviour
             agua.SetActive(true);
             stateGenerator = StateGenerator.mojado;
             on = false;
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexModificador].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModificador].variableActivada = true;
         }
     }
     void GeneratorFuncion()
@@ -137,7 +137,7 @@ public class EstadoGenerador : MonoBehaviour
                 if (!on) 
                 {
                     //Si el objeto esta encendido y la lampara no esta rota // quiza buscar otra manera dado que si caes la tabla del sotano se rompe
-                    if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexLampara].modificacion)
+                    if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexLampara].variableActivada)
                     {
                         luz.SetActive(false);
                     }
@@ -181,7 +181,7 @@ public class EstadoGenerador : MonoBehaviour
         if (collision.gameObject.CompareTag("Enemy")) 
         {
             imEnemy = true;
-            if(soldadoVida.vida > 0 && !StatusGameobjectsVariables.statusGameobject.modificacion[indexModificador].modificacion)
+            if(soldadoVida.vida > 0 && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModificador].variableActivada)
             {
                 AudioManager.instancia.PlayOneShot(sonidoAction.sonidoAction);
                 sonidoAction.emissorAction.Play();

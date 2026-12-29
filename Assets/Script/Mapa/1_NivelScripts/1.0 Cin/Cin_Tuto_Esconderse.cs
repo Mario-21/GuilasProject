@@ -38,12 +38,12 @@ public class Cin_Tuto_Esconderse : MonoBehaviour
     [SerializeField] float iconoYEsconderse;
     [SerializeField] float enemigo;
 
-
+    int contadorVariable;
    
     void Start()
     {
         secuenciaEsconderse = CinTutoEsconderse.Inicial;
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) this.enabled = false;
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) this.enabled = false;
     }
 
     // Update is called once per frame
@@ -116,7 +116,7 @@ public class Cin_Tuto_Esconderse : MonoBehaviour
                 }
                 break;
             case CinTutoEsconderse.Default:
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                if (contadorVariable < 1) { NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true; contadorVariable++; }
                 break;
         }
 

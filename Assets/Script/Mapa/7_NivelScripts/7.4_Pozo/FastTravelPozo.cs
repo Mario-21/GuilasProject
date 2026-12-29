@@ -8,15 +8,15 @@ public class FastTravelPozo : MonoBehaviour
     public int indexItem;
     private void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) this.enabled = false;
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) this.enabled = false;
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            if (SaveScene.instancia.listaItemsNivelGuardar[indexItem].objetoObtenido)
+            if (NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[indexItem].objetoObtenido)
             {
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             }
         }
     }

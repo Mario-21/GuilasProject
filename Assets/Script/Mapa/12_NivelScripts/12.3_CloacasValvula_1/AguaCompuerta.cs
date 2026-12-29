@@ -26,7 +26,7 @@ public class AguaCompuerta : MonoBehaviour
 		NuevoLimiteAguaYTraspaso();
 
 		/*
-		if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+		if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
 		{
 			return;
 		}*/
@@ -36,14 +36,14 @@ public class AguaCompuerta : MonoBehaviour
 		//Esto es importante, dado que si existe un microsegundo donde aumenta estando la rejilla abierta, colocará automáticamente la variable en verdadero, cosa que no tendría sentido.
 		//Repito, esto depende de como funcione.
 		/*
-		if (StatusGameobjectsVariables.statusGameobject.modificacion[indexDrenajePrincipal].modificacion)
+		if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexDrenajePrincipal].variableActivada)
 		{
 			//Si el agua supera al nuevo limite establecido
 			if (ListWaters.listWaters.infoAguas[aguaDataPrincipal].porcentajeAgua >= nuevoLimiteAgua)
 			{
-				if (StatusGameobjectsVariables.statusGameobject.modificacion[indexDrenajeSecundario].modificacion)
+				if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexDrenajeSecundario].variableActivada)
 				{
-					StatusGameobjectsVariables.statusGameobject.modificacion[indexDrenajePrincipal].modificacion = true;
+					NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexDrenajePrincipal].variableActivada = true;
 					
 				}
 			}
@@ -52,16 +52,16 @@ public class AguaCompuerta : MonoBehaviour
 	void NuevoLimiteAguaYTraspaso()
 	{
 		
-		if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexDrenajePrincipal].modificacion) 
+		if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexDrenajePrincipal].variableActivada) 
 		{
 			if (ListWaters.listWaters.infoAguas[aguaPrincipal.indexWater].porcentajeAgua > nuevoLimiteAgua)
 			{
 				ListWaters.listWaters.infoAguas[aguaPrincipal.indexWater].porcentajeAgua = nuevoLimiteAgua;
 				aguaPrincipal.transform.position = new Vector3(aguaPrincipal.transform.position.x, alturaLimiteAgua, aguaPrincipal.transform.position.z);
-				//Dependiendo de como interactue su boton de drenaje asignado, habrá que colocar esta condicion o no if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexDrenajeSecundario].modificacion)
+				//Dependiendo de como interactue su boton de drenaje asignado, habrá que colocar esta condicion o no if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexDrenajeSecundario].variableActivada)
 				ListWaters.listWaters.infoAguas[aguaDataSecundaria].porcentajeAgua = 100;
 				//Coloca el index de aguaEstancada
-				StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+				NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
 			}
 		}
 	}

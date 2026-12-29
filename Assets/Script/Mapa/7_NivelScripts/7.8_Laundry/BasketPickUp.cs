@@ -22,8 +22,8 @@ public class BasketPickUp : MonoBehaviour
         //Con Alergia 
         //En el Baño
         if (soldadoLaundry.vida <= 0 
-            || StatusGameobjectsVariables.statusGameobject.modificacion[indexAllergy].modificacion 
-            || StatusGameobjectsVariables.statusGameobject.modificacion[indexBath].modificacion)
+            || NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexAllergy].variableActivada 
+            || NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexBath].variableActivada)
         {
             //Puedes coger el item
             basketItem.enabled = true;

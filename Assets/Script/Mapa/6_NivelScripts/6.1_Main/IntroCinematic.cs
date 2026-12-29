@@ -29,7 +29,7 @@ public class IntroCinematic : MonoBehaviour
     int soundOnce;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             noviceIntro.gameObject.SetActive(false);
             this.gameObject.SetActive(false);

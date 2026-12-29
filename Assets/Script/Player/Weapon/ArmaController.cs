@@ -83,7 +83,7 @@ public class ArmaController : MonoBehaviour
         //Para poder seguir conectando la munición entre niveles sin que se guarde la munición en el GameData, existe la ammoData
         //AmmoData esta solo para que almacene dicha munición en una lista de datos del jugador que tiene información del nivel que juegas en ese momento
         //así la munición viaja entre las escenas de dicho nivel sin necesidad de guardarla
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexModCargarAmmoData].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModCargarAmmoData].variableActivada)
         {
             municion = ListDataPlayer.listDataPlayer.ammoPlayerNow;
         }

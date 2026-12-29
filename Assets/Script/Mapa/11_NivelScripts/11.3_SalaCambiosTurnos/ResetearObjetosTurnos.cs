@@ -19,7 +19,7 @@ public class ResetearObjetosTurnos : MonoBehaviour
         //Primero comprobar si los soldados estan vivos o no, en base a esto puedes determinar si al cambiar de turno tengo reiniciar todas las variables que quiero cambiar o no
         //DevolverObjetos, para devolver un objeto se debe revisar los usos de los objetos, si ya se han usado pero su respectiva variable no se ha activado, significa que alguien te los quitado, por tanto,
         //tiene que reaparecer para que puedas recogerlos.
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexEstadoSoldados].modificacion)
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexEstadoSoldados].variableActivada)
         {
             //Esto se hace así para poder luego aplicar un aparecer y desaparecer, porque aun sobreviviendo se siguen reseteando las variables. En el caso de la explosion provocaría que la carcasa aparecíera constantemente
             //para la dinamita incolora te da igual en caso de usar la roja, pero con la carcasa no.
@@ -32,7 +32,7 @@ public class ResetearObjetosTurnos : MonoBehaviour
         {
             for(int i = 0; i < variablesCambiar.Count; i++)
             {
-                StatusGameobjectsVariables.statusGameobject.modificacion[variablesCambiar[i].indexVariable].modificacion = false;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[variablesCambiar[i].indexVariable].variableActivada = false;
             }
 
         }
@@ -43,7 +43,7 @@ public class ResetearObjetosTurnos : MonoBehaviour
         {
             for (int i = 0; i < variablesCambiar.Count; i++)
             {
-                StatusGameobjectsVariables.statusGameobject.modificacion[variablesCambiar[i].indexVariable].modificacion = false;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[variablesCambiar[i].indexVariable].variableActivada = false;
             }
         }
     }

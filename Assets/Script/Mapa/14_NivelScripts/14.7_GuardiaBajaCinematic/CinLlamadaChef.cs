@@ -34,7 +34,7 @@ public class CinLlamadaChef : MonoBehaviour
     [SerializeField] GameObject cambiarArea;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             this.enabled = false;
         }
@@ -58,7 +58,7 @@ public class CinLlamadaChef : MonoBehaviour
                 break;
             case OrdenSecuencia.Coger_Telefono:
                 ContenidoSecuencia(tiempoEscenaCogerTelefono, false, OrdenSecuencia.Final, AccionEspera);
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                 break;
             case OrdenSecuencia.Final:
                 

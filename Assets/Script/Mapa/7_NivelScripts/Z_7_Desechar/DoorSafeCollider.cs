@@ -14,7 +14,7 @@ public class DoorSafeCollider : MonoBehaviour
     }
     void DoorSafeOpen()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             doorSafe.enabled = false;
             this.enabled = false;

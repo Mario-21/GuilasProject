@@ -10,7 +10,7 @@ public class ShowItemNow : MonoBehaviour
 
     void Update()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             foreach(GameObject items in itemsNow)
             {

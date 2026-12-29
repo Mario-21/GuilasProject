@@ -28,7 +28,7 @@ public class AlertaPorObjeto : MonoBehaviour
         //Cuando presiones el boton de accion con las condiciones requeridas incumplidas, aparecera un Cambio de Area, esta te echara de la zona a la vez que reproduce un audio del soldado y levanta la mano
         //acusandote.
         player = GetComponent<PlayerHere>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexSleep].modificacion) this.enabled = false;
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexSleep].variableActivada) this.enabled = false;
     }
     void Update()
     {
@@ -47,7 +47,7 @@ public class AlertaPorObjeto : MonoBehaviour
         //Si intentas coger el objeto, el tio, te echará de la zona
         //Como ha cambiado el modo Berserker y ahora se puede perder el estado pasado un tiempo, esto implica que se deba añadir la condición "si has obtenido el objeto", dado que al estar en modo
         //berserker si tienes la posibilidad de robar el objeto. Entonces, esto provoca que si yo añado esta condición me puede llamar la atención por no robar nada.
-        if (!basketMask.putMask && vidaSoldadoAlerta.vida >= 1 && !soldadoAlerta.berserker && !SaveScene.instancia.listaItemsNivelGuardar[indexObjeto].objetoObtenido)
+        if (!basketMask.putMask && vidaSoldadoAlerta.vida >= 1 && !soldadoAlerta.berserker && !NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[indexObjeto].objetoObtenido)
         {
             if (player.playerImHere && Input.GetButtonDown("Take"))
             {
@@ -59,7 +59,7 @@ public class AlertaPorObjeto : MonoBehaviour
     }
     void EcharJugadorNoCondicion()
     {
-        if (vidaSoldadoAlerta.vida >= 1 && !soldadoAlerta.berserker && !SaveScene.instancia.listaItemsNivelGuardar[indexObjeto].objetoObtenido)
+        if (vidaSoldadoAlerta.vida >= 1 && !soldadoAlerta.berserker && !NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[indexObjeto].objetoObtenido)
         {
             if (player.playerImHere && Input.GetButtonDown("Take"))
             {

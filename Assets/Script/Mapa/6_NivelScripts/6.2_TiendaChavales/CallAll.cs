@@ -19,7 +19,7 @@ public class CallAll : MonoBehaviour
     }
     private void Update()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexModOpenDoor].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModOpenDoor].variableActivada)
         {
             box.enabled = true;
         }
@@ -28,7 +28,7 @@ public class CallAll : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if(!StatusGameobjectsVariables.statusGameobject.modificacion[indexCeilingPan].modificacion && !StatusGameobjectsVariables.statusGameobject.modificacion[indexRecoveryRoom].modificacion)
+        if(!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexCeilingPan].variableActivada && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexRecoveryRoom].variableActivada)
         {
             if (collision.gameObject.CompareTag("BalaPlayer"))
             {

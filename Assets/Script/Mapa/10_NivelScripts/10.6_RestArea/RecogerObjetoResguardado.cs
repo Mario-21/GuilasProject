@@ -19,7 +19,7 @@ public class RecogerObjetoResguardado : MonoBehaviour
     void Start()
     {
         playerHere = GetComponent<PlayerHere>();
-        if (soldier.vida <= 0 || StatusGameobjectsVariables.statusGameobject.modificacion[indexModCondition].modificacion)
+        if (soldier.vida <= 0 || NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModCondition].variableActivada)
         {
             objeto.enabled = true;
             this.enabled = false;
@@ -33,7 +33,7 @@ public class RecogerObjetoResguardado : MonoBehaviour
     }
     void CondicionesHabilitarObjeto()
     {
-        if (soldier.vida <= 0 || StatusGameobjectsVariables.statusGameobject.modificacion[indexModCondition].modificacion)
+        if (soldier.vida <= 0 || NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModCondition].variableActivada)
         {
             Debug.Log("Ha fallecido o se ha cumplido la variable del " + soldierStatus.gameObject.name);
             objeto.enabled = true;

@@ -12,7 +12,7 @@ public class AchievementLaundry : MonoBehaviour
     [SerializeField] GameObject achievementArea;
     void Update()
     {
-        if(StatusGameobjectsVariables.statusGameobject.modificacion[indexCaja].modificacion && StatusGameobjectsVariables.statusGameobject.modificacion[indexLavadora].modificacion)
+        if(NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexCaja].variableActivada && NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexLavadora].variableActivada)
         {
             ActiveAchievement();
         }

@@ -9,7 +9,7 @@ public class SameSoldier : MonoBehaviour
     public int indexBell;
     void Start()
     {
-        if (SoldierActiveInScene.instancia.soldiersStatus[indexSoldadoDescarga].statusVida > 0 && StatusGameobjectsVariables.statusGameobject.modificacion[indexBell].modificacion) 
+        if (SoldierActiveInScene.instancia.soldiersStatus[indexSoldadoDescarga].statusVida > 0 && NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexBell].variableActivada) 
         {
             descargaSoldier.gameObject.SetActive(true);
         } 

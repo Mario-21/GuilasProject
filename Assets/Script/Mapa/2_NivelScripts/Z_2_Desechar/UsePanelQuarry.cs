@@ -14,7 +14,7 @@ public class UsePanelQuarry : MonoBehaviour
     }
     void Start()
     {
-        if(StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if(NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             ascensor.enabled = true;
             this.enabled = false;
@@ -28,10 +28,10 @@ public class UsePanelQuarry : MonoBehaviour
     }
     void OnPanel()
     {
-        if (activador.modificacion || StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (activador.modificacion || NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             ascensor.enabled = true;
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         }
     }
 }

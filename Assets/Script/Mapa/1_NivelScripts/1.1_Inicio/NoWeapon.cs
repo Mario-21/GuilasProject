@@ -29,7 +29,7 @@ public class NoWeapon : MonoBehaviour
     }
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexNoWeapon].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexNoWeapon].variableActivada)
         {
             pistol.enabled = true;
             pistolSprite.enabled = true;
@@ -51,7 +51,7 @@ public class NoWeapon : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexNoWeapon].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexNoWeapon].variableActivada)
         {
             pistol.enabled = true;
             pistolSprite.enabled = true;

@@ -20,7 +20,7 @@ public class Caer_CabezaJugador : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             //Estableces la variable
-            StatusGameobjectsVariables.statusGameobject.modificacion[caerJugadorCabeza.indexModificar].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[caerJugadorCabeza.indexModificar].variableActivada = true;
             //Se visualiza el objeto caido en el suelo, mientras desaparece el que estaba cayendo
             caerJugadorCabeza.caidaObjeto.ObjetoInGround();
             //Sonido del impacto en la cabeza del player

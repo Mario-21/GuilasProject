@@ -13,7 +13,7 @@ public class GhostAppear : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             //Si todavia no ha aparecido
-            if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+            if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
             {
                 ghost.SetActive(true);
                 ghostComp.enabled = true;

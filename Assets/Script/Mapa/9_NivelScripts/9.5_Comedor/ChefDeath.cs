@@ -11,7 +11,7 @@ public class ChefDeath : MonoBehaviour
     [SerializeField] Aparecer_DesAp_Obj chefAp_Des;
     private void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             if(SoldierActiveInScene.instancia.soldiersStatus[indexChef].statusVida > 0)
             {

@@ -15,7 +15,7 @@ public class SpawnTrasDerrumbar : MonoBehaviour
     int siguientePuntoSpawn;
     void Update()
     {
-        if(StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)DistanciaConPlayer();
+        if(NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)DistanciaConPlayer();
     }
     void DistanciaConPlayer()
     {
@@ -30,7 +30,7 @@ public class SpawnTrasDerrumbar : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) CheckPointController.numeroCheckPoint = siguientePuntoSpawn;
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) CheckPointController.numeroCheckPoint = siguientePuntoSpawn;
         //Catch key in 3.2
     }
 }

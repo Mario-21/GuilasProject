@@ -19,7 +19,7 @@ public class OutSalaSoldier : MonoBehaviour
     bool doorInSoldier;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             soldadoCodeLife.gameObject.SetActive(false);
             triggerSoldadoCode.SetActive(false);
@@ -53,7 +53,7 @@ public class OutSalaSoldier : MonoBehaviour
                 AudioManager.instancia.PlayOneShot(sfxPuerta);
                 soldadoCodeLife.gameObject.SetActive(false);
                 triggerSoldadoCode.SetActive(false);
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             }
         }
     }

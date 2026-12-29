@@ -29,7 +29,7 @@ public class DoorGenerator : MonoBehaviour
     void Start()
     {
         player = GetComponent<PlayerHere>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             OpenDoorWithGenerator();
             this.enabled = false;
@@ -67,7 +67,7 @@ public class DoorGenerator : MonoBehaviour
         doorOpen.SetActive(true);
         colliderDoor.enabled = false;
         //Mod
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
     }
     void DoorGeneratorSound()
     {

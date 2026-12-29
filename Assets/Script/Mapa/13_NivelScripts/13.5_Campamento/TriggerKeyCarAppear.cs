@@ -10,12 +10,6 @@ public class TriggerKeyCarAppear : MonoBehaviour
     int numeroCondiciones;
     [Header("Trigger Appear")]
     public GameObject triggerAppear;
-
-    void Start()
-    {
-        
-    }
-
     // Update is called once per frame
     void Update()
     {
@@ -26,7 +20,7 @@ public class TriggerKeyCarAppear : MonoBehaviour
     {
         for(int e = 0; e < indexMods.Count; e++)
         {
-            if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMods[e]].modificacion)
+            if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMods[e]].variableActivada)
             {
                 numeroCondiciones++;
                 indexMods.Remove(indexMods[e]);

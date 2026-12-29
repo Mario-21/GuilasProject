@@ -11,8 +11,8 @@ public class ButtonModOfOriginal : MonoBehaviour
     {
         //Una vez aparece el boton modificado, traspasara los datos originales a los suyos dado que es "El mismo boton"
         myInfoButton = GetComponent<SaveButton>();
-        SaveScene.instancia.listaItemsNivelGuardar[myInfoButton.indexButton].ubiPosButton = SaveScene.instancia.listaItemsNivelGuardar[originalButton.indexButton].ubiPosButton;
-        myInfoButton.GetComponent<RectTransform>().localPosition = InventoryManager.instanciaInventory.inventoryPosition[SaveScene.instancia.listaItemsNivelGuardar[originalButton.indexButton].ubiPosButton];
+        NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[myInfoButton.indexButton].indexPosInventario = NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[originalButton.indexButton].indexPosInventario;
+        myInfoButton.GetComponent<RectTransform>().localPosition = InventoryManager.instanciaInventory.inventoryPosition[NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[originalButton.indexButton].indexPosInventario];
 
     }
 

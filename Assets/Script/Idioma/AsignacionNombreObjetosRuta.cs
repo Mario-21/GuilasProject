@@ -33,8 +33,8 @@ public class AsignacionNombreObjetosRuta : MonoBehaviour
         
         while (objetosNivel.Count > 0)
         {
-            CheckearListaObjetos(objetosNivel[0].idObjeto, ref SaveScene.instancia.listaItemsNivelGuardar[objetosNivel[0].idListaNivelObjetos].nombreObjetoEspañol, listaObjetosEspañol);
-            CheckearListaObjetos(objetosNivel[0].idObjeto, ref SaveScene.instancia.listaItemsNivelGuardar[objetosNivel[0].idListaNivelObjetos].nombreObjetoIngles, listItemsEnglish);
+            CheckearListaObjetos(objetosNivel[0].idObjeto, ref NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[objetosNivel[0].idListaNivelObjetos].nombreSpanish, listaObjetosEspañol);
+            CheckearListaObjetos(objetosNivel[0].idObjeto, ref NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[objetosNivel[0].idListaNivelObjetos].nombreEnglish, listItemsEnglish);
             objetosNivel.RemoveAt(0);
         }
 
@@ -49,8 +49,8 @@ public class AsignacionNombreObjetosRuta : MonoBehaviour
             for (int i = 0; i < objetosNivel.Count; i++)
             {
                 TamañoID(objetosNivel[i].idObjeto);
-                CheckearListaObjetos(objetosNivel[i].idObjeto, ref SaveScene.instancia.listaItemsNivelGuardar[objetosNivel[i].idListaNivelObjetos].nombreObjetoEspañol, listaObjetosEspañol, indexLetrasEspañol);
-                CheckearListaObjetos(objetosNivel[i].idObjeto, ref SaveScene.instancia.listaItemsNivelGuardar[objetosNivel[i].idListaNivelObjetos].nombreObjetoIngles, listItemsEnglish, indexLetrasIngles);
+                CheckearListaObjetos(objetosNivel[i].idObjeto, ref NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[objetosNivel[i].idListaNivelObjetos].nombreObjetoEspañol, listaObjetosEspañol, indexLetrasEspañol);
+                CheckearListaObjetos(objetosNivel[i].idObjeto, ref NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[objetosNivel[i].idListaNivelObjetos].nombreObjetoIngles, listItemsEnglish, indexLetrasIngles);
                 objetosNivel.RemoveAt(i);
                 indexLetrasEspañol = 1;
                 indexLetrasIngles = 1;

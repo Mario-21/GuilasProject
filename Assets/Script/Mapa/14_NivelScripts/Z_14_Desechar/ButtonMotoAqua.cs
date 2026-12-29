@@ -35,7 +35,7 @@ public class ButtonMotoAqua : MonoBehaviour
     {
         for (int i = 0; i < listIndex.Count; i++)
         {
-            if (StatusGameobjectsVariables.statusGameobject.modificacion[listIndex[i]].modificacion)
+            if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[listIndex[i]].variableActivada)
             {
                 variables++;
             }
@@ -70,7 +70,7 @@ public class ButtonMotoAqua : MonoBehaviour
         //Activar Variables
         for (int e = 0; e < listIndex.Count; e++)
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[listIndex[e]].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[listIndex[e]].variableActivada = true;
         }
         //Feedback Button
         button.color = colorButtonOff;

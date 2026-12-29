@@ -60,7 +60,7 @@ public class CientificoCinematic : MonoBehaviour
                 if(tiempoEscena >= 1)
                 {
                     AudioManager.instancia.PlayOneShot(FMODEvent.instancia.cerrar_Abrir_Lock);
-                    StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                    NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                     scientific_Cinematic = Scientific_Scenes.End_Scene;
                 }
                 else tiempoEscena += Time.deltaTime;

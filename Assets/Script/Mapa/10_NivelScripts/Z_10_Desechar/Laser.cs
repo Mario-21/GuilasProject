@@ -19,7 +19,7 @@ public class Laser : MonoBehaviour
     public float timeUbiLimit;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             WakeUpSoldier();
         }
@@ -36,7 +36,7 @@ public class Laser : MonoBehaviour
         soldadoLaser.particulasDormido.Stop();
         soldadoLaser.enabled = false;
         soldado.enabled = true;
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
     }
     void LaserOn()
     {

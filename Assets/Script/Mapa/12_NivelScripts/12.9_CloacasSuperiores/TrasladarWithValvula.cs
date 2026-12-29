@@ -30,7 +30,7 @@ public class TrasladarWithValvula : MonoBehaviour
         {
             if (Input.GetButtonDown("Action"))
             {
-                if (StatusGameobjectsVariables.statusGameobject.modificacion[indexDrenaje].modificacion && !StatusGameobjectsVariables.statusGameobject.modificacion[indexDrenajeDown].modificacion && !cooldownOn)
+                if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexDrenaje].variableActivada && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexDrenajeDown].variableActivada && !cooldownOn)
                 {
                     ListWaters.listWaters.infoAguas[indexAgua].porcentajeAgua += (int)valvula.porcentajeAgua;
                     cooldownOn = true;

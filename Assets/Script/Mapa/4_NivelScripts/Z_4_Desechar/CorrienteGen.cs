@@ -21,7 +21,7 @@ public class CorrienteGen : MonoBehaviour
     }
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             corriente = true;
             actionSound.action = true;
@@ -50,13 +50,13 @@ public class CorrienteGen : MonoBehaviour
         if (corriente)
         {
             drill.enabled = true;
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             boton.color = Color.green;
         }
         else
         {
             drill.enabled = false;
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             boton.color = Color.red;
         }
     }

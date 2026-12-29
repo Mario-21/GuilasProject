@@ -52,7 +52,7 @@ public class CaminoCambiarZonaTutorial : MonoBehaviour
                 //Parar el Movimiento del Player
                 BloquearMovimientoPlayer.instanceBloqPlayerMov.BloquearMovPlayer();
                 //Cambiar Zona
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                 CheckPointController.numeroCheckPoint = checkpointSpanwScene;
                 EstructuraNiveles.nivel = siguienteEscena;
                 EstructuraNiveles.nombreNivel = nombreSiguienteEscena;

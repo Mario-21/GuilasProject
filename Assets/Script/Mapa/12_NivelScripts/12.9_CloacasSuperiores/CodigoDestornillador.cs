@@ -15,7 +15,7 @@ public class CodigoDestornillador : MonoBehaviour
     [SerializeField] EventReference sonidoCaerDestor;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             destornillador.SetActive(true);
             this.enabled = false;
@@ -37,7 +37,7 @@ public class CodigoDestornillador : MonoBehaviour
             AudioManager.instancia.PlayOneShot(sonidoCaerDestor);
             //Aparece el destornillador
             destornillador.SetActive(true);
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             //Desactiva el script
             this.enabled = false;
         }

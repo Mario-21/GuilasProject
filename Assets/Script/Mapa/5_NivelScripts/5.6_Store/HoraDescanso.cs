@@ -10,7 +10,7 @@ public class HoraDescanso : MonoBehaviour
     {
         //Cuando la variable se activa, revisará si los soldados estan vivos o no para que se vayan a descansar
         Demo_Turnos demoTurnos = new Demo_Turnos();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             demoTurnos.DescansoSinTurnos(soldadoDescanso);
             //Probablemente haya fallo en el orden de ejecución

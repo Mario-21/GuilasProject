@@ -14,6 +14,7 @@ public class GeneradorEscavacion_B : MonoBehaviour
     public static float barraGenNumber;
 
     float valorGenerador;
+    int contadorElectricidad;
     private void Start()
     {
         valorGenerador = NivelManager.instanciaNivel.informacionDelNivel.turnosTrabajoDelNivel.energiaConsumida;
@@ -25,13 +26,15 @@ public class GeneradorEscavacion_B : MonoBehaviour
 
         ColorGenerador();
 
-        if (TurnosWorked.extras.valorGenerador >= valorElectricoMaximo) 
+        if (TurnosWorked.extras.valorGenerador >= valorElectricoMaximo && contadorElectricidad < 1) 
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
+            contadorElectricidad++;
         }
-        else
+        else if (TurnosWorked.extras.valorGenerador < valorElectricoMaximo)
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = false;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = false;
+            contadorElectricidad = 0;
         }
         //No puede llegar a ser menor que cero
         if(TurnosWorked.extras.valorGenerador <= 0)
@@ -75,11 +78,11 @@ public class GeneradorEscavacion_B : MonoBehaviour
     {
         if (NivelManager.instanciaNivel.informacionDelNivel.turnosTrabajoDelNivel.energiaConsumida >= valorElectricoMaximo)
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         }
         else
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = false;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = false;
         }
     }
     public static void IncrementoGenerador(float incremento)

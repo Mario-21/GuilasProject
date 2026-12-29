@@ -15,7 +15,7 @@ public class Aire_Off_Sound : MonoBehaviour
     }
     void Update()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             aireEmitter.Stop();
         }

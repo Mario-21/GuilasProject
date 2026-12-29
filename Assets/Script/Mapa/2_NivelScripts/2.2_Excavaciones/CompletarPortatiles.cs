@@ -33,7 +33,7 @@ public class CompletarPortatiles : MonoBehaviour
         for (int e = 0; indexVerdadero < terminalesIndex.Count; e++)
         {
 
-            if (StatusGameobjectsVariables.statusGameobject.modificacion[terminalesIndex[indexVerdadero]].modificacion)
+            if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[terminalesIndex[indexVerdadero]].variableActivada)
             {
                 Debug.Log("Terminal Index Removido" + terminalesIndex[indexVerdadero]);
                 numActualTerminales++;
@@ -52,7 +52,7 @@ public class CompletarPortatiles : MonoBehaviour
         foreach(int indexTerm in terminalesIndex)
         {
             Debug.Log("Cuantos terminales estan en la lista" + indexTerm);
-            if (StatusGameobjectsVariables.statusGameobject.modificacion[indexTerm].modificacion)
+            if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexTerm].variableActivada)
             {
                 Debug.Log("Se ha completado el terminal" + indexTerm);
                 terminalesIndex.Remove(terminalesIndex[indexTerm]);

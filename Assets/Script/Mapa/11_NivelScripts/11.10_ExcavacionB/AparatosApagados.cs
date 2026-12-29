@@ -31,7 +31,7 @@ public class AparatosApagados : MonoBehaviour
         Demo_Turnos offDispositivos = new Demo_Turnos();
         offDispositivos.OffAparatosTurnos(indexSoldados, ref soldadoVivo);
         //Si el dispositivo esta apagado no hay necesidad de activar el script
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexAparato].modificacion)
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexAparato].variableActivada)
         {
             this.enabled = false;
         }
@@ -53,11 +53,11 @@ public class AparatosApagados : MonoBehaviour
     {
         //Si los soldados asociados estan vivos, el aparato se puede apagar.
         //Si el generador no esta a punto de sobrecargarse, se puede apagar.
-        //Si el aparato esta encendido, se puede apagar. StatusGameobjectsVariables.statusGameobject.modificacion[indexAparato].modificacion
-        if (soldadoVivo && !StatusGameobjectsVariables.statusGameobject.modificacion[indexGenerador].modificacion)
+        //Si el aparato esta encendido, se puede apagar. NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexAparato].variableActivada
+        if (soldadoVivo && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexGenerador].variableActivada)
         {
             //Se apaga el aparato, se resta la cantidad de energia
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexAparato].modificacion = false;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexAparato].variableActivada = false;
             TurnosWorked.extras.valorGenerador -= cargaElectrica;
             //Se resta en el fillAmount para que visualmente se vea que se ha restado
             float decrementoElect = (float)cargaElectrica / 100;
@@ -72,7 +72,7 @@ public class AparatosApagados : MonoBehaviour
         if(turnoGuardado != NivelManager.instanciaNivel.informacionDelNivel.turnosTrabajoDelNivel.turnoActual)
         {
             //Se apaga el aparato, se resta la cantidad de energia
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexAparato].modificacion = false;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexAparato].variableActivada = false;
             NivelManager.instanciaNivel.informacionDelNivel.turnosTrabajoDelNivel.energiaConsumida -= cargaElectrica; 
 
             //Inhabilitas el script

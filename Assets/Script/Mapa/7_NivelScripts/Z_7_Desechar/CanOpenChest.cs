@@ -28,7 +28,7 @@ public class CanOpenChest : MonoBehaviour
     }
     void CanOpen()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexSoldSleep].modificacion || soldadoDiary.vida <= 0)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexSoldSleep].variableActivada || soldadoDiary.vida <= 0)
         {
             abrirCofre.enabled = true;
             this.enabled = false;
@@ -41,7 +41,7 @@ public class CanOpenChest : MonoBehaviour
             secuence.Secuence();
             bloqPlayer.BloquearMovPlayer();
             //Reset the button to not disabled her use
-            SaveScene.instancia.listaItemsNivelGuardar[keyButton.indexButton].vecesUsadoObjeto = 0;
+            NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[keyButton.indexButton].vecesUsadoObjeto = 0;
 
         }
     }

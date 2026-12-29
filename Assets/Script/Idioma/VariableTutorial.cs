@@ -7,6 +7,6 @@ public class VariableTutorial : MonoBehaviour
     public int indexModTuto;
     void Start()
     {
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexModTuto].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModTuto].variableActivada = true;
     }
 }

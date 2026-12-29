@@ -16,18 +16,13 @@ public class FinishIntro : MonoBehaviour
     [Header("First Part Intro")]
     [SerializeField] IntroCinematic introCinematic;
 
-    enum FinIntro
-    {
-        First,
-        Second,
-        Third
-    }
-    FinIntro endIntro;
     bool end;
     float timeToFinish;
+
+    int contadorVariable;
     void Start()
     {
-        if(StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if(NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             novice.gameObject.SetActive(false);
             this.gameObject.SetActive(false);
@@ -48,7 +43,7 @@ public class FinishIntro : MonoBehaviour
                 playerBloq.HabilitarMovPlayer();
                 novice.gameObject.SetActive(false);
                 this.gameObject.SetActive(false);
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                if (contadorVariable < 1) { NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true; contadorVariable++; }
                 //introCinematic.enabled = false;
             }
             else timeToFinish += Time.deltaTime;

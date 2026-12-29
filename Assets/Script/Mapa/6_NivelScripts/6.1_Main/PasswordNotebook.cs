@@ -12,6 +12,8 @@ public class PasswordNotebook : MonoBehaviour
     public GameObject notebook;
     public GameObject notebookRevealPass;
     bool seeNote;
+
+    int contadorVariable;
     private void Awake()
     {
         activar = GetComponent<ActivarModificador>();
@@ -19,7 +21,7 @@ public class PasswordNotebook : MonoBehaviour
     }
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             notebookRevealPass.SetActive(true);
             activar.enabled = false;
@@ -57,10 +59,11 @@ public class PasswordNotebook : MonoBehaviour
     }
     void SeePassword()
     {
-        if (activar.modificacion) 
+        //Mientras no hayas activado el modificador y tampoco hayas realizado la acción pues puedes ejecutarla
+        if (activar.modificacion && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) 
         {
             notebookRevealPass.SetActive(true);
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             activar.enabled = false;
         }
     }

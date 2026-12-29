@@ -11,14 +11,14 @@ public class ConditionsKeepMoto : MonoBehaviour
     void Start()
     {
         //Si has dormido, pero no ocultaste la moto con la lona. Reinicia el boton de sacar la moto.
-        if(StatusGameobjectsVariables.statusGameobject.modificacion[indexSleep].modificacion 
-           && !StatusGameobjectsVariables.statusGameobject.modificacion[indexOcultacionMoto].modificacion)
+        if(NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexSleep].variableActivada 
+           && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexOcultacionMoto].variableActivada)
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexBotonMoto].modificacion = false;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexBotonMoto].variableActivada = false;
         }
         //Si has escondido la moto entonces no hagas nada
-        else if (StatusGameobjectsVariables.statusGameobject.modificacion[indexSleep].modificacion
-           && StatusGameobjectsVariables.statusGameobject.modificacion[indexOcultacionMoto].modificacion)
+        else if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexSleep].variableActivada
+           && NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexOcultacionMoto].variableActivada)
         {
             this.enabled = false;
         }

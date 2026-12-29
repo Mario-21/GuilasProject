@@ -11,11 +11,7 @@ public class AsignacionNombreObjetoDictionary : MonoBehaviour
     }
     private void Update()
     {
-        /*
-        DataPersistenceManager.instance.itemDataLanguage.itemsName.TryGetValue(SaveScene.instancia.listaItemsNivelGuardar[indexSavedata].idObjeto, out idioma);
-        SaveScene.instancia.listaItemsNivelGuardar[indexSavedata].nombreObjetoEspañol = idioma.spanish;
-        SaveScene.instancia.listaItemsNivelGuardar[indexSavedata].nombreObjetoIngles = idioma.english;
-        */
+
     }
     public void EstablecerNombresObjetosNivel()
     {
@@ -25,44 +21,44 @@ public class AsignacionNombreObjetoDictionary : MonoBehaviour
             return;
         }
 
-        for (int i = 0; i < SaveScene.instancia.listaItemsNivelGuardar.Count; i++)
+        for (int i = 0; i < NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion.Count; i++)
         {
             //IdiomasItems idiomasItems = new IdiomasItems();
 
-            if(SaveScene.instancia.listaItemsNivelGuardar[i].idObjeto == "")
+            if(NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[i].idObjeto == "")
             {
-                //Debug.Log("Esto esta vacio y soy " + SaveScene.instancia.listaItemsNivelGuardar[i].nombreObjeto);
+                //Debug.Log("Esto esta vacio y soy " + NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[i].nombreObjeto);
             }
             else
             {
 
-                //Debug.Log("Esto esta relleno y soy " + SaveScene.instancia.listaItemsNivelGuardar[i].nombreObjeto);
+                //Debug.Log("Esto esta relleno y soy " + NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[i].nombreObjeto);
 
                 // Guardamos el resultado del TryGetValue en un booleano
                 bool encontrado = DataPersistenceManager.instance.itemDataLanguage.itemsName.TryGetValue(
-                    SaveScene.instancia.listaItemsNivelGuardar[i].idObjeto,
+                    NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[i].idObjeto,
                     out IdiomasItems idiomasItems);
 
                 // Solo asignamos si se encontró en el diccionario y el objeto no es nulo
                 if (encontrado && idiomasItems != null)
                 {
-                    SaveScene.instancia.listaItemsNivelGuardar[i].nombreObjetoEspañol = idiomasItems.spanish;
-                    SaveScene.instancia.listaItemsNivelGuardar[i].nombreObjetoIngles = idiomasItems.english;
+                    NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[i].nombreSpanish = idiomasItems.spanish;
+                    NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[i].nombreEnglish = idiomasItems.english;
                 }
                 else
                 {
-                    Debug.LogWarning("No se encontró ninguna traducción en el diccionario para el ID: " + SaveScene.instancia.listaItemsNivelGuardar[i].idObjeto);
+                    Debug.LogWarning("No se encontró ninguna traducción en el diccionario para el ID: " + NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[i].idObjeto);
                     // Opcional: Puedes poner un texto por defecto para saber cuál falló en la Build
-                    SaveScene.instancia.listaItemsNivelGuardar[i].nombreObjetoEspañol = "Sin Traducción";
-                    SaveScene.instancia.listaItemsNivelGuardar[i].nombreObjetoIngles = "Missing Translation";
+                    NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[i].nombreSpanish = "Sin Traducción";
+                    NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[i].nombreEnglish = "Missing Translation";
                 }
 
                 //idioma = new IdiomasItems();
                 /*
-                Debug.Log("Esto esta relleno y soy " + SaveScene.instancia.listaItemsNivelGuardar[i].nombreObjeto);
-                DataPersistenceManager.instance.itemDataLanguage.itemsName.TryGetValue(SaveScene.instancia.listaItemsNivelGuardar[i].idObjeto, out idiomasItems);
-                SaveScene.instancia.listaItemsNivelGuardar[i].nombreObjetoEspañol = idiomasItems.spanish;
-                SaveScene.instancia.listaItemsNivelGuardar[i].nombreObjetoIngles = idiomasItems.english;
+                Debug.Log("Esto esta relleno y soy " + NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[i].nombreObjeto);
+                DataPersistenceManager.instance.itemDataLanguage.itemsName.TryGetValue(NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[i].idObjeto, out idiomasItems);
+                NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[i].nombreObjetoEspañol = idiomasItems.spanish;
+                NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[i].nombreObjetoIngles = idiomasItems.english;
                 */
             }
         }

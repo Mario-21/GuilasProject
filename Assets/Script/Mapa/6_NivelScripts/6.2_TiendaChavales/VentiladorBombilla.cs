@@ -22,11 +22,11 @@ public class VentiladorBombilla : MonoBehaviour
     void Start()
     {
         player = GetComponent<PlayerHere>();
-        //if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion);
+        //if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada);
     }
     void Update()
     {
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             ActiveCeilingFan();
             CeilingFan();

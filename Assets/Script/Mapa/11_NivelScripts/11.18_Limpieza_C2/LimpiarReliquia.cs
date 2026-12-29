@@ -20,7 +20,7 @@ public class LimpiarReliquia : MonoBehaviour
     bool beginEvent;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             this.enabled = true;
             show_Delete_Items().ShowItems(cleanItem);
@@ -31,7 +31,7 @@ public class LimpiarReliquia : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             ActiveClean();
         }
@@ -64,7 +64,7 @@ public class LimpiarReliquia : MonoBehaviour
         //cleanShowItem.ShowItems(cleanItem);
         //cleanShowItem.DeleteItems(rawItem);
 
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
 
         if (cleanSound < 1)
         {

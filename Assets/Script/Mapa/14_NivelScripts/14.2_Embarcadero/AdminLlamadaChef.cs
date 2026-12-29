@@ -25,9 +25,9 @@ public class AdminLlamadaChef : MonoBehaviour
     //Noche
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexModDia].modificacion ||
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexModChefMuerto].modificacion ||
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexModNoche].modificacion) 
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModDia].variableActivada ||
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModChefMuerto].variableActivada ||
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModNoche].variableActivada) 
         {
             this.enabled = false;
         }
@@ -36,22 +36,22 @@ public class AdminLlamadaChef : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexLlamada].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexLlamada].variableActivada)
         {
             // Si el chef esta vivo
             if (SoldierActiveInScene.instancia.soldiersStatus[indexSoldadoChef].statusVida >= 1) 
             {
                 //Si es de dia
-                if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexDormir].modificacion)
+                if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexDormir].variableActivada)
                 {
-                    //StatusGameobjectsVariables.statusGameobject.modificacion[indexModDia].modificacion = true;
+                    //NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModDia].variableActivada = true;
                     cambioAreaCin.SetActive(true);
                     this.enabled = false;
                 }
                 //Si es de Noche
                 else
                 {
-                    StatusGameobjectsVariables.statusGameobject.modificacion[indexModNoche].modificacion = true;
+                    NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModNoche].variableActivada = true;
                     emisorEructo.SetActive(true);
                     this.enabled = false;
                 }
@@ -61,7 +61,7 @@ public class AdminLlamadaChef : MonoBehaviour
             //Si el soldado ha muerto
             else if (SoldierActiveInScene.instancia.soldiersStatus[indexSoldadoChef].statusVida < 1)
             {
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexModChefMuerto].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModChefMuerto].variableActivada = true;
                 emisorComunicando.SetActive(true);
                 this.enabled = false;
             }

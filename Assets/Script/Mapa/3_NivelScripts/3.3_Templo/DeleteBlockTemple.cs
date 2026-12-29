@@ -9,7 +9,7 @@ public class DeleteBlockTemple : MonoBehaviour
     [SerializeField] GameObject bloqueosEstatua;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexTrampasTemplo].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexTrampasTemplo].variableActivada)
         {
             bloqueosEstatua.SetActive(false);
             itemTemplo.enabled = true;
@@ -20,7 +20,7 @@ public class DeleteBlockTemple : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexTrampasTemplo].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexTrampasTemplo].variableActivada)
         {
             bloqueosEstatua.SetActive(false);
             itemTemplo.enabled = true;

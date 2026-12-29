@@ -20,12 +20,12 @@ public class PositionReliquiaValvula : MonoBehaviour
 
     private void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexModA].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModA].variableActivada)
         {
             reliquiaPos.position = valvulaReliquiaPos_1.position;
             this.enabled = false;
         }
-        else if (StatusGameobjectsVariables.statusGameobject.modificacion[indexModB].modificacion)
+        else if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModB].variableActivada)
         {
             reliquiaPos.position = valvulaReliquiaPos_2.position;
             this.enabled = false;
@@ -38,14 +38,14 @@ public class PositionReliquiaValvula : MonoBehaviour
             if (valvula_1.canIncrease)
             {
                 reliquiaPos.position = valvulaReliquiaPos_1.position;
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexModA].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModA].variableActivada = true;
                 AudioManager.instancia.PlayOneShot(sonidoAction);
                 this.enabled = false;
             }
             else if (valvula_2.canIncrease)
             {
                 reliquiaPos.position = valvulaReliquiaPos_2.position;
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexModB].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModB].variableActivada = true;
                 AudioManager.instancia.PlayOneShot(sonidoAction);
                 this.enabled = false;
             }

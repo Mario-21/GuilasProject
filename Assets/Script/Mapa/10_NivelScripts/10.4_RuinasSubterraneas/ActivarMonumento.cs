@@ -16,7 +16,7 @@ public class ActivarMonumento : MonoBehaviour
     void Start()
     {
         activador = GetComponent<ActivarModificador>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) OpenGuillaMouth();
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) OpenGuillaMouth();
     }
 
     // Update is called once per frame
@@ -27,7 +27,7 @@ public class ActivarMonumento : MonoBehaviour
     void OpenGuillaMouth()
     {
         //Variable
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         //Reliquia 
         rbReliquia.bodyType = RigidbodyType2D.Dynamic;
         //Colocar Ojo

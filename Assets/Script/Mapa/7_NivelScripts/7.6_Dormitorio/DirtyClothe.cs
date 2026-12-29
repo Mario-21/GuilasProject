@@ -16,7 +16,7 @@ public class DirtyClothe : MonoBehaviour
     {
         if (itemInClothe) item = GetComponent<CogerObjeto>();
         player = GetComponent<PlayerHere>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             gameObject.SetActive(false);
         }
@@ -34,7 +34,7 @@ public class DirtyClothe : MonoBehaviour
             if (Input.GetButtonDown("UseMask"))
             {
                 AudioManager.instancia.PlayOneShot(FMODEvent.instancia.laundryClothes);
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                 //Recogiendo ropa
                 //CatchClothes();
                 gameObject.SetActive(false);
@@ -43,7 +43,7 @@ public class DirtyClothe : MonoBehaviour
                 //ESto servía para saber cuanta ropa habias recogido, y cuando llegaras al tope la variable se activava
                 //Aplicar la misma que Liquid
                 //ClotheData.clotheInfo.numCloth++;
-                //if (ClotheData.clotheInfo.numCloth >= totalClothes) StatusGameobjectsVariables.statusGameobject.modificacion[indexAllClothes].modificacion = true;
+                //if (ClotheData.clotheInfo.numCloth >= totalClothes) NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexAllClothes].variableActivada = true;
             }
         }
     }

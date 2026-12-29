@@ -62,7 +62,7 @@ public class ActivarModificador : MonoBehaviour
         //Si usas el objeto
         modificacion = true;
         //Increase the number of uses from object 
-        SaveScene.instancia.listaItemsNivelGuardar[buttonOfItemUse.indexButton].vecesUsadoObjeto++;
+        NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[buttonOfItemUse.indexButton].vecesUsadoObjeto++;
         //If the object its equal to the max uses, this button becomes inactive
         buttonOfItemUse.LimitarUsos();
     }

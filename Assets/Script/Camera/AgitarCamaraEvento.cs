@@ -16,7 +16,7 @@ public class AgitarCamaraEvento : MonoBehaviour
     // Update is called once per frame
     private void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             cmCamera_1.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>().m_AmplitudeGain = 0;
             this.enabled = false;
@@ -24,7 +24,7 @@ public class AgitarCamaraEvento : MonoBehaviour
     }
     void Update()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             if (tiempoAgitacion < tiempoAgitacionLimit)
             {

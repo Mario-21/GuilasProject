@@ -90,7 +90,7 @@ public class ShootEnemyCIn : MonoBehaviour
                 if(timeShoot >= timeEndLimit)
                 {
                     //Coloca la variable de la cinematica en verdadero
-                    StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                    NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                     //Establece la data para la siguiente escena
                     CheckPointController.numeroCheckPoint = checkpoint;
                     EstructuraNiveles.nivel = nextScene;

@@ -21,7 +21,7 @@ public class Allergy_Or_Bath : MonoBehaviour
     void Start()
     {
         activador = GetComponent<ActivarModificador>();
-        if(StatusGameobjectsVariables.statusGameobject.modificacion[indexModBath].modificacion || StatusGameobjectsVariables.statusGameobject.modificacion[indexModAllergy].modificacion)
+        if(NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModBath].variableActivada || NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModAllergy].variableActivada)
         {
             activador.enabled = false;
             this.enabled = false;
@@ -83,24 +83,25 @@ public class Allergy_Or_Bath : MonoBehaviour
     {
         if(LiquidColor.liquid.consumption >= 3) 
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexModBath].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModBath].variableActivada = true;
             activador.enabled = false;
             this.enabled = false;
         }
     }
     void AllergyDrink()
     {
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexModAllergy].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModAllergy].variableActivada = true;
         activador.enabled = false;
+        this.enabled = false;
     }
     void ChangeGlass()
     {
         //Usas el vaso lleno y por tanto se vacia
-        SaveScene.instancia.listaItemsNivelGuardar[vasoVacio].objetoObtenido = true;
+        NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[vasoVacio].objetoObtenido = true;
         buttonJarraVacia.gameObject.SetActive(true);
         buttonJarraVacia.CallButtonAppear();
 
-        SaveScene.instancia.listaItemsNivelGuardar[vasoLleno].objetoObtenido = false;
+        NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[vasoLleno].objetoObtenido = false;
         buttonJarraLlena.gameObject.SetActive(false);
     }
 }

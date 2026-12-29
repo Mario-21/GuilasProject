@@ -37,7 +37,7 @@ public class SaveBox : MonoBehaviour
     }
     private void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) 
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) 
         {
             SaveBoxOpen();
         }
@@ -45,7 +45,7 @@ public class SaveBox : MonoBehaviour
     void Update()
     {
 
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) PlayerInSaveBox();
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) PlayerInSaveBox();
         //Quiza hacer una animacion para los colores
         ColorPanel();
 
@@ -89,7 +89,7 @@ public class SaveBox : MonoBehaviour
             Debug.Log("Correcto");
             AudioManager.instancia.PlayOneShot(FMODEvent.instancia.confirmTerminal);
             SaveBoxOpen();
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             onSaveBox = false;
             iconeZone.SetActive(false);
             saveBoxPanel.SetActive(false);

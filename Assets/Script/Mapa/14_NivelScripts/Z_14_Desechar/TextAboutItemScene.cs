@@ -74,7 +74,7 @@ public class TextAboutItemScene : MonoBehaviour
     }
     void TextOut()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             textUiCanvas.alpha = 0;
         }

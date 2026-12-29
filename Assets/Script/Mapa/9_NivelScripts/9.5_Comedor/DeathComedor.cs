@@ -13,7 +13,7 @@ public class DeathComedor : MonoBehaviour
 
     private void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexComedorDeath].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexComedorDeath].variableActivada)
         {
             soldadosAspersores.enabled = false;
             this.enabled = false;
@@ -26,13 +26,13 @@ public class DeathComedor : MonoBehaviour
         //Aplicar lo mismo pero solo a los dos soldados del baño
         if (enemyDeath >= totalEnemy)
         {
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexComedorDeath].modificacion = true;
+            if(!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexComedorDeath].variableActivada) NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexComedorDeath].variableActivada = true;
             soldadosAspersores.enabled = false;
         }
     }
     void CantidadEnemigos()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexModVenenoGlass].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModVenenoGlass].variableActivada)
         {
             totalEnemy = 5;
         }

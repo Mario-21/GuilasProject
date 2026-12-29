@@ -30,6 +30,8 @@ public class Derrumbamiento : MonoBehaviour
 
     bool timerRumblingOn;
     int numEjecucionesRumbling;
+
+    int contadorVariable;
     private void Start()
     {
        rumbling = AudioManager.instancia.CreateEventInstance(FMODEvent.instancia.rumbling);
@@ -82,7 +84,7 @@ public class Derrumbamiento : MonoBehaviour
     void Rumbling()
     {
 
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        if (contadorVariable < 1) { NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true; contadorVariable++; }
 
         //Asign the level
         EstructuraNiveles.nivel = nextLevel;

@@ -20,7 +20,7 @@ public class CondicionesCompletarNivel : MonoBehaviour
     {
         if(numCondCumplidasActual < numCondCumplidasTotal)
         {
-            if (StatusGameobjectsVariables.statusGameobject.modificacion[condicionesIndex[0]].modificacion)
+            if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[condicionesIndex[0]].variableActivada)
             {
                 condicionesIndex.RemoveAt(0);
                 numCondCumplidasActual++;

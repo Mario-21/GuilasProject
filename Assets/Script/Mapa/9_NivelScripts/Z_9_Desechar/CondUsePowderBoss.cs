@@ -21,7 +21,7 @@ public class CondUsePowderBoss : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(!StatusGameobjectsVariables.statusGameobject.modificacion[indexHuella].modificacion && jefeMedico.vida <= 0)
+        if(!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexHuella].variableActivada && jefeMedico.vida <= 0)
         {
             if(once < 1)
             {

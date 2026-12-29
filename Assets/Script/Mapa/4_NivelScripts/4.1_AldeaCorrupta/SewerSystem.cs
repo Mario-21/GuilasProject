@@ -32,14 +32,14 @@ public class SewerSystem : MonoBehaviour
     }
     private void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) Drain();
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) Drain();
     }
 
     // Update is called once per frame
     void Update()
     {
         //This active the event one time, no more
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) ActionDrain();
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) ActionDrain();
         ExecuteDrain();
     }
 
@@ -70,7 +70,7 @@ public class SewerSystem : MonoBehaviour
         boton_Generador.color = color_Gen_On;
         pozoArea.enabled = true;
         //zonaSound.enabled = true;
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
         
     }
     void ExecuteDrain()

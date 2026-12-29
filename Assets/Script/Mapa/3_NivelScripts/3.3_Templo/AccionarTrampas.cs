@@ -10,7 +10,7 @@ public class AccionarTrampas : MonoBehaviour
     public float speed;
     private void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexModTrampasOn].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModTrampasOn].variableActivada)
         {
             transform.position = baldosaBaja.position;
             this.enabled = false;
@@ -18,7 +18,7 @@ public class AccionarTrampas : MonoBehaviour
     }
     private void Update()
     {
-        if(StatusGameobjectsVariables.statusGameobject.modificacion[indexModTrampasOn].modificacion)
+        if(NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModTrampasOn].variableActivada)
         {
             transform.position = Vector2.MoveTowards(transform.position, baldosaBaja.position, speed * Time.deltaTime);
         }
@@ -28,7 +28,7 @@ public class AccionarTrampas : MonoBehaviour
         if (collision.gameObject.CompareTag("Player")) 
         {
             //Añadir sonido baldosa bajando
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexModTrampasOn].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModTrampasOn].variableActivada = true;
             AudioManager.instancia.PlayOneShot(FMODEvent.instancia.baldosaTrap);
             
         } 

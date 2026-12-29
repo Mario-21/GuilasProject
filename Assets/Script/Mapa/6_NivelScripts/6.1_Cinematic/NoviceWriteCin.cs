@@ -19,7 +19,7 @@ public class NoviceWriteCin : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) 
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) 
         {
             this.enabled = false;
         }
@@ -28,7 +28,7 @@ public class NoviceWriteCin : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             if (soundReproduce < 1) { AudioManager.instancia.PlayOneShot(writeSound); soundReproduce++; }
             timeCin += Time.deltaTime;

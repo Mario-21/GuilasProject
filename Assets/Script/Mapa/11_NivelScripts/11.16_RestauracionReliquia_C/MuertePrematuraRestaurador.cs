@@ -19,19 +19,13 @@ public class MuertePrematuraRestaurador : MonoBehaviour
         ComprobarTankBreak();
         SonidoManguera();
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
     void ComprobarTankBreak()
     {
         //Si sea destruido el tanque después de que el soldado muera
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[varBreakTank].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[varBreakTank].variableActivada)
         {
             //Si "muerte prematura" todavía no se ha activado, significa que la puerta permanecera abierta 
-            if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+            if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
             {
                 doorRestauracionClose.SetActive(false);
                 doorRestauracionOpen.SetActive(true);
@@ -44,13 +38,13 @@ public class MuertePrematuraRestaurador : MonoBehaviour
             //Tras morir el soldado activa la variable "Muerte Prematura"
             if(SoldierActiveInScene.instancia.soldiersStatus[idSoldadoRestaurador].statusVida <= 0)
             {
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             }
         }
     }
     void SonidoManguera()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             sonidoManguera.SetActive(false);
         }

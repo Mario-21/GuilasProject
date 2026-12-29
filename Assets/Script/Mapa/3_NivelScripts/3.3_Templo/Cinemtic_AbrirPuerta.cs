@@ -16,6 +16,8 @@ public class Cinemtic_AbrirPuerta : MonoBehaviour
     [Header("Camera Objective")]
     [SerializeField] CinemachineVirtualCamera cV_Camera;
 
+    int contadorVariable;
+
     enum CinematicTemplo
     {
         transicionInicial,
@@ -69,7 +71,7 @@ public class Cinemtic_AbrirPuerta : MonoBehaviour
                 break;
             case CinematicTemplo.escenaPuertaTemplo:
                 cV_Camera.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>().m_AmplitudeGain = 0f;
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexModificacion].modificacion = true;
+                if (contadorVariable < 1) { NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModificacion].variableActivada = true; contadorVariable++; }
                 cambioZona.SetActive(true);
                 //Colocar tiempo
                 break;
@@ -90,7 +92,7 @@ public class Cinemtic_AbrirPuerta : MonoBehaviour
                 AnimationHud.detectar_echar.SetBool("Transicion", false);
                 //Hacer apararecer un cambio de zona 
                 //inventario.enabled = true;
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexModificacion].modificacion = true;*/
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModificacion].variableActivada = true;*/
                 break;
 
         }

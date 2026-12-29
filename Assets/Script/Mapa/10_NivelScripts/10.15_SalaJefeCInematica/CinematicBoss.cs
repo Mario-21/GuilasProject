@@ -76,7 +76,7 @@ public class CinematicBoss : MonoBehaviour
                 {
                     Destroy(copiaPlayerGlobo);
                     playerMov.enabled = true;
-                    StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                    NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                 }
                 break;
         }

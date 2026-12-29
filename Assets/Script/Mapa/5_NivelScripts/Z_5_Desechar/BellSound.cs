@@ -13,11 +13,11 @@ public class BellSound : MonoBehaviour
     int soundOnlyOne;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) this.enabled = false;
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) this.enabled = false;
     }
     void Update()
     {
-        if(!StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) BellRest();
+        if(!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) BellRest();
     }
     void BellRest()
     {
@@ -29,7 +29,7 @@ public class BellSound : MonoBehaviour
                 AudioManager.instancia.PlayOneShot(sound);
                 soundOnlyOne++;
             }
-            StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+            NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
 
         }
     }

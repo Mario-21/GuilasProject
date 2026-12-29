@@ -39,7 +39,7 @@ public class BeginCinematic_1 : MonoBehaviour
             case CinematicPhases.scene_1:
                 CheckPointController.numeroCheckPoint = 1;
                 //ExtraVariable.extras.finalLoop = true;
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexModi].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModi].variableActivada = true;
                 timeToStartCinematic += Time.deltaTime;
                 if (timeToStartCinematic >= 2) { AnimationHud.detectar_echar.SetBool("Transicion", true); cinematicScenes = CinematicPhases.scene_2;}
 

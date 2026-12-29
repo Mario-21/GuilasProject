@@ -13,7 +13,7 @@ public class ClotheInsideBasket : MonoBehaviour
     
     void Update()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             clothes.enabled = true;
         }

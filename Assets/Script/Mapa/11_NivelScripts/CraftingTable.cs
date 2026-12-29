@@ -42,7 +42,7 @@ public class CraftingTable : MonoBehaviour
     {
         craftingSound = AudioManager.instancia.CreateEventInstance(FMODEvent.instancia.crafteo);
         //Si has crafteado el item, ya no puedes volverlo a craftearlo
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexModCrafteo].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModCrafteo].variableActivada)
         {
             itemCrafteado.SetActive(true);
             this.enabled = false;
@@ -51,7 +51,7 @@ public class CraftingTable : MonoBehaviour
         //NOTA: La única condicion para que no se rompa es colocar las cosas ordenadas
         for (int i = 0; i < itemsCraft.Count; i++)
         {
-            itemsCraft[i] = StatusGameobjectsVariables.statusGameobject.modificacion[indexItemCraft[i]].modificacion;
+            itemsCraft[i] = NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexItemCraft[i]].variableActivada;
             if (itemsCraft[i])
             {
                 countItemCrafteo++;
@@ -71,7 +71,7 @@ public class CraftingTable : MonoBehaviour
     void CanCraft()
     {
         //Puedes craftear si has llegado al numero de items requerido y si no has crafteado previamente.
-        if(countItemCrafteo >= limitCountItemCrafteo && !StatusGameobjectsVariables.statusGameobject.modificacion[indexModCrafteo].modificacion)
+        if(countItemCrafteo >= limitCountItemCrafteo && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModCrafteo].variableActivada)
         {
             //Mostrar icono
             iconoZone.SetActive(true);
@@ -109,7 +109,7 @@ public class CraftingTable : MonoBehaviour
                 timeCraft = 0;
                 iconCrafteoUI.fillAmount = 0;
                 //Indicar que has acabado el crafteo
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexModCrafteo].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModCrafteo].variableActivada = true;
                 //Desactivar este Script.
                 this.enabled = false;
                 //Icono fuera ya que has acabado de craftear

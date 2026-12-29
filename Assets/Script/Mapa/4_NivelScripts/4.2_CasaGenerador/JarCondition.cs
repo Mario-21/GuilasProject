@@ -14,7 +14,7 @@ public class JarCondition : MonoBehaviour
     }
     void JarConditionCheck()
     {
-        if (SaveScene.instancia.listaItemsNivelGuardar[indexModJar].objetoObtenido)
+        if (NivelManager.instanciaNivel.informacionDelNivel.objetosDelNivel.objetosInformacion[indexModJar].objetoObtenido)
         {
             jarra.enabled = false;
             jarra.gameObject.SetActive(false);

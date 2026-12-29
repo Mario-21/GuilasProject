@@ -26,10 +26,8 @@ public class NoviceDeathScene : MonoBehaviour
     SceneNovice sceneNoviceDeath;
     public float timeScene;
     public float timeSceneLimit;
-    void Start()
-    {
-        
-    }
+
+    int contadorVariable;
 
     // Update is called once per frame
     void Update()
@@ -45,7 +43,7 @@ public class NoviceDeathScene : MonoBehaviour
                 EstructuraNiveles.nivel = nextScene;
                 EstructuraNiveles.nombreNivel = nombreSiguienteEscena;
                 CheckPointController.numeroCheckPoint = checkpoint;
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                if (contadorVariable < 1) { NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true; contadorVariable++; }
                 timeScene += Time.deltaTime;
                 if (timeScene >= timeSceneLimit)
                 {

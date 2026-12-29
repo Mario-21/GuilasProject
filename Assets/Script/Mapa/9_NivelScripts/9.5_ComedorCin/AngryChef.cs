@@ -39,7 +39,7 @@ public class AngryChef : MonoBehaviour
     [SerializeField] EventReference soundDialogue;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) this.enabled = false;
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) this.enabled = false;
     }
 
     // Update is called once per frame
@@ -81,7 +81,7 @@ public class AngryChef : MonoBehaviour
                     if (timeScene >= timeEndLimit)
                     {
                         endScene.UseCinematic();
-                        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                        if(!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                     }
                     else
                     {

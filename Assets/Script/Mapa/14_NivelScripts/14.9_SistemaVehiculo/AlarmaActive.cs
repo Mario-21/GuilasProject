@@ -8,7 +8,7 @@ public class AlarmaActive : MonoBehaviour
     [SerializeField] Animator alarma;
     void Start()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             alarma.SetBool("Alarm", true);
         }

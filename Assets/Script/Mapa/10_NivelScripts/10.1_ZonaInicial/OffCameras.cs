@@ -14,7 +14,7 @@ public class OffCameras : MonoBehaviour
     void Start()
     {
         player = GetComponent<PlayerHere>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             //Apaga las Camaras
             ApagarCamaras();
@@ -39,7 +39,7 @@ public class OffCameras : MonoBehaviour
                 AudioManager.instancia.PlayOneShot(FMODEvent.instancia.botonGeneral);
                 ApagarCamaras();
                 ChangeStatusBoton();
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
             }
         }
     }

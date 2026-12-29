@@ -22,13 +22,13 @@ public class DropClay : MonoBehaviour
     {
         activador = GetComponent<ActivarModificador>();
         player = GetComponent<PlayerHere>();
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) ClayCutElectricity();
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) ClayCutElectricity();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) ActiveCutElectricity();
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) ActiveCutElectricity();
         ExecuteCutElectricity();
     }
     void ActiveCutElectricity()
@@ -63,6 +63,6 @@ public class DropClay : MonoBehaviour
         Destroy(electricity);
         Destroy(particleElectro);
         clay.SetActive(true);
-        StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
     }
 }

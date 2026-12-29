@@ -20,7 +20,7 @@ public class RestSoldier : MonoBehaviour
 
     void Awake()
     {
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion) 
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada) 
         {
             SoldadoOut();
             Rest();
@@ -46,6 +46,6 @@ public class RestSoldier : MonoBehaviour
             soldadoDescarga.gameObject.SetActive(false);
         }
         //if you died before it rings the bell, when activate rumbling the rocks don't fall
-        else { StatusGameobjectsVariables.statusGameobject.modificacion[indexModDescarga].modificacion = true; }
+        else { NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModDescarga].variableActivada = true; }
     }
 }

@@ -23,7 +23,7 @@ public class ItemCrafting : MonoBehaviour
     void Start()
     {
         //SI has colocado el objeto en la mesa y todavia no has crafteado, aparece aun en la mesa
-        if(StatusGameobjectsVariables.statusGameobject.modificacion[myIndexItem].modificacion && !StatusGameobjectsVariables.statusGameobject.modificacion[indexModCrafteo].modificacion)
+        if(NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[myIndexItem].variableActivada && !NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexModCrafteo].variableActivada)
         {
             activador.enabled = false;
             ShowItemToCraft();
@@ -45,7 +45,7 @@ public class ItemCrafting : MonoBehaviour
         //Ves el item colocado en la mesa
         itemTable.enabled = true;
 
-        StatusGameobjectsVariables.statusGameobject.modificacion[myIndexItem].modificacion = true;
+        NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[myIndexItem].variableActivada = true;
         this.enabled = false;
     }
 }

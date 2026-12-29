@@ -19,7 +19,7 @@ public class AdminPalancaPuzzle : MonoBehaviour
     void Start()
     {
         //Si ya has completado el puzle, desactivalo
-        if (StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion)
+        if (NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada)
         {
             this.enabled = false;
         }
@@ -40,7 +40,7 @@ public class AdminPalancaPuzzle : MonoBehaviour
             //Acertar, colola la variable principal como completar y reproduce un sonido de confirmacion
             if(codigoPuzleSolucion == ClotheData.clotheInfo.numCloth)
             {
-                StatusGameobjectsVariables.statusGameobject.modificacion[indexMod].modificacion = true;
+                NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexMod].variableActivada = true;
                 //Reproducir sonido
                 completarPuzle.SetActive(true);
                 Debug.Log("Has completado el puzle");
@@ -60,7 +60,7 @@ public class AdminPalancaPuzzle : MonoBehaviour
                 //Resetear todas las palancas
                 foreach (PalancaPuzzle palancaPuzle in palancas)
                 {
-                    StatusGameobjectsVariables.statusGameobject.modificacion[palancaPuzle.indexMod].modificacion = false;
+                    NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[palancaPuzle.indexMod].variableActivada = false;
                     palancaPuzle.enabled = true;
                     palancaPuzle.palancaMant.enabled = true;
                     palancaPuzle.palancaMant.ResetearPalanca();

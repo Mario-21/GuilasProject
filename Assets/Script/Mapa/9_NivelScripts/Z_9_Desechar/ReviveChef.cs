@@ -8,7 +8,7 @@ public class ReviveChef : MonoBehaviour
     public int indexChef;
     void Start()
     {
-        if (!StatusGameobjectsVariables.statusGameobject.modificacion[indexDeathComedor].modificacion)
+        if (!NivelManager.instanciaNivel.informacionDelNivel.variablesDelNivel[indexDeathComedor].variableActivada)
         {
             SoldierActiveInScene.instancia.soldiersStatus[indexChef].statusVida = 1;
             SoldierActiveInScene.instancia.soldiersStatus[indexChef].berserkerStatus = false;
